@@ -7,6 +7,7 @@
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --display-weight: 700;
   --display-tracking: -0.03em;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Default NIGHT_TIDE tokens */
   --bg: #0b0c10;
@@ -160,10 +161,117 @@ body {
   filter: var(--petal-shadow);
 }
 
-/* Subtle paper/grain texture used in Botanical Aura mode */
+/* Subtle paper/grain texture used in Botanical Aura mode & light paper themes (Paperman-inspired) */
 .flora-grain {
   background-image: radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 0.6px, transparent 0.6px);
   background-size: 16px 16px;
+}
+
+.paper-matte {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 0.6px, transparent 0.6px),
+    radial-gradient(color-mix(in srgb, var(--amber) 4.5%, transparent) 0.6px, transparent 0.6px);
+  background-size: 14px 14px, 22px 22px;
+  background-position: 0 0, 7px 11px;
+}
+
+/* Tactile buttons & cards (Emil Kowalski / Pebbles Game Juice) */
+.tactile-btn {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tactile-btn {
+    transition:
+      transform 180ms var(--ease-out-expo),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+  .tactile-btn:hover {
+    transform: translateY(-1px);
+  }
+  .tactile-btn:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Expandable System Spec Drawer using grid-template-rows */
+.spec-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.spec-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.spec-drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spec-drawer {
+    transition:
+      grid-template-rows 280ms var(--ease-out-expo),
+      opacity 220ms ease;
+  }
+}
+
+/* Staggered scroll entrance (never traps elements at opacity 0) */
+@media (prefers-reduced-motion: no-preference) {
+  .hs-motion-init [data-stagger]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .hs-motion-init [data-stagger] {
+    transition:
+      opacity 420ms var(--ease-out-expo),
+      transform 420ms var(--ease-out-expo);
+    transition-delay: calc(var(--stagger-index, 0) * 45ms);
+  }
+  .hs-motion-init [data-stagger].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Terminal tab WCAG 1.4.1 non-color active indicator */
+.terminal-tab {
+  position: relative;
+}
+
+.terminal-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--flame);
+}
+
+/* Parametric math-curve subtle rotation */
+.math-curve-rotator {
+  transform-origin: 16px 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .math-curve-rotator {
+    animation: math-curve-orbit 18s linear infinite;
+  }
+}
+
+@keyframes math-curve-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Accessibility: visually hidden skip-link utility */
@@ -219,4 +327,20 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Clean print formatting for /resume/ */
+@media print {
+  @page {
+    size: A4;
+    margin: 0.4in;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }

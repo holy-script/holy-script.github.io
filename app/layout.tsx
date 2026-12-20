@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
   Space_Grotesk,
 } from "next/font/google";
+import { assetPath } from "@/lib/assets";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,6 +47,54 @@ export const metadata: Metadata = {
   title: "Palash Johri — Full-Stack & AI Systems Engineer | holyscript.tech",
   description:
     "Tropical Brutalism portfolio of Palash Johri: autonomous AI agents, reverse-engineered hardware telemetry (OpenFOCI, Fabric OS, QAgent), and full-stack web products.",
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Palash Johri",
+  url: "https://holyscript.tech",
+  email: "mailto:palashjohricool@gmail.com",
+  telephone: "+91-9559268346",
+  jobTitle: "Full-Stack & AI Systems Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    addressCountry: "IN",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: "Chryselys",
+  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "IIT Madras",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Zhejiang University / UIUC Joint Institute",
+    },
+  ],
+  sameAs: [
+    "https://github.com/holy-script",
+    "https://www.linkedin.com/in/palash-johri-3301/",
+    "https://devpost.com/holy-script",
+    "https://pypi.org/project/openfoci/",
+  ],
+  knowsAbout: [
+    "Agentic AI Systems",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "AWS Bedrock",
+    "Model Context Protocol (MCP)",
+    "Bluetooth Low Energy (BLE) Telemetry",
+    "Playwright",
+  ],
 };
 
 const PREPAINT_SCRIPT = `
@@ -99,6 +148,16 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="dark light" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href={assetPath("/llms.txt")}
+          title="Palash Johri LLMs Engineering Dossier"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         <script dangerouslySetInnerHTML={{ __html: PREPAINT_SCRIPT }} />
       </head>
       <body className="antialiased selection:bg-[var(--flame)] selection:text-[var(--on-flame)]">

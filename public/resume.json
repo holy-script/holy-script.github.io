@@ -1,0 +1,284 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Palash Johri",
+    "label": "Full-Stack & AI Systems Engineer",
+    "email": "palashjohricool@gmail.com",
+    "phone": "+91 9559268346",
+    "url": "https://holyscript.tech",
+    "summary": "Full-Stack & AI Systems Engineer building autonomous multi-agent systems on AWS Bedrock & LangGraph, reverse-engineered BLE hardware telemetry pipelines, and high-craft Next.js/FastAPI web products.",
+    "location": {
+      "city": "Hyderabad",
+      "region": "Telangana",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "holy-script",
+        "url": "https://github.com/holy-script"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "palash-johri-3301",
+        "url": "https://www.linkedin.com/in/palash-johri-3301/"
+      },
+      {
+        "network": "Devpost",
+        "username": "holy-script",
+        "url": "https://devpost.com/holy-script"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Chryselys",
+      "position": "Associate",
+      "employmentType": "Full-time",
+      "location": "Hyderabad, Telangana, India · Hybrid",
+      "startDate": "2025-08",
+      "summary": "Lead cross-functional engineering teams architecting, deploying, and scaling enterprise agentic AI systems on AWS for global pharmaceutical clients (including Gilead), while mentoring and interviewing full-stack engineers.",
+      "highlights": [
+        "Lead cross-functional teams building enterprise pharma AI platforms (segmentation, forecasting, and document-interactive chat dashboards) using Next.js, TypeScript, FastAPI, LangGraph, LangChain, AWS S3, and AWS Bedrock.",
+        "Architected QAgent, a dual-engine cognitive QA router pairing ~300ms DOM target matching (TypeSafe AI Jev) with Claude Sonnet 4 on AWS Bedrock, LangGraph SQLite checkpointing, and live @xyflow/react SSE execution graphs."
+      ],
+      "keywords": [
+        "Next.js",
+        "TypeScript",
+        "FastAPI",
+        "LangGraph",
+        "LangChain",
+        "AWS Bedrock",
+        "AWS S3"
+      ]
+    },
+    {
+      "name": "FlowSpace",
+      "position": "Contractor",
+      "employmentType": "Freelance",
+      "location": "Remote",
+      "startDate": "2025-02",
+      "endDate": "2026-01",
+      "summary": "Delivered full-stack web product features, API integrations, and production workflow engineering on contract.",
+      "highlights": [
+        "Shipped end-to-end full-stack web features, resilient backend API workflows, and responsive UI components across fast-moving contract delivery sprints."
+      ],
+      "keywords": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Jennings Consulting Services",
+      "position": "N8N AI Automation Developer",
+      "employmentType": "Freelance",
+      "location": "Remote",
+      "startDate": "2025-05",
+      "endDate": "2025-10",
+      "summary": "Engineered automated TCPA/TILA legal violation workflows combining n8n, TypeScript, CRM triggers, and Gemini APIs.",
+      "highlights": [
+        "Automated TCPA/TILA legal violation screening, CRM intake triggers, Google Workspace pipelines, and Gemini API structured document generation for autonomous case handling."
+      ],
+      "keywords": [
+        "n8n",
+        "TypeScript",
+        "Gemini API",
+        "Google Workspace",
+        "Webhooks"
+      ]
+    },
+    {
+      "name": "URLINK",
+      "position": "Full Stack Developer",
+      "employmentType": "Freelance",
+      "url": "https://smarturlink.com",
+      "location": "Remote",
+      "startDate": "2025-05",
+      "endDate": "2025-08",
+      "summary": "Built and shipped smarturlink.com, an end-to-end link-management & analytics SaaS platform.",
+      "highlights": [
+        "Engineered and launched SmartURLink (smarturlink.com) with Next.js, TypeScript, Node.js, Supabase auth/DB, Stripe recurring subscriptions, and 5-language i18n localization."
+      ],
+      "keywords": [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Supabase",
+        "Stripe",
+        "i18n"
+      ]
+    },
+    {
+      "name": "rthetapi",
+      "position": "Jr. MERN Stack Developer",
+      "employmentType": "Full-time",
+      "location": "Lucknow, Uttar Pradesh, India · Remote",
+      "startDate": "2023-08",
+      "endDate": "2024-07",
+      "summary": "Modernized backend services and automated cloud CI/CD pipelines across Hapi.js, Node.js, MongoDB, and AWS EC2.",
+      "highlights": [
+        "Modernized Hapi.js, Node.js, and MongoDB backend architecture and automated zero-downtime CI/CD deployment pipelines using GitHub Actions and AWS EC2."
+      ],
+      "keywords": [
+        "Node.js",
+        "Hapi.js",
+        "MongoDB",
+        "React",
+        "GitHub Actions",
+        "AWS EC2"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "The Fabric (4F Meta-OS)",
+      "description": "Cybernetic personal OS, 13 MCP tools & 3,843+ KB nodes",
+      "url": "https://fabric-one-sage.vercel.app",
+      "highlights": [
+        "Built personal cybernetic OS unifying BLE bio-telemetry, macOS ambient daemons, Telegram bot, Dynamic Island OLED HUD, and a 3,843+ node knowledge graph with 13 MCP tools and 419+ passing tests."
+      ],
+      "keywords": [
+        "TypeScript",
+        "Bun",
+        "Next.js",
+        "MCP",
+        "Firestore",
+        "Gemini 2.5"
+      ]
+    },
+    {
+      "name": "OpenFOCI",
+      "description": "Right-to-repair reverse-engineered BLE respiration telemetry driver (PyPI v0.1.1)",
+      "url": "https://pypi.org/project/openfoci/",
+      "highlights": [
+        "Reverse-engineered WeChat AirSync (0xFEE7) GATT & MD5 WriteKey handshake to revive Tinylogics FOCI wearables; streams 10 Hz diaphragmatic DSP to a Three.js Mind Orb cockpit & MQTT/Home Assistant."
+      ],
+      "keywords": [
+        "Python",
+        "CoreBluetooth",
+        "Next.js",
+        "Three.js",
+        "SQLite",
+        "MQTT"
+      ]
+    },
+    {
+      "name": "QAgent",
+      "description": "Dual-engine autonomous self-healing E2E browser QA agent",
+      "url": "https://github.com/holy-script/QAgent",
+      "highlights": [
+        "Combined ~300ms DOM target matching (Jev) with AWS Bedrock Claude Sonnet 4 recovery, pinned Playwright Chromium, Fernet secret masking, Axe a11y audits, and live @xyflow/react SSE execution graphs."
+      ],
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "Playwright",
+        "AWS Bedrock",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "SecondBeat",
+      "description": "Clean-room local-first Flutter BLE biofeedback & respiration DSP app",
+      "highlights": [
+        "Built clean-room cross-platform Flutter biofeedback & paced-breathing product streaming live wearable respiration telemetry."
+      ],
+      "keywords": [
+        "Flutter",
+        "Dart",
+        "BLE",
+        "DSP"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages & Web",
+      "keywords": [
+        "TypeScript",
+        "Python",
+        "JavaScript",
+        "SQL",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "FastAPI",
+        "Node.js",
+        "Hapi.js"
+      ]
+    },
+    {
+      "name": "AI & Agentic Systems",
+      "keywords": [
+        "LangGraph",
+        "LangChain",
+        "AWS Bedrock",
+        "Claude Sonnet 4",
+        "Gemini API",
+        "MCP",
+        "Playwright",
+        "@xyflow/react"
+      ]
+    },
+    {
+      "name": "Cloud, Data & Hardware",
+      "keywords": [
+        "AWS (S3, EC2)",
+        "PostgreSQL",
+        "MongoDB",
+        "Supabase",
+        "Firestore",
+        "SQLite",
+        "Redis",
+        "Stripe",
+        "GitHub Actions",
+        "BLE / CoreBluetooth",
+        "MQTT",
+        "n8n"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "IIT Madras",
+      "area": "B.S. in Data Science and Applications",
+      "studyType": "B.Sc.-level credits complete",
+      "startDate": "2021",
+      "endDate": "Present",
+      "courses": [
+        "Deep Learning, Data Visualization Design, Networking, Privacy & Security (completing 4-year B.S. coursework)."
+      ]
+    },
+    {
+      "institution": "Zhejiang University / UIUC Joint Institute",
+      "area": "B.Sc./B.Eng, Electronics & Computer Engineering",
+      "studyType": "Dual-Degree Track",
+      "startDate": "2018",
+      "endDate": "2020",
+      "courses": [
+        "Foundational coursework in computer architecture, embedded electronics, signals, and software engineering."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Microsoft Azure Developer Associate (AZ-204)",
+      "awarder": "Microsoft",
+      "date": "2023"
+    },
+    {
+      "title": "FOSSEE Python Hackathon Winner",
+      "awarder": "IIT Bombay / FOSSEE",
+      "date": "2022"
+    },
+    {
+      "title": "Japanese Language Proficiency (JLPT N5)",
+      "awarder": "Japan Foundation",
+      "date": "Dec 2026"
+    }
+  ]
+}

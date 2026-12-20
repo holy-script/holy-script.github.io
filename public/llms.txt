@@ -1,0 +1,73 @@
+# Palash Johri
+
+> Based in Hyderabad, India (IST). Full-Stack & AI Systems Engineer building autonomous multi-agent systems on AWS Bedrock & LangGraph, reverse-engineered BLE hardware telemetry pipelines, and high-craft Next.js/FastAPI web products.
+
+## Contact & Endpoints
+- Website: https://holyscript.tech
+- Resume PDF (1-Page ATS): https://holyscript.tech/Palash_Johri_Resume.pdf
+- JSON Resume: https://holyscript.tech/resume.json
+- Email: palashjohricool@gmail.com
+- Phone: +91 9559268346
+- GitHub: https://github.com/holy-script
+- LinkedIn: https://www.linkedin.com/in/palash-johri-3301/
+- Devpost: https://devpost.com/holy-script
+
+## Experience (Verified Chronology)
+### Associate — Chryselys (Full-time | Aug 2025 – Present)
+Location: Hyderabad, Telangana, India · Hybrid
+- Lead cross-functional teams building enterprise pharma AI platforms (segmentation, forecasting, and document-interactive chat dashboards) using Next.js, TypeScript, FastAPI, LangGraph, LangChain, AWS S3, and AWS Bedrock.
+- Architected QAgent, a dual-engine cognitive QA router pairing ~300ms DOM target matching (TypeSafe AI Jev) with Claude Sonnet 4 on AWS Bedrock, LangGraph SQLite checkpointing, and live @xyflow/react SSE execution graphs.
+- Stack: Next.js, TypeScript, FastAPI, LangGraph, LangChain, AWS Bedrock, AWS S3
+
+### Contractor — FlowSpace (Freelance | Feb 2025 – Jan 2026)
+Location: Remote
+- Shipped end-to-end full-stack web features, resilient backend API workflows, and responsive UI components across fast-moving contract delivery sprints.
+- Stack: TypeScript, React, Next.js, Node.js, PostgreSQL
+
+### N8N AI Automation Developer — Jennings Consulting Services (Freelance | May 2025 – Oct 2025)
+Location: Remote
+- Automated TCPA/TILA legal violation screening, CRM intake triggers, Google Workspace pipelines, and Gemini API structured document generation for autonomous case handling.
+- Stack: n8n, TypeScript, Gemini API, Google Workspace, Webhooks
+
+### Full Stack Developer — URLINK (Freelance | May 2025 – Aug 2025)
+Location: Remote
+- Engineered and launched SmartURLink (smarturlink.com) with Next.js, TypeScript, Node.js, Supabase auth/DB, Stripe recurring subscriptions, and 5-language i18n localization.
+- Stack: Next.js, TypeScript, Node.js, Supabase, Stripe, i18n
+
+### Jr. MERN Stack Developer — rthetapi (Full-time | Aug 2023 – Jul 2024)
+Location: Lucknow, Uttar Pradesh, India · Remote
+- Modernized Hapi.js, Node.js, and MongoDB backend architecture and automated zero-downtime CI/CD deployment pipelines using GitHub Actions and AWS EC2.
+- Stack: Node.js, Hapi.js, MongoDB, React, GitHub Actions, AWS EC2
+
+## Flagship Shipped Systems
+### The Fabric (4F Meta-OS) (https://github.com/holy-script/fabric | https://fabric-one-sage.vercel.app)
+- Cybernetic personal OS, 13 MCP tools & 3,843+ KB nodes
+- Built personal cybernetic OS unifying BLE bio-telemetry, macOS ambient daemons, Telegram bot, Dynamic Island OLED HUD, and a 3,843+ node knowledge graph with 13 MCP tools and 419+ passing tests.
+- Stack: TypeScript, Bun, Next.js, MCP, Firestore, Gemini 2.5
+
+### OpenFOCI (https://github.com/holy-script/OpenFOCI | https://pypi.org/project/openfoci/)
+- Right-to-repair reverse-engineered BLE respiration telemetry driver (PyPI v0.1.1)
+- Reverse-engineered WeChat AirSync (0xFEE7) GATT & MD5 WriteKey handshake to revive Tinylogics FOCI wearables; streams 10 Hz diaphragmatic DSP to a Three.js Mind Orb cockpit & MQTT/Home Assistant.
+- Stack: Python, CoreBluetooth, Next.js, Three.js, SQLite, MQTT
+
+### QAgent (https://github.com/holy-script/QAgent)
+- Dual-engine autonomous self-healing E2E browser QA agent
+- Combined ~300ms DOM target matching (Jev) with AWS Bedrock Claude Sonnet 4 recovery, pinned Playwright Chromium, Fernet secret masking, Axe a11y audits, and live @xyflow/react SSE execution graphs.
+- Stack: Python, FastAPI, LangGraph, Playwright, AWS Bedrock, Next.js
+
+### SecondBeat
+- Clean-room local-first Flutter BLE biofeedback & respiration DSP app
+- Built clean-room cross-platform Flutter biofeedback & paced-breathing product streaming live wearable respiration telemetry.
+- Stack: Flutter, Dart, BLE, DSP
+
+## Core Technical Skills
+- **Languages & Web**: TypeScript, Python, JavaScript, SQL, Next.js, React, Tailwind CSS, FastAPI, Node.js, Hapi.js
+- **AI & Agentic Systems**: LangGraph, LangChain, AWS Bedrock, Claude Sonnet 4, Gemini API, MCP, Playwright, @xyflow/react
+- **Cloud, Data & Hardware**: AWS (S3, EC2), PostgreSQL, MongoDB, Supabase, Firestore, SQLite, Redis, Stripe, GitHub Actions, BLE / CoreBluetooth, MQTT, n8n
+
+## Education & Honors
+- **IIT Madras** — B.S. in Data Science and Applications (2021 – Present, B.Sc.-level credits complete). Deep Learning, Data Visualization Design, Networking, Privacy & Security (completing 4-year B.S. coursework).
+- **Zhejiang University / UIUC Joint Institute** — B.Sc./B.Eng, Electronics & Computer Engineering (2018 – 2020, Dual-Degree Track). Foundational coursework in computer architecture, embedded electronics, signals, and software engineering.
+- **Microsoft Azure Developer Associate (AZ-204)** (Microsoft, 2023)
+- **FOSSEE Python Hackathon Winner** (IIT Bombay / FOSSEE, 2022)
+- **Japanese Language Proficiency (JLPT N5)** (Japan Foundation, Dec 2026)
