@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Stitch audit/design artifacts & raw oversized floral PNGs
+.stitch/
+public/flowers/
+
