@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES, type CaseStudy, type ProjectCategory } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
-import { JuicyMeter } from "@/components/interactive/JuicyMeter";
+import { WorkCardVisual } from "@/components/work/WorkCardVisual";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 const FILTERS: Array<"All" | ProjectCategory> = [
@@ -20,40 +20,32 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
       {items.map((sys, idx) => {
-        const primaryKpi = sys.kpis[0];
         return (
           <StaggerReveal key={sys.slug} index={idx} className="h-full">
-            <SpotlightCard portal className="p-6 sm:p-7 h-full flex flex-col justify-between gap-5">
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--grid)]">
-                  <div className="font-mono-tech text-[11px]">
-                    <span className="text-[var(--flame)] font-bold mr-2">{sys.code}</span>
-                    <span className="text-[var(--muted)]">{sys.category}</span>
+            <SpotlightCard portal className="group h-full flex flex-col justify-between">
+              <div>
+                <WorkCardVisual slug={sys.slug} />
+                <div className="p-5 sm:p-6 flex flex-col gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--grid)]">
+                    <div className="font-mono-tech text-[11px]">
+                      <span className="text-[var(--flame)] font-bold mr-2">{sys.code}</span>
+                      <span className="text-[var(--muted)]">{sys.category}</span>
+                    </div>
+                    <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
+                      {sys.badge}
+                    </span>
                   </div>
-                  <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
-                    {sys.badge}
-                  </span>
-                </div>
 
-                <div>
-                  <h3 className="font-display text-2xl sm:text-3xl text-[var(--ink)]">{sys.title}</h3>
-                  <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">{sys.summary}</p>
-                </div>
-
-                {primaryKpi && (
-                  <div className="border border-[var(--grid)]">
-                    <JuicyMeter
-                      label={primaryKpi.label}
-                      valueText={primaryKpi.valueText}
-                      percent={primaryKpi.percent}
-                    />
+                  <div>
+                    <h3 className="font-display text-2xl sm:text-3xl text-[var(--ink)]">{sys.title}</h3>
+                    <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed line-clamp-2">{sys.tagline}</p>
                   </div>
-                )}
+                </div>
               </div>
 
-              <div className="flex flex-col gap-4 pt-2">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col gap-4 pt-2">
                 <div className="flex flex-wrap gap-1.5">
-                  {sys.stack.map((tech) => (
+                  {sys.stack.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
                       className="font-mono-tech text-[11px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"

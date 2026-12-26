@@ -84,30 +84,32 @@ export function LabShowcase() {
             <span className="font-mono-tech text-[11px] text-[var(--teal)]">Track 01</span>
           </div>
 
-          <StaggerReveal index={0}>
-            <LabEmbedCard
-              code="LAB-01"
-              subtitle="MCP Server & Live Dashboard"
-              badge="Embeddable · Live"
-              title="The Fabric — 13-Tool MCP Server & Workflow Hub"
-              description="Live management dashboard for The Fabric unifying Firestore working memory, Notion, Calendar, Telegram, and a 3,843+ node knowledge base with 13 typed MCP tools and 419+ passing tests."
-              previewSrc="/assets/lab/fabric-cockpit.webp"
-              previewAlt="Live screenshot of The Fabric HUD dashboard"
-              embedUrl="https://fabric-one-sage.vercel.app"
-              liveUrl="https://fabric-one-sage.vercel.app"
-              repoUrl="https://github.com/holy-script/fabric"
-              repoLabel="holy-script/fabric"
-              specs={[
-                { label: "MCP Surface", value: "13 Tools" },
-                { label: "Test Suite", value: "419+ Passing" },
-                { label: "Knowledge Base", value: "3,843+ Nodes" },
-              ]}
-            />
-          </StaggerReveal>
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
+            <StaggerReveal index={0} className="h-full">
+              <LabEmbedCard
+                code="LAB-01"
+                subtitle="MCP Server & Dashboard"
+                badge="Embeddable · Live"
+                title="The Fabric — 13-Tool MCP Hub"
+                description="Live hub unifying Firestore, Notion, Calendar, Telegram & 3,843+ docs."
+                previewSrc="/assets/lab/fabric-cockpit.webp"
+                previewAlt="Live screenshot of The Fabric HUD dashboard"
+                embedUrl="https://fabric-one-sage.vercel.app"
+                liveUrl="https://fabric-one-sage.vercel.app"
+                repoUrl="https://github.com/holy-script/fabric"
+                repoLabel="holy-script/fabric"
+                specs={[
+                  { label: "MCP Surface", value: "13 Tools" },
+                  { label: "Test Suite", value: "419+ Passing" },
+                  { label: "Vault", value: "3,843+ Nodes" },
+                ]}
+              />
+            </StaggerReveal>
 
-          <StaggerReveal index={1}>
-            <QAgentPipelineCard />
-          </StaggerReveal>
+            <StaggerReveal index={1} className="h-full">
+              <QAgentPipelineCard />
+            </StaggerReveal>
+          </div>
 
           <StaggerReveal index={2}>
             <JevFsmExplorer />
@@ -175,7 +177,7 @@ export function LabShowcase() {
               subtitle="2.5D Software Raycaster"
               badge="Embeddable · Playable"
               title="Raycast — Vertical 2.5D Sprite Lab"
-              description="From-scratch TypeScript 2.5D vertical software raycaster with a 384×240 Canvas 2D framebuffer, 18m jetpack flight, 1,216-frame Blender + ControlNet sprite atlas, 4 levels, plasma combat, and procedural music director."
+              description="TypeScript 2.5D raycaster: 384×240 framebuffer, jetpack flight & 1,216-frame sprite atlas."
               previewSrc="/assets/lab/raycast-gameplay.webp"
               previewAlt="Gameplay screenshot from Palash Johri's TypeScript 2.5D vertical raycaster"
               embedUrl="https://raycast-rosy.vercel.app"

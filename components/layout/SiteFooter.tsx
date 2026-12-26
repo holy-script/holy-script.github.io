@@ -9,7 +9,7 @@ import { BloomAccent } from "@/components/bloom/BloomAccent";
 export function SiteFooter() {
   return (
     <footer className="no-print relative w-full border-t border-[var(--grid)] bg-[var(--inset)] mt-12">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 relative">
         <BloomAccent slot="footer" />
 
         <div className="py-8 sm:pr-24 md:pr-32 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-b border-[var(--grid)]">

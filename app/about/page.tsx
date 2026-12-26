@@ -13,14 +13,14 @@ import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
 
 export const metadata: Metadata = {
-  title: "About — Palash Johri | Engineering Profile & Principles",
+  title: "About",
   description:
-    "Engineering profile, design principles, and active technical focus for Palash Johri (holyscript.tech).",
+    "Full-Stack & Agentic AI Engineer leading enterprise AI delivery, team mentoring, and independent agent tooling.",
 };
 
 export default function AboutPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14 space-y-8">
+    <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
       {/* Header with optional outer-corner BloomAccent strictly away from portrait */}
       <header className="relative border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8">
         <BloomAccent slot="about" />
@@ -67,19 +67,15 @@ export default function AboutPage() {
               Background
             </span>
             <h2 className="font-display text-3xl text-[var(--ink)]">
-              Client-facing AI consulting, full-stack architecture, and hands-on team leadership.
+              Client delivery, full-stack architecture &amp; team leadership.
             </h2>
             <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              At Chryselys in Hyderabad, I work directly with global pharmaceutical stakeholders and
-              lead cross-functional engineering teams delivering production AI platforms —
-              segmentation, trend forecasting, and document-interactive chat dashboards on Next.js,
-              TypeScript, FastAPI, LangGraph, AWS S3, and AWS Bedrock.
+              At Chryselys, I work with global pharma teams to ship segmentation, forecasting, and
+              document-interactive AI dashboards on Next.js, FastAPI, LangGraph, and AWS Bedrock.
             </p>
             <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              Outside client work, I build practical agent tooling and personal workflows — self-healing
-              E2E QA automation (QAgent), a 13-tool MCP workflow hub (The Fabric), and commercial SaaS
-              launches — alongside side-quest game/engine prototypes and right-to-repair hardware
-              projects like OpenFOCI.
+              Independently, I build agent tooling (QAgent, The Fabric MCP), shipped SaaS
+              (SmartURLink), and side-quest game &amp; hardware projects.
             </p>
           </div>
 

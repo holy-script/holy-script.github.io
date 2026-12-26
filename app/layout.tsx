@@ -25,20 +25,72 @@ function readBuildSha(): string {
 
 const BUILD_SHA = readBuildSha();
 
+const SITE_URL = "https://holy-script.github.io/holyscript/";
+const OG_IMAGE_URL = `${SITE_URL}og-image.png`;
+
 export const metadata: Metadata = {
-  title: "Palash Johri — Full-Stack & AI Systems Engineer | holyscript.tech",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Palash Johri — Full-Stack & Agentic AI Engineer",
+    template: "%s | Palash Johri",
+  },
   description:
-    "Engineering portfolio of Palash Johri: autonomous AI agents (The Fabric, QAgent), reverse-engineered hardware telemetry (OpenFOCI, SecondBeat), and production SaaS.",
+    "Full-Stack & Agentic AI Engineer shipping enterprise AI platforms, LangGraph/MCP workflows, and production web systems.",
+  keywords: [
+    "Palash Johri",
+    "Full-Stack Engineer",
+    "Agentic AI Engineer",
+    "LangGraph",
+    "AWS Bedrock",
+    "MCP",
+    "Next.js",
+    "FastAPI",
+    "TypeScript",
+  ],
+  authors: [{ name: "Palash Johri", url: SITE_URL }],
+  creator: "Palash Johri",
+  robots: { index: true, follow: true },
+  icons: {
+    icon: [
+      { url: assetPath("/icon.svg"), type: "image/svg+xml" },
+      { url: assetPath("/favicon.ico"), sizes: "any" },
+    ],
+    apple: [{ url: assetPath("/apple-touch-icon.png"), sizes: "180x180" }],
+  },
+  manifest: assetPath("/site.webmanifest"),
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: "Palash Johri — Full-Stack & Agentic AI Engineer",
+    description:
+      "Agentic AI. Production Systems. Client delivery, full-stack engineering, and team leadership — from scoping to production.",
+    siteName: "Palash Johri",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Palash Johri — Full-Stack & Agentic AI Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Palash Johri — Full-Stack & Agentic AI Engineer",
+    description:
+      "Agentic AI. Production Systems. Client delivery, full-stack engineering, and team leadership.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Palash Johri",
-  url: "https://holyscript.tech",
+  url: SITE_URL,
   email: "mailto:palashjohricool@gmail.com",
   telephone: "+91-9559268346",
-  jobTitle: "Full-Stack & AI Systems Engineer",
+  jobTitle: "Full-Stack & Agentic AI Engineer",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Hyderabad",
@@ -90,6 +142,8 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#140f0d" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebe2d4" />
         <meta name="build-sha" content={BUILD_SHA} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Command, Grid2x2, Menu, Moon, Sun, X } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { useSite } from "@/components/providers/SiteProviders";
@@ -30,6 +30,12 @@ export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [themeBurstKey, setThemeBurstKey] = useState(0);
   const shouldReduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const handleToggleTheme = () => {
     toggleTheme();
@@ -60,7 +66,7 @@ export function SiteHeader() {
           }}
         />
       )}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 h-16 flex items-center justify-between gap-3">
         {/* Monogram & Domain */}
         <div className="flex items-center gap-2.5 min-w-0">
           <Link
@@ -207,6 +213,15 @@ export function SiteHeader() {
             );
           })}
         </nav>
+      )}
+
+      {/* GPU-composited Scroll Progress Rail */}
+      {!shouldReduce && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: smoothProgress }}
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[var(--flame)] via-[var(--amber)] to-[var(--teal)]"
+        />
       )}
     </header>
   );

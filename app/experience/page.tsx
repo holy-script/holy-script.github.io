@@ -6,27 +6,26 @@ import { assetPath } from "@/lib/assets";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
-  title: "Experience & Credentials — Palash Johri",
+  title: "Experience",
   description:
-    "Verified chronological career timeline (Chryselys, FlowSpace, Jennings Consulting, URLINK, rthetapi), IIT Madras, ZJU/UIUC, AZ-204, FOSSEE, and JLPT N5.",
+    "Career timeline (Chryselys, FlowSpace, Jennings Consulting, URLINK, rthetapi), IIT Madras, ZJU/UIUC, AZ-204, FOSSEE & JLPT N5.",
 };
 
 export default function ExperiencePage() {
   const { experience, education, honors } = RESUME_DATA;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14 space-y-8">
+    <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
       <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-            02 // WASHITSU CHRONOLOGY
+          <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
+            Experience
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
             Experience &amp; Credentials
           </h1>
-          <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2 leading-relaxed">
-            Compiled directly from the single-source resume dossier ({experience.length} verified
-            roles across enterprise AI, full-stack SaaS, and n8n automation).
+          <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2">
+            {experience.length} verified roles across enterprise AI, full-stack SaaS &amp; automation.
           </p>
         </div>
 
@@ -60,7 +59,7 @@ export default function ExperiencePage() {
               id="exp-timeline-heading"
               className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--flame)]"
             >
-              CAREER TIMELINE // VERIFIED ROLES
+              Career Timeline
             </h2>
             <span className="font-mono-tech text-[10px] text-[var(--teal)]">
               2023 – PRESENT
@@ -112,9 +111,7 @@ export default function ExperiencePage() {
                   )}
                 </div>
 
-                <p className="text-sm text-[var(--ink)] mt-3 leading-relaxed">{job.summary}</p>
-
-                <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--muted)] leading-relaxed">
+                <ul className="mt-3 space-y-1.5 text-sm text-[var(--muted)] leading-relaxed">
                   {job.highlights.map((h) => (
                     <li key={h} className="flex gap-2">
                       <span className="text-[var(--flame)] font-mono-tech select-none">›</span>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://holy-script.github.io/holyscript/sitemap.xml

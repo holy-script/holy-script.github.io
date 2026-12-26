@@ -40,7 +40,7 @@ export default async function CaseStudyPage({
   const next = CASE_STUDIES[(idx + 1) % CASE_STUDIES.length];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14 space-y-8">
+    <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/work"

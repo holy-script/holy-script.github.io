@@ -57,7 +57,7 @@ export const IDENTITY = {
   devpostUrl: "https://devpost.com/holy-script",
   roleTitle: "Full-Stack & Agentic AI Engineer",
   heroSubline:
-    "I work directly with clients and lead engineering teams across frontend, backend, and agentic workflows — turning messy business problems into reliable systems.",
+    "Client delivery, full-stack engineering, and team leadership — from scoping to production.",
 };
 
 export const CORE_STACK = [
@@ -909,45 +909,42 @@ export const ENGINEERING_PRINCIPLES = [
   {
     code: "01",
     title: "Start From the Client Workflow",
-    description:
-      "Scope around real operational bottlenecks and stakeholder constraints before picking models or frameworks.",
+    description: "Scope around real bottlenecks before picking models or frameworks.",
   },
   {
     code: "02",
-    title: "Deterministic Guardrails Around Agents",
-    description:
-      "Constrain probabilistic LLMs with typed schemas, fast deterministic paths, replayable traces, and automated tests.",
+    title: "Deterministic Guardrails",
+    description: "Pair LLMs with typed schemas, fast paths, replay traces, and tests.",
   },
   {
     code: "03",
-    title: "Own the Full Stack End-to-End",
-    description:
-      "From frontend UX and API design to cloud deployment, observability, and mentoring the engineers maintaining it.",
+    title: "Own the Full Stack",
+    description: "Frontend UX, APIs, cloud deploy, observability, and mentoring.",
   },
 ];
 
 export const TECHNICAL_NOW = [
   {
-    key: "Enterprise AI Delivery & Agents",
-    text: "Leading pharma AI analytics and document-interactive chat dashboards on Next.js, FastAPI, LangGraph, and AWS Bedrock.",
+    key: "Enterprise AI Delivery",
+    text: "Pharma AI dashboards on Next.js, FastAPI, LangGraph & AWS Bedrock.",
   },
   {
-    key: "Fabric MCP & Automation",
-    text: "Hardening the 13-tool MCP server, knowledge indexing, and workflow integrations across Notion, Calendar, and Telegram.",
+    key: "Fabric MCP",
+    text: "13-tool MCP server syncing Firestore, Notion, Calendar & Telegram.",
   },
   {
-    key: "QAgent Reliability",
-    text: "Improving deterministic tape replay, self-healing DOM recovery, and SSE execution observability for E2E browser tests.",
+    key: "QAgent",
+    text: "Deterministic replay & self-healing DOM recovery for E2E QA.",
   },
   {
-    key: "Creative Side Quests",
-    text: "Building software renderers, AI boss FSM prototypes, and open-source BLE hardware drivers on weekends.",
+    key: "Side Quests",
+    text: "2.5D renderers, AI boss FSMs & open-source BLE drivers.",
   },
 ];
 
 export const OFF_SCREEN_NOTES = {
   eyebrow: "Off-Screen",
   title: "Beyond the Keyboard",
-  body: "Side-quest game prototyping, learning Japanese toward JLPT N3, and riding and exploring outside Hyderabad.",
+  body: "Side-quest games, JLPT N3 Japanese study, and riding outside Hyderabad.",
   tags: ["Side-Quest Games", "JLPT N3 Study", "Riding", "Right-to-Repair"],
 };

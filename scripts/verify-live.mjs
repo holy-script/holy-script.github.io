@@ -12,7 +12,18 @@ const ROUTES = [
   "/resume/",
   "/contact/",
 ];
-const ARTIFACTS = ["Palash_Johri_Resume.pdf", "resume.json", "llms.txt"];
+const ARTIFACTS = [
+  "Palash_Johri_Resume.pdf",
+  "resume.json",
+  "llms.txt",
+  "icon.svg",
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "og-image.png",
+  "site.webmanifest",
+  "robots.txt",
+  "sitemap.xml",
+];
 
 function parseArgs(argv) {
   let url = DEFAULT_URL;
@@ -116,8 +127,8 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
   const errors = [];
 
   try {
-    // --- DESKTOP (1440x900) ---
-    const dCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    // --- WIDE DESKTOP (1512x900) ---
+    const dCtx = await browser.newContext({ viewport: { width: 1512, height: 900 } });
     const page = await dCtx.newPage();
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(`[Desktop console] ${m.text()}`);
@@ -156,6 +167,27 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         const pillarsOk = await page.locator("[data-delivery-pillars='true']").count();
         if (pillarsOk !== 1) {
           errors.push(`[Desktop] missing 3-pillar DeliveryPillarsCard on /`);
+        }
+        const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+        if (!ogImage || !ogImage.includes("og-image.png")) {
+          errors.push(`[Desktop] missing/invalid og:image meta: ${ogImage}`);
+        }
+        const twCard = await page.locator('meta[name="twitter:card"]').getAttribute("content");
+        if (twCard !== "summary_large_image") {
+          errors.push(`[Desktop] expected twitter:card=summary_large_image, got ${twCard}`);
+        }
+        const title = await page.title();
+        if (!title.includes("Agentic AI")) {
+          errors.push(`[Desktop] unexpected <title>: ${title}`);
+        }
+        const heroWidth = await page.evaluate(() => {
+          const el = document.querySelector("main section");
+          return el ? el.getBoundingClientRect().width : 0;
+        });
+        if (heroWidth <= 1320) {
+          errors.push(`[Desktop] expected wide fluid container > 1320px at 1512px viewport, got ${heroWidth.toFixed(0)}px`);
+        } else {
+          console.log(`[verify-live] wide desktop hero container confirmed: ${heroWidth.toFixed(0)}px`);
         }
         // Shift+X Blueprint check
         await page.keyboard.press("Shift+X");
@@ -265,6 +297,21 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           errors.push(`[Mobile] missing 3-pillar DeliveryPillarsCard on /`);
         } else {
           console.log(`[verify-live] mobile 3-pillar DeliveryPillarsCard confirmed`);
+        }
+        const badgeOverlapsBloom = await mp.evaluate(() => {
+          const bloom = document.querySelector("main section [aria-hidden='true'] img")?.getBoundingClientRect();
+          const badge = Array.from(document.querySelectorAll("main section span")).find((el) =>
+            el.textContent?.includes("Full-Stack & Agentic AI Engineer")
+          )?.parentElement?.getBoundingClientRect();
+          if (!bloom || !badge) return false;
+          const ox = Math.min(bloom.right, badge.right) - Math.max(bloom.left, badge.left);
+          const oy = Math.min(bloom.bottom, badge.bottom) - Math.max(bloom.top, badge.top);
+          return ox > 4 && oy > 4;
+        });
+        if (badgeOverlapsBloom) {
+          errors.push(`[Mobile] hero BloomAccent overlaps role badge pill at 390px`);
+        } else {
+          console.log(`[verify-live] mobile hero bloom/badge clearance confirmed`);
         }
 
         const deltas = await mp.evaluate(async () => {
