@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/stamp-build.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "resume:build": "node scripts/build-resume.mjs"
+    "resume:build": "node scripts/build-resume.mjs",
+    "test:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

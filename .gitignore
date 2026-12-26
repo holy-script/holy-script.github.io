@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# generated build metadata
+public/build-meta.json
+
 # Stitch audit/design artifacts & raw oversized floral PNGs
 .stitch/
 public/flowers/

@@ -2,6 +2,9 @@
 
 :root {
   color-scheme: dark light;
+  --font-inter: "Inter";
+  --font-jetbrains: "JetBrains Mono";
+  --font-space-grotesk: "Space Grotesk";
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;

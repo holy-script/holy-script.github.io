@@ -1,5 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { assetPath } from "@/lib/assets";
 import { SiteProviders } from "@/components/providers/SiteProviders";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -9,24 +10,20 @@ import { CommandPalette } from "@/components/layout/CommandPalette";
 import { BloomCurator } from "@/components/bloom/BloomCurator";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+function readBuildSha(): string {
+  const envSha = (process.env.GITHUB_SHA || process.env.NEXT_PUBLIC_BUILD_SHA || "").trim();
+  if (envSha) return envSha.slice(0, 7);
+  try {
+    const metaPath = path.join(process.cwd(), "public", "build-meta.json");
+    const raw = fs.readFileSync(metaPath, "utf8");
+    const parsed = JSON.parse(raw) as { sha?: string };
+    return parsed.sha || "dev";
+  } catch {
+    return "dev";
+  }
+}
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["600", "700"],
-  display: "swap",
-});
+const BUILD_SHA = readBuildSha();
 
 export const metadata: Metadata = {
   title: "Palash Johri — Full-Stack & AI Systems Engineer | holyscript.tech",
@@ -89,11 +86,17 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <head>
         <meta name="color-scheme" content="dark" />
+        <meta name="build-sha" content={BUILD_SHA} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        />
         <link
           rel="alternate"
           type="text/plain"

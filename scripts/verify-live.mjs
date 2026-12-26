@@ -1,0 +1,285 @@
+import { execSync } from "node:child_process";
+
+const DEFAULT_URL = "https://holy-script.github.io/holyscript/";
+const ROUTES = [
+  "/",
+  "/work/",
+  "/work/fabric/",
+  "/lab/",
+  "/experience/",
+  "/about/",
+  "/resume/",
+  "/contact/",
+];
+const ARTIFACTS = ["Palash_Johri_Resume.pdf", "resume.json", "llms.txt"];
+
+function parseArgs(argv) {
+  let url = DEFAULT_URL;
+  let expectedSha = "";
+  let timeoutSec = 95;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--url" && argv[i + 1]) {
+      url = argv[++i];
+    } else if (arg === "--expected-sha" && argv[i + 1]) {
+      expectedSha = argv[++i];
+    } else if (arg === "--timeout" && argv[i + 1]) {
+      timeoutSec = Number(argv[++i]) || 95;
+    }
+  }
+  if (!expectedSha) {
+    try {
+      expectedSha = execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
+    } catch {
+      expectedSha = "";
+    }
+  }
+  if (!url.endsWith("/")) url += "/";
+  return { url, expectedSha: expectedSha.trim().toLowerCase(), timeoutSec };
+}
+
+function shaMatches(actual, expected) {
+  if (!expected) return Boolean(actual);
+  const a = String(actual || "").trim().toLowerCase();
+  return a === expected || a.startsWith(expected.slice(0, 7)) || expected.startsWith(a.slice(0, 7));
+}
+
+function joinUrl(base, route) {
+  const cleanBase = base.replace(/\/+$/, "");
+  const cleanRoute = route.replace(/^\/+/, "");
+  return `${cleanBase}/${cleanRoute}`;
+}
+
+async function waitForBuildSha(baseUrl, expectedSha, timeoutSec) {
+  const deadline = Date.now() + timeoutSec * 1000;
+  let attempt = 0;
+  let lastMeta = null;
+  let lastError = null;
+
+  while (Date.now() < deadline) {
+    attempt += 1;
+    const target = `${joinUrl(baseUrl, "build-meta.json")}?v=${Date.now()}-${attempt}`;
+    try {
+      const res = await fetch(target, {
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache" },
+      });
+      if (res.ok) {
+        const meta = await res.json();
+        lastMeta = meta;
+        if (shaMatches(meta.sha || meta.fullSha, expectedSha)) {
+          console.log(`[verify-live] CDN SHA matched on attempt ${attempt}: ${meta.sha} (${meta.builtAt})`);
+          return meta;
+        }
+        console.log(`[verify-live] attempt ${attempt}: live sha=${meta.sha}, waiting for ${expectedSha}...`);
+      } else {
+        lastError = `HTTP ${res.status} on ${target}`;
+        console.log(`[verify-live] attempt ${attempt}: ${lastError}`);
+      }
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err);
+      console.log(`[verify-live] attempt ${attempt}: fetch error ${lastError}`);
+    }
+    await new Promise((r) => setTimeout(r, Math.min(8000, 2500 + attempt * 500)));
+  }
+
+  throw new Error(
+    `Timed out waiting for build-sha ${expectedSha} on ${baseUrl}. Last meta=${JSON.stringify(lastMeta)} Last err=${lastError}`
+  );
+}
+
+async function checkStaticArtifacts(baseUrl) {
+  for (const name of ARTIFACTS) {
+    const target = `${joinUrl(baseUrl, name)}?v=${Date.now()}`;
+    const res = await fetch(target, { method: "GET", cache: "no-store" });
+    if (!res.ok) {
+      throw new Error(`Artifact check failed: ${target} returned HTTP ${res.status}`);
+    }
+    console.log(`[verify-live] artifact OK (${res.status}): ${name}`);
+  }
+}
+
+async function runPlaywrightChecks(baseUrl, expectedSha) {
+  let chromium;
+  try {
+    const pw = await import("playwright");
+    chromium = pw.chromium;
+  } catch {
+    throw new Error(
+      "Node 'playwright' package is required for browser checks. Run with 'npx --yes -p playwright' or install playwright."
+    );
+  }
+
+  const origin = new URL(baseUrl).origin;
+  const browser = await chromium.launch({ headless: true });
+  const errors = [];
+
+  try {
+    // --- DESKTOP (1440x900) ---
+    const dCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await dCtx.newPage();
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(`[Desktop console] ${m.text()}`);
+    });
+    page.on("pageerror", (e) => errors.push(`[Desktop pageerror] ${e.message}`));
+    page.on("response", (r) => {
+      if (r.status() >= 400 && r.url().startsWith(origin)) {
+        errors.push(`[Desktop HTTP ${r.status()}] ${r.url()}`);
+      }
+    });
+
+    for (const route of ROUTES) {
+      const target = `${joinUrl(baseUrl, route)}?v=${Date.now()}`;
+      const res = await page.goto(target, { waitUntil: "networkidle" });
+      if (!res || res.status() !== 200) {
+        errors.push(`[Desktop] ${route} returned ${res ? res.status() : "no response"}`);
+        continue;
+      }
+      await page.waitForTimeout(200);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1
+      );
+      if (overflow) errors.push(`[Desktop] horizontal overflow on ${route}`);
+
+      if (route === "/") {
+        const metaSha = await page.locator('meta[name="build-sha"]').getAttribute("content");
+        if (!shaMatches(metaSha, expectedSha)) {
+          errors.push(`[Desktop] meta build-sha mismatch: got "${metaSha}", expected "${expectedSha}"`);
+        } else {
+          console.log(`[verify-live] desktop meta build-sha confirmed: ${metaSha}`);
+        }
+        // Shift+X Blueprint check
+        await page.keyboard.press("Shift+X");
+        await page.waitForTimeout(150);
+        const bpOn = await page.evaluate(() => document.documentElement.dataset.blueprint);
+        if (bpOn !== "on") errors.push(`[Desktop] Blueprint Shift+X failed to turn on (got ${bpOn})`);
+        await page.keyboard.press("Shift+X");
+        await page.waitForTimeout(150);
+        const bpOff = await page.evaluate(() => document.documentElement.dataset.blueprint);
+        if (bpOff !== "off") errors.push(`[Desktop] Blueprint Shift+X failed to turn off (got ${bpOff})`);
+      }
+
+      if (route === "/lab/") {
+        const bodyText = await page.evaluate(() => document.body.innerText);
+        for (const marker of ["Raycast", "The Fabric", "Jev FSM Boss State Gate"]) {
+          if (!bodyText.includes(marker)) {
+            errors.push(`[Desktop] /lab missing expected authentic project marker: ${marker}`);
+          }
+        }
+        const idleIframes = await page.locator("iframe").count();
+        if (idleIframes !== 0) {
+          errors.push(`[Desktop] /lab expected 0 idle iframes on mount, got ${idleIframes}`);
+        }
+        await page.locator("button:has-text('Launch Interactive Build')").first().click();
+        await page.waitForTimeout(250);
+        const launchedIframes = await page.locator("iframe").count();
+        if (launchedIframes !== 1) {
+          errors.push(`[Desktop] /lab expected 1 iframe after launch, got ${launchedIframes}`);
+        }
+        await page.locator("button:has-text('Unload')").first().click();
+        await page.waitForTimeout(150);
+        const unloadedIframes = await page.locator("iframe").count();
+        if (unloadedIframes !== 0) {
+          errors.push(`[Desktop] /lab expected 0 iframes after unload, got ${unloadedIframes}`);
+        }
+      }
+    }
+    await dCtx.close();
+
+    // --- MOBILE (390x844, touch) ---
+    const mCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const mp = await mCtx.newPage();
+    mp.on("console", (m) => {
+      if (m.type() === "error") errors.push(`[Mobile console] ${m.text()}`);
+    });
+    mp.on("pageerror", (e) => errors.push(`[Mobile pageerror] ${e.message}`));
+    mp.on("response", (r) => {
+      if (r.status() >= 400 && r.url().startsWith(origin)) {
+        errors.push(`[Mobile HTTP ${r.status()}] ${r.url()}`);
+      }
+    });
+
+    for (const route of ROUTES) {
+      const target = `${joinUrl(baseUrl, route)}?v=${Date.now()}`;
+      const res = await mp.goto(target, { waitUntil: "networkidle" });
+      if (!res || res.status() !== 200) {
+        errors.push(`[Mobile] ${route} returned ${res ? res.status() : "no response"}`);
+        continue;
+      }
+      await mp.waitForTimeout(200);
+      const overflow = await mp.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1
+      );
+      if (overflow) errors.push(`[Mobile] horizontal overflow on ${route}`);
+
+      if (route === "/") {
+        const metaSha = await mp.locator('meta[name="build-sha"]').getAttribute("content");
+        if (!shaMatches(metaSha, expectedSha)) {
+          errors.push(`[Mobile] meta build-sha mismatch: got "${metaSha}", expected "${expectedSha}"`);
+        } else {
+          console.log(`[verify-live] mobile meta build-sha confirmed: ${metaSha}`);
+        }
+
+        const tier = await mp.locator("[data-orb-tier]").getAttribute("data-orb-tier");
+        if (tier !== "low") {
+          errors.push(`[Mobile] MindOrbCanvas expected data-orb-tier="low", got "${tier}"`);
+        } else {
+          console.log(`[verify-live] mobile MindOrbCanvas tier confirmed: ${tier}`);
+        }
+
+        const deltas = await mp.evaluate(async () => {
+          const times = [];
+          let last = performance.now();
+          let active = true;
+          const step = (now) => {
+            if (!active) return;
+            times.push(now - last);
+            last = now;
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          for (let y = 0; y <= 1400; y += 200) {
+            window.scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 60));
+          }
+          await new Promise((r) => setTimeout(r, 220));
+          active = false;
+          return times.slice(1);
+        });
+        const avg = deltas.length ? deltas.reduce((a, b) => a + b, 0) / deltas.length : 0;
+        const max = deltas.length ? Math.max(...deltas) : 0;
+        console.log(`[verify-live] mobile scroll rAF: count=${deltas.length}, avg=${avg.toFixed(1)}ms, max=${max.toFixed(1)}ms`);
+        if (avg > 40) {
+          errors.push(`[Mobile] scroll rAF average too slow: ${avg.toFixed(1)}ms`);
+        }
+      }
+    }
+    await mCtx.close();
+  } finally {
+    await browser.close();
+  }
+
+  if (errors.length > 0) {
+    console.error("[verify-live] FAILED with errors:");
+    for (const err of errors) console.error("  -", err);
+    throw new Error(`${errors.length} live verification check(s) failed.`);
+  }
+  console.log("[verify-live] ALL desktop & mobile live checks PASSED.");
+}
+
+async function main() {
+  const { url, expectedSha, timeoutSec } = parseArgs(process.argv.slice(2));
+  console.log(`[verify-live] url=${url} expectedSha=${expectedSha || "(any)"} timeout=${timeoutSec}s`);
+  await waitForBuildSha(url, expectedSha, timeoutSec);
+  await checkStaticArtifacts(url);
+  await runPlaywrightChecks(url, expectedSha);
+}
+
+main().catch((err) => {
+  console.error("[verify-live] ERROR:", err.message || err);
+  process.exit(1);
+});

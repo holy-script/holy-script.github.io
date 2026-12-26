@@ -57,3 +57,12 @@ Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh
 - **Glance-Style Top-Edge Light Bursts:** `SiteProviders.triggerPulse("flame" | "teal" | "amber")` drives a zero-layout-shift GPU-composited radial halo strip in `SiteHeader` on theme toggles, Blueprint mode toggles, Bloom cycling, email copy, and `⌘K` actions.
 - **Blueprint / X-Ray Wireframe Mode:** Toggle via `SiteHeader` Grid button, `⌘K`, or `Shift+X` (`data-blueprint="on"`). Adds drafting grid overlay and dashed architectural frames without compromising contrast.
 - **Portrait Rule:** `/assets/portrait.webp` on `/about` is framed in a clean, flower-free architectural studio box.
+
+---
+
+## 5. Deployment & Live-Link Verification Contract
+
+- **Canonical Live URL:** `https://holy-script.github.io/holyscript/` (GitHub Pages via `.github/workflows/deploy-pages.yml`).
+- **Build Stamp:** Every `npm run build` runs `prebuild` (`scripts/stamp-build.mjs`), writing `public/build-meta.json` and injecting `<meta name="build-sha" content="..." />` into `app/layout.tsx` from `GITHUB_SHA` / `git rev-parse HEAD`.
+- **Automated Post-Deploy Gate:** Every push to `main` runs `build → deploy → verify-live`. The `verify-live` job runs `npm run test:live` (`scripts/verify-live.mjs`) against the live deployed Pages URL on **both Desktop (`1440×900`) and Mobile (`390×844` touch)** verifying matching `build-sha`, HTTP 200 across all 8 routes & resume artifacts (`Palash_Johri_Resume.pdf`, `resume.json`, `llms.txt`), zero console/page/overflow errors, mobile `MindOrbCanvas` low-power tier + scroll `rAF` pacing, `/lab` click-to-launch/unload, and `Shift+X` Blueprint mode.
+- **Reporting Rule:** Never declare a push "deployed" until `gh run watch --exit-status` finishes green for BOTH `deploy` and `verify-live` and the live `build-sha` is confirmed.
