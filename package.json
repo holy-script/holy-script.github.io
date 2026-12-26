@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "prebuild": "node scripts/stamp-build.mjs",
+    "prebuild": "node scripts/stamp-build.mjs && node scripts/fetch-github-activity.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -15,6 +15,7 @@
     "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
     "next": "15.2.1",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -22,10 +23,13 @@
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.0.12",
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.2.1",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
     "postcss": "^8.5.3",
     "tailwindcss": "^4.0.12",
     "typescript": "^5"

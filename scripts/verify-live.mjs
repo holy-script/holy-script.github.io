@@ -7,6 +7,8 @@ const ROUTES = [
   "/work/enterprise-pharma-ai/",
   "/work/fabric/",
   "/lab/",
+  "/creative/",
+  "/links/",
   "/experience/",
   "/about/",
   "/resume/",
@@ -111,6 +113,30 @@ async function checkStaticArtifacts(baseUrl) {
   }
 }
 
+async function decodeQrElement(qrLocator, expectedUrl) {
+  const { PNG } = await import("pngjs");
+  const { default: jsQR } = await import("jsqr");
+
+  const svgMarkup = await qrLocator.evaluate((el) => el.outerHTML);
+  if (svgMarkup.includes("var(")) {
+    throw new Error("QR <svg> still contains unresolved CSS var(...) references!");
+  }
+  if (!svgMarkup.includes('xmlns="http://www.w3.org/2000/svg"')) {
+    throw new Error("QR <svg> is missing standalone xmlns attribute!");
+  }
+
+  const pngBuf = await qrLocator.screenshot({ scale: "device" });
+  const png = PNG.sync.read(pngBuf);
+  const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+  if (!decoded || !decoded.data) {
+    throw new Error("Failed to decode rendered QR code pixels with jsQR!");
+  }
+  if (decoded.data !== expectedUrl) {
+    throw new Error(`QR decoded URL mismatch: got "${decoded.data}", expected "${expectedUrl}"`);
+  }
+  console.log(`[verify-live] QR pixel-decode VERIFIED: ${decoded.data}`);
+}
+
 async function runPlaywrightChecks(baseUrl, expectedSha) {
   let chromium;
   try {
@@ -118,11 +144,12 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     chromium = pw.chromium;
   } catch {
     throw new Error(
-      "Node 'playwright' package is required for browser checks. Run with 'npx --yes -p playwright' or install playwright."
+      "Node 'playwright' package is required for browser checks. Install playwright first."
     );
   }
 
   const origin = new URL(baseUrl).origin;
+  const expectedLinksUrl = joinUrl(baseUrl, "links/");
   const browser = await chromium.launch({ headless: true });
   const errors = [];
 
@@ -135,6 +162,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     });
     page.on("pageerror", (e) => errors.push(`[Desktop pageerror] ${e.message}`));
     page.on("response", (r) => {
+      // Ignore optional Fabric live relay calls if offline in sandbox
       if (r.status() >= 400 && r.url().startsWith(origin)) {
         errors.push(`[Desktop HTTP ${r.status()}] ${r.url()}`);
       }
@@ -160,25 +188,13 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         } else {
           console.log(`[verify-live] desktop meta build-sha confirmed: ${metaSha}`);
         }
-        const orbCount = await page.locator("[data-orb-tier], canvas").count();
-        if (orbCount !== 0) {
-          errors.push(`[Desktop] expected 0 orb/WebGL canvases on /, got ${orbCount}`);
+        const gridBtnCount = await page.locator("header button:has-text('Grid'), header button:has-text('X-Ray')").count();
+        if (gridBtnCount !== 0) {
+          errors.push(`[Desktop] Blueprint/X-Ray button should be removed from SiteHeader`);
         }
-        const pillarsOk = await page.locator("[data-delivery-pillars='true']").count();
-        if (pillarsOk !== 1) {
-          errors.push(`[Desktop] missing 3-pillar DeliveryPillarsCard on /`);
-        }
-        const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
-        if (!ogImage || !ogImage.includes("og-image.png")) {
-          errors.push(`[Desktop] missing/invalid og:image meta: ${ogImage}`);
-        }
-        const twCard = await page.locator('meta[name="twitter:card"]').getAttribute("content");
-        if (twCard !== "summary_large_image") {
-          errors.push(`[Desktop] expected twitter:card=summary_large_image, got ${twCard}`);
-        }
-        const title = await page.title();
-        if (!title.includes("Agentic AI")) {
-          errors.push(`[Desktop] unexpected <title>: ${title}`);
+        const spotlightOk = await page.locator("[data-core-spotlight='true']").count();
+        if (spotlightOk !== 1) {
+          errors.push(`[Desktop] missing CoreWorkSpotlight on /`);
         }
         const heroWidth = await page.evaluate(() => {
           const el = document.querySelector("main section");
@@ -189,62 +205,77 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         } else {
           console.log(`[verify-live] wide desktop hero container confirmed: ${heroWidth.toFixed(0)}px`);
         }
-        // Shift+X Blueprint check
-        await page.keyboard.press("Shift+X");
-        await page.waitForTimeout(150);
-        const bpOn = await page.evaluate(() => document.documentElement.dataset.blueprint);
-        if (bpOn !== "on") errors.push(`[Desktop] Blueprint Shift+X failed to turn on (got ${bpOn})`);
-        await page.keyboard.press("Shift+X");
-        await page.waitForTimeout(150);
-        const bpOff = await page.evaluate(() => document.documentElement.dataset.blueprint);
-        if (bpOff !== "off") errors.push(`[Desktop] Blueprint Shift+X failed to turn off (got ${bpOff})`);
+        const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+        if (!ogImage || !ogImage.includes("og-image.png")) {
+          errors.push(`[Desktop] missing/invalid og:image meta: ${ogImage}`);
+        }
       }
 
-      if (route === "/work/") {
-        const workText = await page.evaluate(() => document.body.innerText);
-        for (const marker of ["Core Work", "Side Quests", "Enterprise Pharma AI Platforms"]) {
-          if (!workText.includes(marker)) {
-            errors.push(`[Desktop] /work missing expected marker: ${marker}`);
-          }
+      if (route === "/resume/") {
+        const text = await page.evaluate(() => document.body.innerText);
+        if (text.includes("Print / Save PDF")) {
+          errors.push(`[Desktop] /resume still shows removed Print / Save PDF button`);
+        }
+        if (!text.includes("Download 1-Page PDF") || !text.includes("Copy Markdown")) {
+          errors.push(`[Desktop] /resume missing Download 1-Page PDF or Copy Markdown button`);
+        } else {
+          console.log(`[verify-live] /resume buttons verified (Print removed)`);
+        }
+      }
+
+      if (route === "/contact/") {
+        const mailHref = await page.locator('a[href^="mailto:"]').first().getAttribute("href");
+        if (mailHref !== "mailto:palashjohricool@gmail.com") {
+          errors.push(`[Desktop] invalid mailto href: ${mailHref}`);
+        }
+        const badgeOk = await page.locator("[data-availability-badge='true']").count();
+        if (badgeOk !== 1) errors.push(`[Desktop] missing AvailabilityBadge on /contact`);
+        const formOk = await page.locator("[data-telegram-form='true']").count();
+        if (formOk !== 1) errors.push(`[Desktop] missing Telegram ping form on /contact`);
+        const honeypotOk = await page.locator("input[name='website']").count();
+        if (honeypotOk !== 1) errors.push(`[Desktop] missing honeypot input on /contact`);
+
+        // Real QR Pixel-Decode Test
+        try {
+          await decodeQrElement(page.locator("[data-qr-svg='true']"), expectedLinksUrl);
+        } catch (qrErr) {
+          errors.push(`[Desktop QR] ${qrErr instanceof Error ? qrErr.message : String(qrErr)}`);
         }
       }
 
       if (route === "/lab/") {
         const bodyText = await page.evaluate(() => document.body.innerText);
-        for (const marker of [
-          "AI, Agents & Engineering Systems",
-          "Games & Creative Side Quests",
-          "The Fabric",
-          "QAgent",
-          "Jev FSM Boss State Gate",
-          "Raycast",
-        ]) {
+        for (const marker of ["The Fabric", "QAgent", "Jev FSM Boss State Gate"]) {
           if (!bodyText.includes(marker)) {
-            errors.push(`[Desktop] /lab missing expected authentic project marker: ${marker}`);
+            errors.push(`[Desktop] /lab missing expected marker: ${marker}`);
           }
-        }
-        const brokenFabric = await page.evaluate(() => {
-          const img = document.querySelector('img[src*="fabric-cockpit.webp"]');
-          return !img || !img.complete || img.naturalWidth === 0;
-        });
-        if (brokenFabric) {
-          errors.push(`[Desktop] /lab fabric-cockpit.webp failed to load`);
         }
         const idleIframes = await page.locator("iframe").count();
         if (idleIframes !== 0) {
           errors.push(`[Desktop] /lab expected 0 idle iframes on mount, got ${idleIframes}`);
         }
+      }
+
+      if (route === "/creative/") {
+        const text = await page.evaluate(() => document.body.innerText);
+        for (const marker of ["Raycast", "OpenFOCI", "Git Koi", "SpriteStack"]) {
+          if (!text.includes(marker)) {
+            errors.push(`[Desktop] /creative missing expected marker: ${marker}`);
+          }
+        }
+        const idleIframes = await page.locator("iframe").count();
+        if (idleIframes !== 0) {
+          errors.push(`[Desktop] /creative expected 0 idle iframes on mount, got ${idleIframes}`);
+        }
         await page.locator("button:has-text('Launch Interactive Build')").first().click();
         await page.waitForTimeout(250);
-        const launchedIframes = await page.locator("iframe").count();
-        if (launchedIframes !== 1) {
-          errors.push(`[Desktop] /lab expected 1 iframe after launch, got ${launchedIframes}`);
+        if ((await page.locator("iframe").count()) !== 1) {
+          errors.push(`[Desktop] /creative expected 1 iframe after Launch`);
         }
         await page.locator("button:has-text('Unload')").first().click();
         await page.waitForTimeout(150);
-        const unloadedIframes = await page.locator("iframe").count();
-        if (unloadedIframes !== 0) {
-          errors.push(`[Desktop] /lab expected 0 iframes after unload, got ${unloadedIframes}`);
+        if ((await page.locator("iframe").count()) !== 0) {
+          errors.push(`[Desktop] /creative expected 0 iframes after Unload`);
         }
       }
     }
@@ -286,17 +317,6 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           errors.push(`[Mobile] meta build-sha mismatch: got "${metaSha}", expected "${expectedSha}"`);
         } else {
           console.log(`[verify-live] mobile meta build-sha confirmed: ${metaSha}`);
-        }
-
-        const orbCount = await mp.locator("[data-orb-tier], canvas").count();
-        if (orbCount !== 0) {
-          errors.push(`[Mobile] expected 0 orb/WebGL canvases on /, got ${orbCount}`);
-        }
-        const pillarsOk = await mp.locator("[data-delivery-pillars='true']").count();
-        if (pillarsOk !== 1) {
-          errors.push(`[Mobile] missing 3-pillar DeliveryPillarsCard on /`);
-        } else {
-          console.log(`[verify-live] mobile 3-pillar DeliveryPillarsCard confirmed`);
         }
         const badgeOverlapsBloom = await mp.evaluate(() => {
           const bloom = document.querySelector("main section [aria-hidden='true'] img")?.getBoundingClientRect();

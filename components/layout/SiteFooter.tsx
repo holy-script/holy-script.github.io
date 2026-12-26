@@ -33,6 +33,12 @@ export function SiteFooter() {
             <Link href="/lab" className="text-[var(--muted)] hover:text-[var(--flame)]">
               Lab
             </Link>
+            <Link href="/creative" className="text-[var(--muted)] hover:text-[var(--flame)]">
+              Creative
+            </Link>
+            <Link href="/links" className="text-[var(--muted)] hover:text-[var(--flame)]">
+              Links
+            </Link>
             <Link href="/about" className="text-[var(--muted)] hover:text-[var(--flame)]">
               About
             </Link>

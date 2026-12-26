@@ -29,8 +29,6 @@ interface SiteContextValue {
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
-  blueprintMode: boolean;
-  toggleBlueprint: () => void;
   pulse: PulseState;
   triggerPulse: (tone?: PulseTone) => void;
   slots: BloomSlotsMap;
@@ -74,7 +72,6 @@ function parseStoredSlots(raw: string | null): BloomSlotsMap {
 
 export function SiteProviders({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("dark");
-  const [blueprintMode, setBlueprintMode] = useState(false);
   const [pulse, setPulse] = useState<PulseState>({ key: 0, tone: "flame" });
   const [slots, setSlots] = useState<BloomSlotsMap>(DEFAULT_BLOOM_SLOTS);
   const [auraLevel, setAuraLevelState] = useState<AuraLevel>("soft");
@@ -139,44 +136,21 @@ export function SiteProviders({ children }: { children: ReactNode }) {
     }
   }, [auraLevel, hydrated]);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    document.documentElement.dataset.blueprint = blueprintMode ? "on" : "off";
-  }, [blueprintMode, hydrated]);
-
   const triggerPulse = useCallback((tone: PulseTone = "flame") => {
     setPulse((prev) => ({ key: prev.key + 1, tone }));
   }, []);
 
-  const toggleBlueprint = useCallback(() => {
-    setBlueprintMode((prev) => {
-      const next = !prev;
-      setPulse((p) => ({ key: p.key + 1, tone: next ? "teal" : "amber" }));
-      return next;
-    });
-  }, []);
-
-  // Global Cmd+K / Ctrl+K shortcut for CommandPalette & Shift+X for Blueprint mode
+  // Global Cmd+K / Ctrl+K shortcut for CommandPalette
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
-        return;
-      }
-      if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "x") {
-        const target = e.target as HTMLElement | null;
-        const tag = target?.tagName?.toLowerCase();
-        if (tag === "input" || tag === "textarea" || tag === "select" || target?.isContentEditable) {
-          return;
-        }
-        e.preventDefault();
-        toggleBlueprint();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [toggleBlueprint]);
+  }, []);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);
@@ -222,8 +196,6 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       theme,
       setTheme,
       toggleTheme,
-      blueprintMode,
-      toggleBlueprint,
       pulse,
       triggerPulse,
       slots,
@@ -241,8 +213,6 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       theme,
       setTheme,
       toggleTheme,
-      blueprintMode,
-      toggleBlueprint,
       pulse,
       triggerPulse,
       slots,

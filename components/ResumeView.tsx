@@ -7,7 +7,6 @@ import {
   Copy,
   Download,
   FileText,
-  Printer,
 } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
@@ -88,15 +87,6 @@ export function ResumeView() {
             <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             <span>Download 1-Page PDF</span>
           </a>
-
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="tactile-btn font-mono-tech text-[11px] font-semibold uppercase tracking-wider px-3.5 py-2 min-h-[38px] border border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--flame)] text-[var(--ink)] inline-flex items-center gap-1.5"
-          >
-            <Printer className="w-3.5 h-3.5 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
-            <span>Print / Save PDF</span>
-          </button>
 
           <button
             type="button"

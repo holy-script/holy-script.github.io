@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Layers, Network } from "lucide-react";
 import type { ArchEdge, ArchNode } from "@/data/portfolio";
 
@@ -17,16 +18,25 @@ function getToneColor(tone?: ArchNode["tone"]): string {
 }
 
 export function ArchitectureDiagram({ nodes, edges, title }: ArchitectureDiagramProps) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduce = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(nodes[0]?.id ?? "");
   const [exploded, setExploded] = useState(false);
   const [depth, setDepth] = useState(70);
   const activeNode = nodes.find((n) => n.id === selectedId) ?? nodes[0];
 
+  const { scrollYProgress } = useScroll({
+    target: wrapRef,
+    offset: ["start end", "end start"],
+  });
+  const scrollScale = useTransform(scrollYProgress, [0.15, 0.5, 0.85], [0.985, 1, 0.99]);
+  const scrollY = useTransform(scrollYProgress, [0.15, 0.5, 0.85], [10, 0, -6]);
+
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
   const ratio = depth / 100;
 
   return (
-    <div className="border border-[var(--grid)] bg-[var(--surface)]">
+    <div ref={wrapRef} className="border border-[var(--grid)] bg-[var(--surface)]">
       <div className="px-4 py-2.5 border-b border-[var(--grid)] bg-[var(--inset)] flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
           INTERACTIVE SYSTEM TOPOLOGY // {exploded ? "EXPLODED STACK" : "FLAT TOPOLOGY"}
@@ -85,8 +95,11 @@ export function ArchitectureDiagram({ nodes, edges, title }: ArchitectureDiagram
         </div>
       </div>
 
-      {/* Responsive SVG Topology Canvas */}
-      <div className="p-4 sm:p-6 bg-[var(--bg)] overflow-x-auto">
+      {/* Responsive SVG Topology Canvas (scroll-scrubbed GPU transform on desktop) */}
+      <motion.div
+        style={shouldReduce ? undefined : { scale: scrollScale, y: scrollY }}
+        className="p-4 sm:p-6 bg-[var(--bg)] overflow-x-auto will-change-transform"
+      >
         <svg
           viewBox={exploded ? "0 -18 760 270" : "0 0 720 215"}
           className="w-full min-w-[540px] h-auto transition-all duration-300"
@@ -252,7 +265,7 @@ export function ArchitectureDiagram({ nodes, edges, title }: ArchitectureDiagram
             );
           })}
         </svg>
-      </div>
+      </motion.div>
 
       {/* Keyboard-Accessible Node Selector Pills + Inspector Readout */}
       <div className="border-t border-[var(--grid)] bg-[var(--inset)] p-4 flex flex-col gap-3">

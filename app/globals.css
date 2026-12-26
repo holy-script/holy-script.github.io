@@ -226,27 +226,6 @@ body {
   }
 }
 
-/* Blueprint / X-Ray Wireframe Mode (Shift+X) */
-:root[data-blueprint="on"] body {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--teal) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--teal) 14%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-:root[data-blueprint="on"] section,
-:root[data-blueprint="on"] article,
-:root[data-blueprint="on"] header,
-:root[data-blueprint="on"] aside {
-  outline: 1px dashed color-mix(in srgb, var(--teal) 45%, transparent);
-  outline-offset: -1px;
-}
-
-:root[data-blueprint="on"] .spotlight-card,
-:root[data-blueprint="on"] .portal-card {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 35%, transparent);
-}
-
 /* Animated Architecture Fly-Lines */
 @media (prefers-reduced-motion: no-preference) {
   .arch-flyline {

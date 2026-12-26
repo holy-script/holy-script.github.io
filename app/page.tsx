@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Briefcase,
   Cpu,
   Download,
@@ -14,9 +13,9 @@ import { CASE_STUDIES, CORE_STACK, IDENTITY, PROOF_BAR_ITEMS } from "@/data/port
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { DeliveryPillarsCard } from "@/components/home/DeliveryPillarsCard";
+import { CoreWorkSpotlight } from "@/components/home/CoreWorkSpotlight";
+import { GithubActivityStrip } from "@/components/home/GithubActivityStrip";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
-import { StaggerReveal } from "@/components/motion/StaggerReveal";
-import { WorkCardVisual } from "@/components/work/WorkCardVisual";
 import { MathCurveGlyph } from "@/components/MathCurveGlyph";
 
 const FEATURED_SYSTEMS = CASE_STUDIES.filter((cs) => cs.featured);
@@ -39,8 +38,8 @@ const PORTALS = [
   {
     href: "/lab",
     code: "03",
-    title: "Lab",
-    desc: "Live cockpit, QAgent & prototypes",
+    title: "Engineering Lab",
+    desc: "Fabric MCP, QAgent & Jev FSM",
     icon: FlaskConical,
   },
   {
@@ -175,9 +174,12 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+
+        {/* Compact Build-Time GitHub Shipping Activity Strip */}
+        <GithubActivityStrip />
       </section>
 
-      {/* CORE WORK BENTO */}
+      {/* CORE WORK STICKY SPLIT-SCREEN SPOTLIGHT */}
       <section className="w-full border-t border-[var(--grid)] bg-[var(--inset)] py-12 md:py-14">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[var(--grid)]">
@@ -198,50 +200,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
-            {FEATURED_SYSTEMS.map((sys, idx) => (
-              <StaggerReveal key={sys.slug} index={idx} className="h-full">
-                <SpotlightCard portal className="group h-full flex flex-col justify-between">
-                  <div>
-                    <WorkCardVisual slug={sys.slug} />
-                    <div className="p-5 sm:p-6 flex flex-col gap-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
-                        <span className="font-mono-tech text-[11px] font-semibold text-[var(--flame)]">
-                          {sys.code} <span className="text-[var(--muted)] font-normal">· {sys.category}</span>
-                        </span>
-                        <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
-                          {sys.badge}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-2xl text-[var(--ink)]">{sys.title}</h3>
-                      <p className="text-sm text-[var(--muted)] leading-relaxed line-clamp-2">{sys.tagline}</p>
-                    </div>
-                  </div>
-
-                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--grid)]">
-                    <div className="flex flex-wrap gap-1.5">
-                      {sys.stack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono-tech text-[10px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <Link
-                      href={`/work/${sys.slug}`}
-                      className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--border-strong)] bg-[var(--inset)] hover:border-[var(--flame)] hover:text-[var(--flame)] text-[var(--ink)] inline-flex items-center gap-1"
-                    >
-                      <span>Case Study</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </SpotlightCard>
-              </StaggerReveal>
-            ))}
-          </div>
+          <CoreWorkSpotlight systems={FEATURED_SYSTEMS} />
         </div>
       </section>
 

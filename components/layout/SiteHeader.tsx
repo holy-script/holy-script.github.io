@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { Command, Grid2x2, Menu, Moon, Sun, X } from "lucide-react";
+import { Command, Menu, Moon, Sun, X } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { useSite } from "@/components/providers/SiteProviders";
 
@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/experience", label: "Experience" },
   { href: "/lab", label: "Lab" },
+  { href: "/creative", label: "Creative" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
@@ -26,7 +27,7 @@ function isActiveRoute(pathname: string, href: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
-  const { theme, toggleTheme, blueprintMode, toggleBlueprint, pulse, setPaletteOpen } = useSite();
+  const { theme, toggleTheme, pulse, setPaletteOpen } = useSite();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [themeBurstKey, setThemeBurstKey] = useState(0);
   const shouldReduce = useReducedMotion();
@@ -115,22 +116,6 @@ export function SiteHeader() {
 
         {/* Right Utility Controls */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={toggleBlueprint}
-            aria-pressed={blueprintMode}
-            title="Toggle Blueprint / X-Ray wireframe mode (Shift+X)"
-            aria-label={blueprintMode ? "Disable Blueprint wireframe mode" : "Enable Blueprint wireframe mode"}
-            className={`tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] border flex items-center gap-1.5 ${
-              blueprintMode
-                ? "border-[var(--teal)] bg-[var(--elevated)] text-[var(--teal)] font-bold"
-                : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            <Grid2x2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span className="hidden xl:inline">{blueprintMode ? "X-Ray On" : "Grid"}</span>
-          </button>
-
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
