@@ -16,6 +16,7 @@ import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { MindOrbCanvas } from "@/components/interactive/MindOrbCanvas";
 import { HeroTelemetryPanel } from "@/components/interactive/HeroTelemetryPanel";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { MathCurveGlyph } from "@/components/MathCurveGlyph";
 
 const FEATURED_SYSTEMS = CASE_STUDIES.filter((cs) => cs.featured);
@@ -38,8 +39,8 @@ const PORTALS = [
   {
     href: "/lab",
     code: "03",
-    title: "Creative Coding Lab",
-    desc: "Parametric math curves, MarkovJunior grid rewriter & Game-Juice sandbox.",
+    title: "Live Lab & Prototypes",
+    desc: "Playable 2.5D Raycaster, Fabric cockpit, Jev FSM boss AI, Git Koi & SpriteStack.",
     icon: FlaskConical,
   },
   {
@@ -181,8 +182,9 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
-            {FEATURED_SYSTEMS.map((sys) => (
-              <SpotlightCard key={sys.slug} className="p-6 flex flex-col justify-between gap-5">
+            {FEATURED_SYSTEMS.map((sys, idx) => (
+              <StaggerReveal key={sys.slug} index={idx} className="h-full">
+                <SpotlightCard portal className="p-6 h-full flex flex-col justify-between gap-5">
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
                     <span className="font-mono-tech text-[11px] font-bold text-[var(--flame)]">
@@ -216,7 +218,8 @@ export default function HomePage() {
                     <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </StaggerReveal>
             ))}
           </div>
         </div>

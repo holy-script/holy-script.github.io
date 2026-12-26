@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 export const metadata: Metadata = {
   title: "Experience & Credentials — Palash Johri",
@@ -67,8 +68,9 @@ export default function ExperiencePage() {
           </div>
 
           <div className="relative pl-6 border-l border-[var(--border-strong)] space-y-8">
-            {experience.map((job) => (
-              <article key={job.id} className="relative">
+            {experience.map((job, idx) => (
+              <StaggerReveal key={job.id} index={idx}>
+                <article className="relative">
                 <span
                   aria-hidden="true"
                   className={`absolute -left-[29px] top-1.5 w-3 h-3 border ${
@@ -132,6 +134,7 @@ export default function ExperiencePage() {
                   ))}
                 </div>
               </article>
+              </StaggerReveal>
             ))}
           </div>
         </section>

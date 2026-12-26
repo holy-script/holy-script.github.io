@@ -7,6 +7,7 @@ import {
   Copy,
   Download,
   Flower2,
+  Grid2x2,
   Moon,
   Search,
   Sun,
@@ -36,6 +37,9 @@ export function CommandPalette() {
     setPaletteOpen,
     theme,
     toggleTheme,
+    blueprintMode,
+    toggleBlueprint,
+    triggerPulse,
     setCuratorOpen,
   } = useSite();
 
@@ -82,7 +86,7 @@ export function CommandPalette() {
       { id: "nav-home", group: "Navigate", label: "Home — Mind Orb & Overview", hint: "/", keywords: "home index orb", run: () => { router.push("/"); closePalette(); } },
       { id: "nav-work", group: "Navigate", label: "Work — Shipped Systems", hint: "/work", keywords: "work projects portfolio bento", run: () => { router.push("/work"); closePalette(); } },
       { id: "nav-exp", group: "Navigate", label: "Experience — Washitsu Timeline", hint: "/experience", keywords: "experience career chryselys flowspace iitm", run: () => { router.push("/experience"); closePalette(); } },
-      { id: "nav-lab", group: "Navigate", label: "Lab — Creative Coding Toys", hint: "/lab", keywords: "lab math curve markov junior game juice", run: () => { router.push("/lab"); closePalette(); } },
+      { id: "nav-lab", group: "Navigate", label: "Lab — Live Builds & Playable Prototypes", hint: "/lab", keywords: "lab raycast openfoci fabric jev fsm git koi spritestack", run: () => { router.push("/lab"); triggerPulse("flame"); closePalette(); } },
       { id: "nav-about", group: "Navigate", label: "About — Profile & Principles", hint: "/about", keywords: "about bio portrait now", run: () => { router.push("/about"); closePalette(); } },
       { id: "nav-resume", group: "Navigate", label: "Resume — Single-Source Dossier", hint: "/resume", keywords: "resume cv ats pdf", run: () => { router.push("/resume"); closePalette(); } },
       { id: "nav-contact", group: "Navigate", label: "Contact — Direct Transmission & QR", hint: "/contact", keywords: "contact email qr barcode", run: () => { router.push("/contact"); closePalette(); } },
@@ -113,6 +117,17 @@ export function CommandPalette() {
         },
       },
       {
+        id: "act-blueprint",
+        group: "Action",
+        label: blueprintMode ? "Disable Blueprint / X-Ray Wireframe Mode" : "Enable Blueprint / X-Ray Wireframe Mode",
+        hint: "Shift+X",
+        keywords: "blueprint wireframe xray grid drafting debug",
+        run: () => {
+          toggleBlueprint();
+          closePalette();
+        },
+      },
+      {
         id: "act-bloom",
         group: "Action",
         label: "Open Bloom Curator (Per-Position Flowers)",
@@ -120,6 +135,7 @@ export function CommandPalette() {
         keywords: "bloom flower palash aura curator",
         run: () => {
           setCuratorOpen(true);
+          triggerPulse("amber");
           closePalette();
         },
       },
@@ -133,6 +149,7 @@ export function CommandPalette() {
           try {
             await navigator.clipboard.writeText(IDENTITY.email);
             setCopiedEmail(true);
+            triggerPulse("teal");
             setTimeout(() => setCopiedEmail(false), 1800);
           } catch {
             // Ignore
@@ -147,6 +164,7 @@ export function CommandPalette() {
         hint: "PDF",
         keywords: "download pdf resume ats",
         run: () => {
+          triggerPulse("teal");
           const link = document.createElement("a");
           link.href = assetPath("/Palash_Johri_Resume.pdf");
           link.download = "Palash_Johri_Resume.pdf";
@@ -157,7 +175,7 @@ export function CommandPalette() {
     ];
 
     return [...navItems, ...caseItems, ...actions];
-  }, [router, theme, toggleTheme, setCuratorOpen, copiedEmail, closePalette]);
+  }, [router, theme, toggleTheme, blueprintMode, toggleBlueprint, triggerPulse, setCuratorOpen, copiedEmail, closePalette]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -278,6 +296,8 @@ export function CommandPalette() {
                     ) : (
                       <Moon className="w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
                     )
+                  ) : item.id === "act-blueprint" ? (
+                    <Grid2x2 className="w-3.5 h-3.5 text-[var(--teal)]" strokeWidth={1.75} aria-hidden="true" />
                   ) : item.id === "act-bloom" ? (
                     <Flower2 className="w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
                   ) : item.id === "act-email" ? (

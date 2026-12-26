@@ -18,10 +18,21 @@ import {
   type ThemeMode,
 } from "@/data/portfolio";
 
+export type PulseTone = "flame" | "teal" | "amber";
+
+interface PulseState {
+  key: number;
+  tone: PulseTone;
+}
+
 interface SiteContextValue {
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
+  blueprintMode: boolean;
+  toggleBlueprint: () => void;
+  pulse: PulseState;
+  triggerPulse: (tone?: PulseTone) => void;
   slots: BloomSlotsMap;
   setSlot: (slot: BloomSlotId, flowerId: number | null) => void;
   cycleSlot: (slot: BloomSlotId, dir?: 1 | -1) => void;
@@ -63,6 +74,8 @@ function parseStoredSlots(raw: string | null): BloomSlotsMap {
 
 export function SiteProviders({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [blueprintMode, setBlueprintMode] = useState(false);
+  const [pulse, setPulse] = useState<PulseState>({ key: 0, tone: "flame" });
   const [slots, setSlots] = useState<BloomSlotsMap>(DEFAULT_BLOOM_SLOTS);
   const [auraLevel, setAuraLevelState] = useState<AuraLevel>("soft");
   const [curatorOpen, setCuratorOpen] = useState(false);
@@ -126,29 +139,62 @@ export function SiteProviders({ children }: { children: ReactNode }) {
     }
   }, [auraLevel, hydrated]);
 
-  // Global Cmd+K / Ctrl+K shortcut for CommandPalette
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.dataset.blueprint = blueprintMode ? "on" : "off";
+  }, [blueprintMode, hydrated]);
+
+  const triggerPulse = useCallback((tone: PulseTone = "flame") => {
+    setPulse((prev) => ({ key: prev.key + 1, tone }));
+  }, []);
+
+  const toggleBlueprint = useCallback(() => {
+    setBlueprintMode((prev) => {
+      const next = !prev;
+      setPulse((p) => ({ key: p.key + 1, tone: next ? "teal" : "amber" }));
+      return next;
+    });
+  }, []);
+
+  // Global Cmd+K / Ctrl+K shortcut for CommandPalette & Shift+X for Blueprint mode
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
+        return;
+      }
+      if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "x") {
+        const target = e.target as HTMLElement | null;
+        const tag = target?.tagName?.toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select" || target?.isContentEditable) {
+          return;
+        }
+        e.preventDefault();
+        toggleBlueprint();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [toggleBlueprint]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);
-  }, []);
+    triggerPulse(next === "light" ? "amber" : "flame");
+  }, [triggerPulse]);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
-  }, []);
+    setThemeState((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      triggerPulse(next === "light" ? "amber" : "flame");
+      return next;
+    });
+  }, [triggerPulse]);
 
   const setSlot = useCallback((slot: BloomSlotId, flowerId: number | null) => {
     setSlots((prev) => ({ ...prev, [slot]: flowerId }));
-  }, []);
+    triggerPulse("flame");
+  }, [triggerPulse]);
 
   const cycleSlot = useCallback((slot: BloomSlotId, dir: 1 | -1 = 1) => {
     setSlots((prev) => {
@@ -159,7 +205,8 @@ export function SiteProviders({ children }: { children: ReactNode }) {
         (safeIdx + dir + CYCLE_SEQUENCE.length) % CYCLE_SEQUENCE.length;
       return { ...prev, [slot]: CYCLE_SEQUENCE[nextIdx] };
     });
-  }, []);
+    triggerPulse("amber");
+  }, [triggerPulse]);
 
   const resetSlots = useCallback(() => {
     setSlots(DEFAULT_BLOOM_SLOTS);
@@ -175,6 +222,10 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       theme,
       setTheme,
       toggleTheme,
+      blueprintMode,
+      toggleBlueprint,
+      pulse,
+      triggerPulse,
       slots,
       setSlot,
       cycleSlot,
@@ -190,6 +241,10 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       theme,
       setTheme,
       toggleTheme,
+      blueprintMode,
+      toggleBlueprint,
+      pulse,
+      triggerPulse,
       slots,
       setSlot,
       cycleSlot,

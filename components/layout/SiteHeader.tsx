@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Command, Menu, Moon, Sun, X } from "lucide-react";
+import { Command, Grid2x2, Menu, Moon, Sun, X } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { useSite } from "@/components/providers/SiteProviders";
 
@@ -26,7 +26,7 @@ function isActiveRoute(pathname: string, href: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
-  const { theme, toggleTheme, setPaletteOpen } = useSite();
+  const { theme, toggleTheme, blueprintMode, toggleBlueprint, pulse, setPaletteOpen } = useSite();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [themeBurstKey, setThemeBurstKey] = useState(0);
   const shouldReduce = useReducedMotion();
@@ -36,8 +36,30 @@ export function SiteHeader() {
     setThemeBurstKey((k) => k + 1);
   };
 
+  const pulseColor =
+    pulse.tone === "teal"
+      ? "var(--teal)"
+      : pulse.tone === "amber"
+      ? "var(--amber)"
+      : "var(--flame)";
+
   return (
-    <header className="no-print sticky top-0 z-30 w-full border-b border-[var(--grid)] bg-[var(--header-bg)] backdrop-blur-md">
+    <header className="no-print sticky top-0 z-30 w-full border-b border-[var(--grid)] bg-[var(--header-bg)] backdrop-blur-md overflow-hidden">
+      {/* Glance-style Top-Edge Radial Light Burst (GPU-composited transform + opacity only) */}
+      {pulse.key > 0 && !shouldReduce && (
+        <motion.span
+          key={pulse.key}
+          initial={{ opacity: 0.9, scaleX: 0.18 }}
+          animate={{ opacity: 0, scaleX: 1.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 right-0 h-[3px] origin-center z-40"
+          style={{
+            background: `radial-gradient(ellipse at center, ${pulseColor} 0%, transparent 72%)`,
+            boxShadow: `0 0 22px 2px ${pulseColor}`,
+          }}
+        />
+      )}
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Monogram & Domain */}
         <div className="flex items-center gap-2.5 min-w-0">
@@ -87,6 +109,22 @@ export function SiteHeader() {
 
         {/* Right Utility Controls */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleBlueprint}
+            aria-pressed={blueprintMode}
+            title="Toggle Blueprint / X-Ray wireframe mode (Shift+X)"
+            aria-label={blueprintMode ? "Disable Blueprint wireframe mode" : "Enable Blueprint wireframe mode"}
+            className={`tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] border flex items-center gap-1.5 ${
+              blueprintMode
+                ? "border-[var(--teal)] bg-[var(--elevated)] text-[var(--teal)] font-bold"
+                : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            <Grid2x2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span className="hidden xl:inline">{blueprintMode ? "X-Ray On" : "Grid"}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}

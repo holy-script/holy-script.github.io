@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES, type ProjectCategory } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
 import { JuicyMeter } from "@/components/interactive/JuicyMeter";
+import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
 const FILTERS: Array<"All" | ProjectCategory> = [
   "All",
@@ -52,10 +53,11 @@ export function WorkGallery() {
 
       {/* Bento / Tatami Project Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
-        {visible.map((sys) => {
+        {visible.map((sys, idx) => {
           const primaryKpi = sys.kpis[0];
           return (
-            <SpotlightCard key={sys.slug} className="p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <StaggerReveal key={sys.slug} index={idx} className="h-full">
+              <SpotlightCard portal className="p-6 sm:p-7 h-full flex flex-col justify-between gap-5">
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--grid)]">
                   <div className="font-mono-tech text-[11px]">
@@ -120,7 +122,8 @@ export function WorkGallery() {
                   </Link>
                 </div>
               </div>
-            </SpotlightCard>
+              </SpotlightCard>
+            </StaggerReveal>
           );
         })}
       </div>

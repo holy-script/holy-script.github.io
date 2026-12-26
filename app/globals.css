@@ -113,7 +113,7 @@ body {
   filter: var(--petal-shadow);
 }
 
-/* Cursor Spotlight & Reflective Rim Cards */
+/* Cursor Spotlight & Reflective Rim Cards + Desktop 3D Portal Tilt */
 .spotlight-card {
   position: relative;
   background-color: var(--surface);
@@ -132,14 +132,58 @@ body {
     transparent 62%
   );
   transition: opacity 220ms ease;
+  z-index: 1;
 }
 
 .spotlight-card:hover::before {
   opacity: 1;
 }
 
-/* Tactile buttons (Emil Kowalski / Pebbles Game Juice) */
+/* 3D Portal Card: active ONLY on fine-pointer desktop hover */
+.portal-card {
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portal-card {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 220ms var(--ease-out-expo),
+      border-color 180ms ease,
+      background-color 180ms ease;
+    will-change: transform;
+  }
+
+  .portal-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 179, 71, 0.08) 48%,
+      rgba(255, 83, 26, 0.14) 52%,
+      transparent 72%
+    );
+    transition: opacity 240ms ease;
+    z-index: 1;
+  }
+
+  .portal-card:hover::after {
+    opacity: 1;
+  }
+
+  .portal-card > .portal-depth {
+    transform: translateZ(12px);
+  }
+}
+
+/* Tactile buttons (Emil Kowalski / Pebbles Game Juice + Ember Sheen Sweep) */
 .tactile-btn {
+  position: relative;
+  overflow: hidden;
   transition:
     background-color 160ms ease,
     border-color 160ms ease,
@@ -154,11 +198,66 @@ body {
       border-color 160ms ease,
       color 160ms ease;
   }
+  .tactile-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 75%
+    );
+    transform: translateX(-120%);
+    transition: transform 520ms var(--ease-out-expo);
+  }
+  .tactile-btn:hover::before {
+    transform: translateX(120%);
+  }
   .tactile-btn:hover {
     transform: translateY(-1px);
   }
   .tactile-btn:active {
     transform: scale(0.985);
+  }
+}
+
+/* Blueprint / X-Ray Wireframe Mode (Shift+X) */
+:root[data-blueprint="on"] body {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--teal) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--teal) 14%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+:root[data-blueprint="on"] section,
+:root[data-blueprint="on"] article,
+:root[data-blueprint="on"] header,
+:root[data-blueprint="on"] aside {
+  outline: 1px dashed color-mix(in srgb, var(--teal) 45%, transparent);
+  outline-offset: -1px;
+}
+
+:root[data-blueprint="on"] .spotlight-card,
+:root[data-blueprint="on"] .portal-card {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 35%, transparent);
+}
+
+/* Animated Architecture Fly-Lines */
+@media (prefers-reduced-motion: no-preference) {
+  .arch-flyline {
+    stroke-dasharray: 6 10;
+    animation: arch-fly 1.8s linear infinite;
+  }
+}
+
+@keyframes arch-fly {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 

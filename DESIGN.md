@@ -39,19 +39,21 @@ Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh
 
 ## 3. Multi-Page Static App Router Architecture
 
-- `/` — 3-second hook, WebGL2/GLSL OpenFOCI Mind Orb (`MindOrbCanvas`), interactive Game-Juice CLI/KPI strip (`HeroTelemetryPanel`), curated 4-card flagship Bento (`SpotlightCard`), quick route portals.
-- `/work` — Filterable Bento/Tatami showcase (`All`, `AI Systems`, `Hardware & DSP`, `Full-Stack SaaS`).
-- `/work/[slug]` — Static case studies (`fabric`, `openfoci`, `qagent`, `smarturlink`, `secondbeat`) with Problem → Clickable SVG `ArchitectureDiagram` → `JuicyMeter` telemetry → Engineering Tradeoffs → Next/Prev pagination.
+- `/` — 3-second hook, tiered WebGL2/GLSL OpenFOCI Mind Orb (`MindOrbCanvas` — analytic low-power tier on mobile/coarse pointers, 22-step raymarch on desktop, scroll-pause throttling), interactive Game-Juice CLI/KPI strip (`HeroTelemetryPanel`), curated 4-card flagship 3D Portal Bento (`SpotlightCard` with `portal`), quick route portals.
+- `/work` — Filterable Bento/Tatami showcase (`All`, `AI Systems`, `Hardware & DSP`, `Full-Stack SaaS`) with desktop-only 3D Portal cards and frame-offset stagger reveals.
+- `/work/[slug]` — Static case studies (`fabric`, `openfoci`, `qagent`, `smarturlink`, `secondbeat`) with Problem → Clickable SVG `ArchitectureDiagram` (Flat vs. Exploded Stack toggle + animated fly-lines) → `JuicyMeter` telemetry → Engineering Tradeoffs → Next/Prev pagination.
 - `/experience` — Washitsu vertical chronological timeline driven by `data/resume.ts` (all 5 verified roles) + sticky Education (`IIT Madras`, `ZJU / UIUC`) & Honors (`AZ-204`, `FOSSEE`, `JLPT N5`).
-- `/lab` — Interactive Creative Coding Playground: `MathCurveStudio`, `MarkovGridLab`, `GameJuiceSandbox`.
+- `/lab` — Authentic HolyScript Live Lab & Playable Prototypes: click-to-launch sandboxed embeds (`LabEmbedCard`) for `raycast` (`raycast-rosy.vercel.app`) & `fabric` (`fabric-one-sage.vercel.app`), real-code `JevFsmExplorer` grounded in `jev-fsm-demo/game/boss/defs.ts`, plus `OpenFOCI`, `Git Koi` (click-to-animate poster), and `SpriteStack Bullet Hell`.
 - `/about` — Clean engineering profile, **flower-free** studio portrait frame (`/assets/portrait.webp`), Engineering Principles Bento, technical `/now` focus, and modular `OFF_SCREEN_NOTES`.
 - `/resume` — Single-source-of-truth dossier compiled from `resume/resume.yaml` (`npm run resume:build`), 1-page ATS PDF, print CSS, Markdown copy, `/resume.json`, `/llms.txt`.
 - `/contact` — Direct transmission, copy email, AI-agent endpoints, upgraded scannable `HolyScriptBarcode` QR + SVG export.
 
 ---
 
-## 4. Botanical Aura & Per-Position Bloom Curator
+## 4. Botanical Aura, Glance Pulse & Blueprint X-Ray Mode
 
 - All 10 transparent WebP cutouts (`public/assets/flowers/01.webp`–`10.webp`) are retained and managed via `BloomProvider` + `BloomCurator` (`Blooms` floating button & `⌘K`).
 - Four independent slots (`hero: #01`, `work: #04`, `about: #07`, `footer: #03`) render via `<BloomAccent />` with layered radial Botanical Aura glow (`Soft` / `Rich` / `Off`), persisted in `localStorage` (`hs-bloom-slots`, `hs-bloom-aura`).
+- **Glance-Style Top-Edge Light Bursts:** `SiteProviders.triggerPulse("flame" | "teal" | "amber")` drives a zero-layout-shift GPU-composited radial halo strip in `SiteHeader` on theme toggles, Blueprint mode toggles, Bloom cycling, email copy, and `⌘K` actions.
+- **Blueprint / X-Ray Wireframe Mode:** Toggle via `SiteHeader` Grid button, `⌘K`, or `Shift+X` (`data-blueprint="on"`). Adds drafting grid overlay and dashed architectural frames without compromising contrast.
 - **Portrait Rule:** `/assets/portrait.webp` on `/about` is framed in a clean, flower-free architectural studio box.
