@@ -3,9 +3,9 @@
 > Based in Hyderabad, India (IST). Full-Stack & Agentic AI Engineer working directly with enterprise and startup teams to design, lead, and ship production AI agents and full-stack software across Next.js, TypeScript, FastAPI, LangGraph, AWS Bedrock, and MCP.
 
 ## Contact & Endpoints
-- Website: https://holy-script.github.io/holyscript/
-- Resume PDF (1-Page ATS): https://holy-script.github.io/holyscript//Palash_Johri_Resume.pdf
-- JSON Resume: https://holy-script.github.io/holyscript//resume.json
+- Website: https://holy-script.github.io/
+- Resume PDF (1-Page ATS): https://holy-script.github.io//Palash_Johri_Resume.pdf
+- JSON Resume: https://holy-script.github.io//resume.json
 - Email: palashjohricool@gmail.com
 - Phone: +91 9559268346
 - GitHub: https://github.com/holy-script

@@ -42,8 +42,8 @@ export const BLOOM_SLOT_META: { id: BloomSlotId; label: string; location: string
 export const IDENTITY = {
   name: "Palash Johri",
   monogram: "[P]",
-  domain: "holyscript.tech",
-  domainUrl: "https://holyscript.tech",
+  domain: "holy-script.github.io",
+  domainUrl: "https://holy-script.github.io",
   email: "palashjohricool@gmail.com",
   phone: "+91 9559268346",
   location: "Hyderabad, India (IST)",

@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/portfolio";
 import { ArchitectureDiagram } from "@/components/interactive/ArchitectureDiagram";
 import { JuicyMeter } from "@/components/interactive/JuicyMeter";
+import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
+import { DEMO_MEDIA } from "@/data/demo-media";
 
 export const dynamicParams = false;
 
@@ -110,6 +112,13 @@ export default async function CaseStudyPage({
           </div>
         </div>
       </header>
+
+      {/* Optional Rendered Demo Trailer (Core Work studies) */}
+      {DEMO_MEDIA[study.slug] && (
+        <section aria-label={`${study.title} demo trailer`} className="border border-[var(--grid)] bg-[var(--surface)] overflow-hidden">
+          <ProjectDemoMedia slug={study.slug} tall />
+        </section>
+      )}
 
       {/* Executive Readout Bar */}
       <section

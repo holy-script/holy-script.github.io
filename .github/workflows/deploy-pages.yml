@@ -35,9 +35,15 @@ jobs:
 
       - name: Build static export for GitHub Pages
         env:
-          NEXT_PUBLIC_BASE_PATH: /holyscript
           NEXT_PUBLIC_BUILD_SHA: ${{ github.sha }}
-        run: npm run build
+        run: |
+          if [ "${{ github.repository }}" = "holy-script/holy-script.github.io" ]; then
+            export NEXT_PUBLIC_BASE_PATH=""
+          else
+            export NEXT_PUBLIC_BASE_PATH="/holyscript"
+          fi
+          echo "Building with NEXT_PUBLIC_BASE_PATH='${NEXT_PUBLIC_BASE_PATH}'"
+          npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -81,7 +81,7 @@ export const RESUME_DATA: ResumeData = {
     "label": "Full-Stack & Agentic AI Engineer",
     "email": "palashjohricool@gmail.com",
     "phone": "+91 9559268346",
-    "website": "https://holy-script.github.io/holyscript/",
+    "website": "https://holy-script.github.io/",
     "location": {
       "city": "Hyderabad",
       "region": "Telangana",

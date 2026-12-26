@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import QRCode from "qrcode";
 import { Download } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { LINKS_URL } from "@/lib/site";
 
 interface HolyScriptBarcodeProps {
   url?: string;
@@ -27,7 +28,7 @@ function isFinderCore(r: number, c: number, size: number): boolean {
  * and mobile cameras decode reliably in both Dark and Light themes.
  */
 export function HolyScriptBarcode({
-  url = "https://holy-script.github.io/holyscript/links/",
+  url = LINKS_URL,
   showSvgExport = true,
 }: HolyScriptBarcodeProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { assetPath } from "@/lib/assets";
+import { SITE_URL } from "@/lib/site";
 import { SiteProviders } from "@/components/providers/SiteProviders";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -25,7 +26,6 @@ function readBuildSha(): string {
 
 const BUILD_SHA = readBuildSha();
 
-const SITE_URL = "https://holy-script.github.io/holyscript/";
 const OG_IMAGE_URL = `${SITE_URL}og-image.png`;
 
 export const metadata: Metadata = {

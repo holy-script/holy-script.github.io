@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 
-const DEFAULT_URL = "https://holy-script.github.io/holyscript/";
+const DEFAULT_URL = "https://holy-script.github.io/";
 const ROUTES = [
   "/",
   "/work/",
@@ -25,6 +25,14 @@ const ARTIFACTS = [
   "site.webmanifest",
   "robots.txt",
   "sitemap.xml",
+  "assets/demos/enterprise-pharma-ai.mp4",
+  "assets/demos/enterprise-pharma-ai.webp",
+  "assets/demos/qagent.mp4",
+  "assets/demos/qagent.webp",
+  "assets/demos/smarturlink.mp4",
+  "assets/demos/smarturlink.webp",
+  "assets/demos/fabric.mp4",
+  "assets/demos/fabric.webp",
 ];
 
 function parseArgs(argv) {
@@ -196,6 +204,12 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         if (spotlightOk !== 1) {
           errors.push(`[Desktop] missing CoreWorkSpotlight on /`);
         }
+        const homeVideoOk = await page.locator("[data-core-spotlight='true'] video").count();
+        if (homeVideoOk < 1) {
+          errors.push(`[Desktop] expected looping <video> inside CoreWorkSpotlight on /`);
+        } else {
+          console.log(`[verify-live] desktop / CoreWorkSpotlight <video> present`);
+        }
         const heroWidth = await page.evaluate(() => {
           const el = document.querySelector("main section");
           return el ? el.getBoundingClientRect().width : 0;
@@ -208,6 +222,15 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
         if (!ogImage || !ogImage.includes("og-image.png")) {
           errors.push(`[Desktop] missing/invalid og:image meta: ${ogImage}`);
+        }
+      }
+
+      if (route === "/work/fabric/") {
+        const videoCount = await page.locator("video").count();
+        if (videoCount < 1) {
+          errors.push(`[Desktop] expected demo <video> on /work/fabric/`);
+        } else {
+          console.log(`[verify-live] desktop /work/fabric/ demo <video> present`);
         }
       }
 

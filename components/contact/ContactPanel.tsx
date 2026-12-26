@@ -5,12 +5,12 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, FileText, Mail, Send } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { assetPath } from "@/lib/assets";
+import { LINKS_URL } from "@/lib/site";
 import { HolyScriptBarcode } from "@/components/HolyScriptBarcode";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 
 const FABRIC_API_BASE =
   process.env.NEXT_PUBLIC_FABRIC_API_URL || "https://fabric-one-sage.vercel.app";
-const LIVE_LINKS_URL = "https://holy-script.github.io/holyscript/links/";
 
 type PingStatus = "idle" | "sending" | "sent" | "fallback";
 
@@ -263,7 +263,7 @@ export function ContactPanel() {
 
       {/* Right: High-Contrast QR + Machine-Readable Endpoints (5 cols) */}
       <div className="lg:col-span-5 bg-[var(--inset)] p-6 sm:p-8 flex flex-col justify-between gap-6">
-        <HolyScriptBarcode url={LIVE_LINKS_URL} showSvgExport />
+        <HolyScriptBarcode url={LINKS_URL} showSvgExport />
 
         <div className="border border-[var(--grid)] bg-[var(--surface)] p-5 space-y-3">
           <div className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--teal)]">
