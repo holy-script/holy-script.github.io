@@ -25,8 +25,8 @@ export default function AboutPage() {
       <header className="relative border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8">
         <BloomAccent slot="about" />
         <div className="pr-14 sm:pr-24">
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-            04 // ENGINEER PROFILE
+          <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
+            About
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
             About Palash Johri
@@ -56,30 +56,30 @@ export default function AboutPage() {
               className="relative z-10 w-full h-full object-contain object-bottom"
             />
           </div>
-          <div className="w-full max-w-[256px] flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+          <div className="w-full max-w-[256px] flex items-center justify-center font-mono-tech text-[11px] text-[var(--muted)]">
             <span>{IDENTITY.location}</span>
-            <span className="text-[var(--teal)]">STUDIO FRAME</span>
           </div>
         </div>
 
         <div className="lg:col-span-8 bg-[var(--surface)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
           <div className="space-y-4">
-            <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--amber)]">
-              BACKGROUND // SYSTEMS &amp; PRODUCT CRAFT
+            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--amber)]">
+              Background
             </span>
             <h2 className="font-display text-3xl text-[var(--ink)]">
-              Bridging autonomous AI pipelines, low-level BLE hardware, and tactile web interfaces.
+              Client-facing AI consulting, full-stack architecture, and hands-on team leadership.
             </h2>
             <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              At Chryselys in Hyderabad, I lead cross-functional teams building enterprise
-              pharmaceutical AI platforms — segmentation, trend forecasting, and document-interactive
-              chat dashboards using Next.js, TypeScript, FastAPI, LangGraph, and AWS Bedrock.
+              At Chryselys in Hyderabad, I work directly with global pharmaceutical stakeholders and
+              lead cross-functional engineering teams delivering production AI platforms —
+              segmentation, trend forecasting, and document-interactive chat dashboards on Next.js,
+              TypeScript, FastAPI, LangGraph, AWS S3, and AWS Bedrock.
             </p>
             <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              Outside client work, I focus on local-first and right-to-repair engineering:
-              reverse-engineering orphaned Tinylogics FOCI wearables in OpenFOCI, building a
-              personal cybernetic OS with a 13-tool MCP server in The Fabric, and automating
-              self-healing Playwright QA journeys in QAgent.
+              Outside client work, I build practical agent tooling and personal workflows — self-healing
+              E2E QA automation (QAgent), a 13-tool MCP workflow hub (The Fabric), and commercial SaaS
+              launches — alongside side-quest game/engine prototypes and right-to-repair hardware
+              projects like OpenFOCI.
             </p>
           </div>
 
@@ -127,9 +127,9 @@ export default function AboutPage() {
         <div className="lg:col-span-7 bg-[var(--surface)] p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--grid)]">
             <h2 className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--teal)]">
-              TECHNICAL /NOW FOCUS
+              Current Focus
             </h2>
-            <span className="font-mono-tech text-[10px] text-[var(--muted)]">ACTIVE SPRINTS</span>
+            <span className="font-mono-tech text-[10px] text-[var(--muted)]">/now</span>
           </div>
           <ul className="space-y-3.5">
             {TECHNICAL_NOW.map((item) => (

@@ -40,8 +40,8 @@ export function ContactPanel() {
           </h2>
 
           <p className="text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
-            Reach out for staff/senior engineering roles, agentic AI pipelines, BLE/hardware
-            telemetry architecture, or production full-stack systems.
+            Reach out for senior/staff Full-Stack &amp; Agentic AI roles, client-facing AI
+            delivery, or production software architecture.
           </p>
         </div>
 

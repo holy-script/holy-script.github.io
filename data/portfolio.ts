@@ -48,33 +48,49 @@ export const IDENTITY = {
   phone: "+91 9559268346",
   location: "Hyderabad, India (IST)",
   shortLocation: "HYD · IST",
-  availability: "Open to select staff / AI systems builds",
+  availability: "Available for high-impact Full-Stack & Agentic AI roles",
   githubHandle: "@holy-script",
   githubUrl: "https://github.com/holy-script",
   linkedinHandle: "/in/palash-johri-3301",
   linkedinUrl: "https://www.linkedin.com/in/palash-johri-3301/",
   devpostHandle: "@holy-script",
   devpostUrl: "https://devpost.com/holy-script",
-  roleTitle: "Full-Stack & AI Systems Engineer",
+  roleTitle: "Full-Stack & Agentic AI Engineer",
   heroSubline:
-    "Building autonomous AI agents, reverse-engineered hardware telemetry, and production full-stack systems.",
+    "I work directly with clients and lead engineering teams across frontend, backend, and agentic workflows — turning messy business problems into reliable systems.",
 };
 
 export const CORE_STACK = [
-  "Next.js",
   "TypeScript",
+  "Next.js",
   "React",
   "Python",
   "FastAPI",
   "LangGraph",
-  "LangChain",
   "AWS Bedrock",
   "MCP",
   "PostgreSQL",
-  "Redis",
   "Supabase",
+  "Docker",
   "Playwright",
-  "BLE",
+];
+
+export const PROOF_BAR_ITEMS = [
+  {
+    title: "Enterprise AI Delivery",
+    detail: "Leading pharma AI platforms at Chryselys",
+    tone: "flame" as const,
+  },
+  {
+    title: "Multi-Language Production SaaS",
+    detail: "SmartURLink shipped across 5 locales",
+    tone: "amber" as const,
+  },
+  {
+    title: "Production Agent Reliability",
+    detail: "419+ automated tests · 13 MCP tools",
+    tone: "teal" as const,
+  },
 ];
 
 export interface JuicyKpiMetric {
@@ -88,31 +104,31 @@ export interface JuicyKpiMetric {
 export const HOME_JUICY_KPIS: JuicyKpiMetric[] = [
   {
     id: "fabric",
-    label: "Fabric OS Suite",
+    label: "The Fabric Test Suite",
     valueText: "419+ Tests",
     percent: 96,
-    detail: "0 failures • 13 MCP tools • 3,843+ KB nodes",
-  },
-  {
-    id: "openfoci",
-    label: "OpenFOCI BLE DSP",
-    valueText: "10 Hz",
-    percent: 88,
-    detail: "WeChat AirSync (0xFEE7) • CoreBluetooth • PyPI v0.1.1",
+    detail: "0 failures · 13 MCP tools · 3,843+ knowledge nodes",
   },
   {
     id: "qagent",
-    label: "QAgent System-1",
+    label: "QAgent Fast Path",
     valueText: "~300ms",
-    percent: 78,
-    detail: "Jev fast DOM router + Bedrock Claude Sonnet 4 recovery",
+    percent: 82,
+    detail: "Jev DOM targeting + Bedrock Claude Sonnet 4 recovery",
   },
   {
     id: "smarturlink",
     label: "SmartURLink SaaS",
     valueText: "5 Locales",
     percent: 92,
-    detail: "Stripe billing • Supabase RLS • Production i18n",
+    detail: "Stripe billing · Supabase RLS · Production i18n",
+  },
+  {
+    id: "openfoci",
+    label: "OpenFOCI Driver",
+    valueText: "PyPI v0.1.1",
+    percent: 88,
+    detail: "10 Hz respiration DSP · Local-first BLE driver",
   },
 ];
 
@@ -131,12 +147,24 @@ export const TERMINAL_TABS: TerminalTab[] = [
     label: "fabric",
     command: "fabric mcp --status",
     lines: [
-      { prefix: ">", text: "13 MCP tools online • 3,843+ knowledge nodes", tone: "teal" },
-      { prefix: ">", text: "419+ tests passing • 0 failures • CI clean", tone: "amber" },
-      { prefix: ">", text: "4F governor + Dynamic Island OLED HUD synced", tone: "flame" },
+      { prefix: ">", text: "13 MCP tools online · 3,843+ knowledge nodes", tone: "teal" },
+      { prefix: ">", text: "419+ tests passing · 0 failures", tone: "amber" },
+      { prefix: ">", text: "Firestore, Notion, Calendar & Telegram synced", tone: "flame" },
     ],
-    footerLeft: "MESH_STATE: ACTIVE",
+    footerLeft: "STATUS: ACTIVE",
     footerRight: "BUN + TS 5.6",
+  },
+  {
+    id: "qagent",
+    label: "qagent",
+    command: "qagent run --mode hybrid",
+    lines: [
+      { prefix: ">", text: "Fast path: Jev (~300ms DOM target matching)", tone: "teal" },
+      { prefix: ">", text: "Escalation: Claude Sonnet 4 (AWS Bedrock)", tone: "amber" },
+      { prefix: ">", text: "Pinned Chromium · Fernet masking · Axe a11y", tone: "flame" },
+    ],
+    footerLeft: "GRAPH: @XYFLOW",
+    footerRight: "SSE STREAM",
   },
   {
     id: "openfoci",
@@ -144,27 +172,16 @@ export const TERMINAL_TABS: TerminalTab[] = [
     command: "openfoci stream --ble 0xFEE7",
     lines: [
       { prefix: ">", text: "WeChat AirSync auth OK (MD5 WriteKey handshake)", tone: "teal" },
-      { prefix: ">", text: "10 Hz diaphragmatic DSP • CoreBluetooth active", tone: "amber" },
-      { prefix: ">", text: "Mind Orb WebGL synced • MQTT discovery live", tone: "flame" },
+      { prefix: ">", text: "10 Hz diaphragmatic DSP · CoreBluetooth active", tone: "amber" },
+      { prefix: ">", text: "Local SQLite & MQTT Home Assistant export live", tone: "flame" },
     ],
     footerLeft: "GATT: 0xFEE7",
     footerRight: "PYPI v0.1.1",
   },
-  {
-    id: "qagent",
-    label: "qagent",
-    command: "qagent run --mode hybrid",
-    lines: [
-      { prefix: ">", text: "System 1: Jev (~300ms DOM target matching)", tone: "teal" },
-      { prefix: ">", text: "System 2: Claude Sonnet 4 (AWS Bedrock) • Ready", tone: "amber" },
-      { prefix: ">", text: "Pinned Chromium + Fernet masking + Axe a11y", tone: "flame" },
-    ],
-    footerLeft: "GRAPH: @XYFLOW",
-    footerRight: "SSE STREAM",
-  },
 ];
 
-export type ProjectCategory = "AI Systems" | "Hardware & DSP" | "Full-Stack SaaS";
+export type ProjectCategory = "Enterprise AI" | "Agentic AI" | "Full-Stack SaaS" | "Hardware & R&D";
+export type ProjectTrack = "core" | "sidequest";
 
 export interface ArchNode {
   id: string;
@@ -189,8 +206,9 @@ export interface ProjectTradeoff {
 }
 
 export interface CaseStudy {
-  slug: "fabric" | "openfoci" | "qagent" | "smarturlink" | "secondbeat";
+  slug: "enterprise-pharma-ai" | "qagent" | "smarturlink" | "fabric" | "openfoci" | "secondbeat";
   code: string;
+  track: ProjectTrack;
   category: ProjectCategory;
   tag: string;
   title: string;
@@ -198,6 +216,10 @@ export interface CaseStudy {
   badge: string;
   timeframe: string;
   featured: boolean;
+  contextClient: string;
+  myRole: string;
+  coreConstraint: string;
+  verifiedOutcome: string;
   summary: string;
   problem: string;
   architectureSummary: string;
@@ -212,266 +234,165 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: "fabric",
-    code: "SYS-01",
-    category: "AI Systems",
-    tag: "CYBERNETIC META-OS",
-    title: "The Fabric (4F Meta-OS)",
-    tagline: "Personal cybernetic OS, 13-tool MCP server & 3,843+ node knowledge graph.",
-    badge: "419+ TESTS // 13 MCP TOOLS",
-    timeframe: "2024 – Present",
+    slug: "enterprise-pharma-ai",
+    code: "01",
+    track: "core",
+    category: "Enterprise AI",
+    tag: "Enterprise AI Delivery",
+    title: "Enterprise Pharma AI Platforms",
+    tagline:
+      "Production segmentation, trend forecasting, and document-interactive AI chat dashboards on AWS Bedrock.",
+    badge: "Chryselys · Enterprise",
+    timeframe: "Aug 2025 – Present",
     featured: true,
+    contextClient: "Global pharmaceutical clients (anonymized), Chryselys",
+    myRole: "Associate — Technical Lead & Client-Facing Engineer",
+    coreConstraint: "Enterprise security, auditability & stakeholder trust across regulated data",
+    verifiedOutcome: "Shipped multi-module AI analytics & chat dashboards; mentoring & interviewing engineers",
     summary:
-      "Cybernetic personal OS uniting FOCI wearable bio-telemetry, macOS ambient daemons, Telegram bot, Dynamic Island OLED HUD, a 3,843+ node Barnes-Hut force-directed knowledge graph, 13-tool MCP server, and 419+ passing tests.",
+      "Leading cross-functional teams delivering enterprise pharmaceutical AI platforms — covering customer segmentation, trend forecasting, and document-interactive AI chat dashboards using Next.js, TypeScript, FastAPI, LangGraph, AWS S3, and AWS Bedrock.",
     problem:
-      "Personal knowledge vaults, wearable respiration streams, calendar allocations, and agentic workflows lived across disconnected tools with zero shared state or real-time governance.",
+      "Enterprise analytics teams relied on static slide decks and slow manual queries across fragmented documents, forecasting tables, and segmentation reports.",
     architectureSummary:
-      "Unified Bun/TypeScript event bus bridging ambient macOS & FOCI BLE daemons into Firestore and a 13-tool Model Context Protocol (MCP) server, surfacing live state through a Next.js cockpit, Dynamic Island OLED HUD, and Barnes-Hut knowledge constellation.",
+      "Next.js/TypeScript interactive dashboards backed by FastAPI services, LangGraph orchestration pipelines, AWS S3 document ingestion, and AWS Bedrock foundation models with structured retrieval and citation grounding.",
     impactSummary:
-      "3,843+ indexed knowledge nodes, 13 callable MCP tools used by coding agents, and 419+ automated tests passing with zero failures.",
-    stack: ["TypeScript", "Bun", "Next.js", "MCP", "Firestore", "Gemini 2.5"],
-    links: [
-      { label: "GitHub /fabric", href: "https://github.com/holy-script/fabric" },
-      { label: "Live Cockpit", href: "https://fabric-one-sage.vercel.app" },
-    ],
+      "Delivered production AI workflows directly to enterprise stakeholders while leading architecture reviews, sprint execution, and full-stack hiring/mentorship.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "LangGraph", "AWS Bedrock", "AWS S3"],
+    links: [{ label: "Experience Timeline", href: "/experience" }],
     kpis: [
       {
-        id: "fabric-tests",
-        label: "Automated Test Coverage",
-        valueText: "419+ Passing",
-        percent: 96,
-        detail: "Verified suite across daemons, MCP tools, and state transitions",
+        id: "pharma-delivery",
+        label: "Delivery Scope",
+        valueText: "3 AI Modules",
+        percent: 94,
+        detail: "Segmentation, trend forecasting, and document-interactive chat dashboards",
       },
       {
-        id: "fabric-kb",
-        label: "Knowledge Vault Synapses",
-        valueText: "3,843+ Nodes",
-        percent: 91,
-        detail: "Barnes-Hut force-directed graph indexed for hybrid search",
+        id: "pharma-cloud",
+        label: "Cloud & Governance",
+        valueText: "AWS Bedrock",
+        percent: 92,
+        detail: "Private S3 ingestion, typed FastAPI contracts, and auditable citations",
       },
       {
-        id: "fabric-mcp",
-        label: "Agentic Surface Area",
-        valueText: "13 MCP Tools",
-        percent: 85,
-        detail: "Direct telemetry, council convening, web research & calendar control",
-      },
-    ],
-    nodes: [
-      {
-        id: "daemons",
-        label: "Ambient Daemons",
-        sublabel: "macOS • FOCI BLE • TG",
-        x: 70,
-        y: 80,
-        protocol: "IPC / CoreBluetooth / Telegram Bot API",
-        responsibility:
-          "Collects active window context, FOCI breath coherence, and saved media streams without manual logging.",
-        tone: "amber",
-      },
-      {
-        id: "bus",
-        label: "4F Cybernetic Core",
-        sublabel: "Bun + Firestore + HTN",
-        x: 310,
-        y: 80,
-        protocol: "TypeScript Event Bus + Firestore Sync",
-        responsibility:
-          "Evaluates Focus, Facts, Funds, and Feedback vectors against hierarchical task DAGs and Aristotelian balance rules.",
-        tone: "flame",
-      },
-      {
-        id: "mcp",
-        label: "MCP Server",
-        sublabel: "13 Exposed Tools",
-        x: 550,
-        y: 45,
-        protocol: "Model Context Protocol (stdio / SSE)",
-        responsibility:
-          "Lets external AI coding agents query the 3,843+ node knowledge vault, inspect live biometrics, and dispatch notifications.",
-        tone: "teal",
-      },
-      {
-        id: "hud",
-        label: "Smart Surfaces",
-        sublabel: "Cockpit + Dynamic Island",
-        x: 550,
-        y: 135,
-        protocol: "Next.js App Router + WebGL",
-        responsibility:
-          "Renders the 6-tab cockpit, Barnes-Hut knowledge graph, and OLED Dynamic Island respiration wave HUD.",
-        tone: "flame",
-      },
-    ],
-    edges: [
-      { from: "daemons", to: "bus", label: "telemetry" },
-      { from: "bus", to: "mcp", label: "13 tools" },
-      { from: "bus", to: "hud", label: "live state" },
-    ],
-    tradeoffs: [
-      {
-        decision: "Model Context Protocol (MCP) over bespoke REST webhooks for agent integration",
-        rationale:
-          "MCP gave Antigravity, Claude Code, and Cursor native typed tool discovery with zero per-client glue code.",
-      },
-      {
-        decision: "Barnes-Hut spatial approximation for the knowledge constellation",
-        rationale:
-          "O(n log n) force simulation keeps interactive panning smooth past 3,800+ nodes without starving the main thread.",
-      },
-    ],
-  },
-  {
-    slug: "openfoci",
-    code: "SYS-02",
-    category: "Hardware & DSP",
-    tag: "HARDWARE REVERSE-ENGINEERING",
-    title: "OpenFOCI",
-    tagline: "Right-to-repair open-source BLE driver & 10 Hz respiration DSP (PyPI v0.1.1).",
-    badge: "PYPI v0.1.1 // 10 HZ BLE DSP",
-    timeframe: "2025 – Present",
-    featured: true,
-    summary:
-      "Right-to-repair open-source BLE driver reverse-engineering the WeChat AirSync (0xFEE7) GATT profile and MD5 WriteKey handshake to revive orphaned Tinylogics FOCI wearables. Streams 10 Hz diaphragmatic respiration DSP to a Three.js Mind Orb cockpit & MQTT/Home Assistant.",
-    problem:
-      "Following Tinylogics Ltd's dissolution in 2025, vendor auth servers went dark and the mobile app disappeared — stranding functional waist-worn FOCI hardware behind a cloud login gate.",
-    architectureSummary:
-      "Clean-room Python/Bleak GATT driver implementing 20-byte MTU AirSync packet framing and MD5(UID + salt + reversed_mac)[:4] WriteKey derivation, feeding a 10 Hz rolling bandpass respiration analyzer, SQLite/CSV sinks, MQTT discovery, and a Mind Orb WebGL cockpit.",
-    impactSummary:
-      "Published as openfoci v0.1.1 on PyPI with 15 passing tests, full offline synthetic emulator, and local-first Mind Orb biofeedback.",
-    stack: ["Python", "BLE / CoreBluetooth", "Next.js", "Three.js", "SQLite", "MQTT"],
-    links: [
-      { label: "GitHub /OpenFOCI", href: "https://github.com/holy-script/OpenFOCI" },
-      { label: "PyPI openfoci", href: "https://pypi.org/project/openfoci/" },
-    ],
-    kpis: [
-      {
-        id: "foci-rate",
-        label: "Respiration Stream Cadence",
-        valueText: "10 Hz DSP",
+        id: "pharma-lead",
+        label: "Engineering Leadership",
+        valueText: "Cross-Functional",
         percent: 90,
-        detail: "Real-time diaphragmatic excursion & zero-crossing BPM window",
-      },
-      {
-        id: "foci-auth",
-        label: "AirSync Protocol Recovery",
-        valueText: "100% Local",
-        percent: 100,
-        detail: "Zero vendor cloud dependency via MD5 WriteKey + CRC32 framing",
-      },
-      {
-        id: "foci-tests",
-        label: "Driver & Emulator Tests",
-        valueText: "15 Passing",
-        percent: 82,
-        detail: "Covers MTU slicing, checksum framing & synthetic harmonic generator",
+        detail: "Leading teams, architecture reviews, mentoring & technical interviewing",
       },
     ],
     nodes: [
       {
-        id: "soc",
-        label: "DA14580 Wearable",
-        sublabel: "GATT 0xFEE7 AirSync",
+        id: "docs",
+        label: "Enterprise Data",
+        sublabel: "AWS S3 + Tables",
         x: 70,
         y: 80,
-        protocol: "BLE 4.0 / 20-byte MTU",
+        protocol: "S3 Pre-Signed / Ingestion Pipeline",
         responsibility:
-          "Runs on-device Cortex-M0 DSP and advertises WeChat AirSync challenge-response packets over BLE.",
+          "Stores client source documents, segmentation slices, and forecasting datasets within isolated cloud boundaries.",
         tone: "amber",
       },
       {
-        id: "driver",
-        label: "OpenFOCI Core",
-        sublabel: "MD5 WriteKey + DSP",
+        id: "orchestrator",
+        label: "Agent Workflows",
+        sublabel: "FastAPI + LangGraph",
         x: 310,
         y: 80,
-        protocol: "Python Asyncio / CoreBluetooth",
+        protocol: "Typed REST / SSE Streaming",
         responsibility:
-          "Completes AirSync handshake, reassembles 10 Hz waveforms, and runs 60-second rolling peak/trough coherence analysis.",
+          "Coordinates retrieval, structured forecasting queries, and citation verification before returning answers.",
         tone: "flame",
       },
       {
-        id: "sinks",
-        label: "Local Persistence",
-        sublabel: "SQLite • CSV • MQTT",
+        id: "bedrock",
+        label: "AWS Bedrock",
+        sublabel: "Managed Foundation Models",
         x: 550,
         y: 45,
-        protocol: "SQLite WAL + MQTT Discovery",
+        protocol: "AWS Bedrock Converse API",
         responsibility:
-          "Logs session waveforms locally and publishes autonomic state shifts directly to Home Assistant.",
+          "Executes grounded document Q&A and summarization inside enterprise AWS security boundaries.",
         tone: "teal",
       },
       {
-        id: "orb",
-        label: "Mind Orb Cockpit",
-        sublabel: "WebGL / Next.js HUD",
+        id: "ui",
+        label: "Analytics Dashboard",
+        sublabel: "Next.js + TypeScript",
         x: 550,
         y: 135,
-        protocol: "WebSocket / WebGL2",
+        protocol: "App Router + Interactive Charts",
         responsibility:
-          "Maps real-time lung excursion and respiratory coherence onto an interactive shader-driven Mind Orb.",
+          "Delivers segmentation explorers, trend forecasts, and document-linked AI chat to business stakeholders.",
         tone: "flame",
       },
     ],
     edges: [
-      { from: "soc", to: "driver", label: "0xFEE7" },
-      { from: "driver", to: "sinks", label: "persist" },
-      { from: "driver", to: "orb", label: "10 Hz" },
+      { from: "docs", to: "orchestrator", label: "ingest" },
+      { from: "orchestrator", to: "bedrock", label: "invoke" },
+      { from: "orchestrator", to: "ui", label: "stream" },
     ],
     tradeoffs: [
       {
-        decision: "Built-in synthetic harmonic emulator alongside physical Bleak driver",
+        decision: "AWS Bedrock over direct third-party LLM endpoints",
         rationale:
-          "Enables deterministic CI tests and frontend Mind Orb iteration without requiring hardware strapped on during every run.",
+          "Keeps model inference inside the client's governed AWS perimeter, simplifying enterprise security review and procurement.",
       },
       {
-        decision: "20-byte strict MTU packet slicing in pure Python",
+        decision: "Structured FastAPI + LangGraph workflows over open-ended single prompts",
         rationale:
-          "Avoids CoreBluetooth/BlueZ buffer drops across macOS and Linux adapters on older BLE 4.0 peripherals.",
+          "Improves answer consistency, citation traceability, and debuggability across forecasting and document Q&A flows.",
       },
     ],
   },
   {
     slug: "qagent",
-    code: "SYS-03",
-    category: "AI Systems",
-    tag: "DUAL-ENGINE QA AGENT",
+    code: "02",
+    track: "core",
+    category: "Agentic AI",
+    tag: "Self-Healing QA Agent",
     title: "QAgent",
-    tagline: "Self-healing E2E browser QA agent with ~300ms Jev + Bedrock Claude Sonnet 4.",
-    badge: "~300MS JEV + BEDROCK SONNET 4",
+    tagline:
+      "Self-healing E2E browser QA agent pairing ~300ms DOM targeting with AWS Bedrock Claude Sonnet 4 recovery.",
+    badge: "~300ms Fast Path · Replayable",
     timeframe: "2025 – Present",
     featured: true,
+    contextClient: "Open-source & internal QA automation engineering",
+    myRole: "Creator & Lead Architect",
+    coreConstraint: "Brittle selectors & slow, expensive pure-vision browser agent loops",
+    verifiedOutcome: "~300ms step targeting, Fernet credential isolation & deterministic CI tape replay",
     summary:
-      "Autonomous self-healing E2E browser QA agent using dual-engine cognitive routing (~300ms DOM matching via TypeSafe AI Jev + deep reasoning/recovery via Claude Sonnet 4 on AWS Bedrock). Pinned Playwright Chromium, Fernet secret masking, Axe a11y audits, deterministic tape replay, and @xyflow/react SSE live execution graph.",
+      "Self-healing E2E browser QA agent pairing ~300ms DOM targeting (TypeSafe AI Jev) with AWS Bedrock Claude Sonnet 4 recovery, encrypted credential masking (Fernet), Axe accessibility audits, and deterministic CI tape replay.",
     problem:
-      "Brittle CSS selectors shatter during routine UI refactors, while pure multimodal LLM browser loops take several seconds per click and leak credentials into traces.",
+      "Brittle CSS selectors break on routine UI edits, while pure multimodal LLM browser loops are slow, costly, and risk leaking credentials into traces.",
     architectureSummary:
-      "LangGraph state machine (`plan → observe → decide → gate → act → settle → verify`) routing routine element targeting to Jev (~300ms) and escalating ambiguous flows or DOM drift recovery to Claude Sonnet 4 on AWS Bedrock.",
+      "LangGraph state machine (plan → observe → decide → gate → act → settle → verify) routing routine DOM selection to TypeSafe AI Jev (~300ms) and escalating ambiguous flows or recovery to Claude Sonnet 4 on AWS Bedrock.",
     impactSummary:
-      "Combines ~300ms step execution on deterministic paths with self-healing recovery, immutable tape replay, Fernet-masked logs, and automated Axe WCAG checks.",
+      "Delivers ~300ms fast-path execution, self-healing DOM recovery, zero-LLM deterministic regression replay, Fernet-masked logs, and automated Axe checks.",
     stack: ["Python", "FastAPI", "LangGraph", "Playwright", "AWS Bedrock", "Next.js"],
     links: [{ label: "GitHub /QAgent", href: "https://github.com/holy-script/QAgent" }],
     kpis: [
       {
         id: "qa-latency",
-        label: "System-1 DOM Match Latency",
+        label: "Fast-Path DOM Targeting",
         valueText: "~300ms",
         percent: 84,
-        detail: "Fast path via TypeSafe AI Jev before escalating to Sonnet 4",
+        detail: "Handled by TypeSafe AI Jev before escalating to Claude Sonnet 4",
       },
       {
         id: "qa-security",
-        label: "Secret Isolation",
+        label: "Credential Protection",
         valueText: "Fernet AEAD",
         percent: 98,
-        detail: "Symbolic credential placeholders masked as [hidden] in prompts/HARs",
+        detail: "Symbolic credential tokens auto-masked as [hidden] in prompts and HARs",
       },
       {
         id: "qa-replay",
         label: "Regression Replay",
         valueText: "Deterministic",
         percent: 92,
-        detail: "Immutable ledger of decisions & model calls for zero-LLM CI runs",
+        detail: "Immutable decision & model call tape for repeatable zero-LLM CI runs",
       },
     ],
     nodes: [
@@ -483,18 +404,18 @@ export const CASE_STUDIES: CaseStudy[] = [
         y: 80,
         protocol: "Encrypted Credential Store",
         responsibility:
-          "Parses test journeys and injects symbolic credential tokens so raw secrets never reach model prompts.",
+          "Parses test journeys and injects symbolic credential placeholders so raw secrets never reach model prompts.",
         tone: "amber",
       },
       {
         id: "router",
-        label: "Dual-Brain Router",
+        label: "Dual-Engine Router",
         sublabel: "Jev + Claude Sonnet 4",
         x: 310,
         y: 45,
         protocol: "LangGraph + Bedrock Converse",
         responsibility:
-          "Routes routine DOM actions to ~300ms Jev and invokes Bedrock Claude Sonnet 4 for planning, verification, and self-healing.",
+          "Routes routine DOM actions to ~300ms Jev and invokes Bedrock Claude Sonnet 4 for planning, verification, and recovery.",
         tone: "flame",
       },
       {
@@ -516,7 +437,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         y: 80,
         protocol: "Server-Sent Events + Next.js",
         responsibility:
-          "Streams every graph transition, screenshot, and deterministic tape replay live to the engineering dashboard.",
+          "Streams every graph transition, screenshot, and deterministic tape replay live to the dashboard.",
         tone: "flame",
       },
     ],
@@ -527,35 +448,41 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tradeoffs: [
       {
-        decision: "Dual-engine cognitive routing instead of single flagship VLM for every click",
+        decision: "Dual-engine routing instead of a single flagship VLM for every click",
         rationale:
-          "Reserving Claude Sonnet 4 for recovery and assertions keeps routine navigation fast (~300ms) and drastically reduces inference cost.",
+          "Reserving Claude Sonnet 4 for recovery and assertions keeps routine navigation fast (~300ms) and cuts inference cost sharply.",
       },
       {
-        decision: "Deterministic decision tape ledger alongside live agent execution",
+        decision: "Deterministic decision tape alongside live agent execution",
         rationale:
-          "Allows CI pipelines to replay verified journeys without paying non-deterministic LLM latency on every commit.",
+          "Lets CI replay verified journeys reliably without paying non-deterministic LLM latency on every commit.",
       },
     ],
   },
   {
     slug: "smarturlink",
-    code: "SYS-04",
+    code: "03",
+    track: "core",
     category: "Full-Stack SaaS",
-    tag: "PRODUCTION CLIENT SAAS",
+    tag: "Production Client SaaS",
     title: "SmartURLink",
-    tagline: "Commercial link-management SaaS with Stripe billing, Supabase RLS & 5-language i18n.",
-    badge: "STRIPE + SUPABASE + 5 LANGS",
+    tagline:
+      "Commercial 5-language link-management SaaS built and shipped end-to-end with Stripe and Supabase RLS.",
+    badge: "5 Locales · Stripe + RLS",
     timeframe: "May 2025 – Aug 2025",
     featured: true,
+    contextClient: "International commercial client (URLINK)",
+    myRole: "Full-Stack Developer (End-to-End Ownership)",
+    coreConstraint: "European multi-locale launch, strict tenant isolation & 3DS subscription billing",
+    verifiedOutcome: "Live in production at smarturlink.com across 5 languages with recurring Stripe billing",
     summary:
-      "End-to-end production link-management and analytics SaaS built and shipped for an Italian client with Stripe subscription billing, Supabase auth/database, and 5-language localization (including English).",
+      "Commercial 5-language link-management and analytics SaaS built and shipped end-to-end for an international client using Next.js, TypeScript, Supabase Row-Level Security, and idempotent Stripe webhook billing.",
     problem:
-      "The client needed a commercial, multi-locale link-management platform ready for European subscription billing, custom tenant isolation, and fast edge redirects.",
+      "The client needed a commercial, multi-locale platform ready for European recurring billing, workspace isolation, and fast redirects.",
     architectureSummary:
-      "Next.js App Router frontend backed by Supabase Postgres Row-Level Security, idempotent Stripe Webhook entitlement syncing, and 5-locale internationalized routing.",
+      "Next.js App Router frontend backed by Supabase Postgres Row-Level Security, idempotent Stripe webhook entitlement syncing, and 5-locale internationalized routing.",
     impactSummary:
-      "Shipped cleanly to production at smarturlink.com across 5 languages with live recurring Stripe plans.",
+      "Shipped cleanly to production at smarturlink.com across 5 languages with live Stripe subscriptions.",
     stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "i18n (5 langs)"],
     links: [{ label: "smarturlink.com", href: "https://smarturlink.com" }],
     kpis: [
@@ -564,28 +491,28 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Localized Markets",
         valueText: "5 Languages",
         percent: 90,
-        detail: "Full UI, routing, and billing copy localized across 5 European locales",
+        detail: "UI, routing, and billing flows localized across 5 locales",
       },
       {
         id: "url-billing",
         label: "Subscription Sync",
         valueText: "Stripe Webhooks",
         percent: 95,
-        detail: "Idempotent tier provisioning & customer portal self-service",
+        detail: "Idempotent tier provisioning & self-service customer portal",
       },
       {
         id: "url-security",
         label: "Tenant Isolation",
         valueText: "Supabase RLS",
         percent: 94,
-        detail: "Database-enforced ownership policies per workspace",
+        detail: "Database-enforced workspace ownership policies",
       },
     ],
     nodes: [
       {
         id: "edge",
         label: "i18n App Router",
-        sublabel: "Next.js • 5 Locales",
+        sublabel: "Next.js · 5 Locales",
         x: 70,
         y: 80,
         protocol: "HTTPS / Edge Middleware",
@@ -601,7 +528,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         y: 45,
         protocol: "JWT + Row-Level Security",
         responsibility:
-          "Manages user sessions, custom short-link records, click telemetry, and strict tenant isolation.",
+          "Manages user sessions, custom short-link records, click analytics, and strict tenant isolation.",
         tone: "teal",
       },
       {
@@ -621,9 +548,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         sublabel: "smarturlink.com",
         x: 550,
         y: 80,
-        protocol: "Global Edge Redirects",
+        protocol: "Global Redirects",
         responsibility:
-          "Serves low-latency short links and real-time analytics to paying European subscribers.",
+          "Serves low-latency short links and real-time analytics to paying subscribers.",
         tone: "flame",
       },
     ],
@@ -635,35 +562,273 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tradeoffs: [
       {
-        decision: "Supabase Postgres Row-Level Security (RLS) instead of custom RBAC middleware",
+        decision: "Supabase Postgres Row-Level Security instead of custom RBAC middleware",
         rationale:
-          "Enforcing authorization at the Postgres policy layer guarantees multi-tenant isolation across both server and client queries.",
+          "Enforcing authorization at the database layer guarantees multi-tenant isolation across server and client queries.",
       },
       {
         decision: "Webhook-driven subscription ledger rather than synchronous checkout polling",
         rationale:
-          "Handles 3DS European card confirmations, renewals, and cancellations reliably without race conditions.",
+          "Handles 3DS card confirmations, renewals, and cancellations reliably without race conditions.",
+      },
+    ],
+  },
+  {
+    slug: "fabric",
+    code: "04",
+    track: "core",
+    category: "Agentic AI",
+    tag: "MCP Server & Workflow Hub",
+    title: "The Fabric",
+    tagline:
+      "13-tool MCP server and AI workflow hub unifying Firestore memory, Notion, Calendar, Telegram, and 3,843+ docs.",
+    badge: "419+ Tests · 13 MCP Tools",
+    timeframe: "2024 – Present",
+    featured: true,
+    contextClient: "Personal production agent infrastructure",
+    myRole: "Creator & Full-Stack Engineer",
+    coreConstraint: "Fragmented personal knowledge, calendars, and agent tools with no shared memory",
+    verifiedOutcome: "419+ passing tests, 13 callable MCP tools & 3,843+ indexed knowledge nodes",
+    summary:
+      "A 13-tool Model Context Protocol (MCP) server and AI workflow hub unifying Firestore working memory, Notion, Calendar, Telegram, and a 3,843+ node knowledge base — backed by 419+ passing automated tests.",
+    problem:
+      "Notes, calendars, tasks, and coding agents lived in disconnected silos with no shared context or typed tool interface.",
+    architectureSummary:
+      "Unified Bun/TypeScript event bus connecting Firestore working memory, Notion, Calendar, and Telegram into a 13-tool MCP server and live Next.js management dashboard.",
+    impactSummary:
+      "3,843+ indexed knowledge nodes, 13 typed MCP tools callable by coding agents, and 419+ automated tests passing with zero failures.",
+    stack: ["TypeScript", "Bun", "Next.js", "MCP", "Firestore", "Gemini 2.5"],
+    links: [
+      { label: "GitHub /fabric", href: "https://github.com/holy-script/fabric" },
+      { label: "Live Dashboard", href: "https://fabric-one-sage.vercel.app" },
+    ],
+    kpis: [
+      {
+        id: "fabric-tests",
+        label: "Automated Test Suite",
+        valueText: "419+ Passing",
+        percent: 96,
+        detail: "Verified coverage across services, MCP tools, and state transitions",
+      },
+      {
+        id: "fabric-kb",
+        label: "Indexed Knowledge Base",
+        valueText: "3,843+ Nodes",
+        percent: 91,
+        detail: "Structured documents indexed for fast hybrid search and retrieval",
+      },
+      {
+        id: "fabric-mcp",
+        label: "Callable MCP Tools",
+        valueText: "13 Tools",
+        percent: 85,
+        detail: "Search, calendar, Notion, Telegram, and workflow orchestration",
+      },
+    ],
+    nodes: [
+      {
+        id: "sources",
+        label: "Connected Sources",
+        sublabel: "Notion · Calendar · TG",
+        x: 70,
+        y: 80,
+        protocol: "APIs / Webhooks / Bot API",
+        responsibility:
+          "Syncs tasks, calendar availability, saved notes, and Telegram commands into shared working memory.",
+        tone: "amber",
+      },
+      {
+        id: "core",
+        label: "Workflow Core",
+        sublabel: "Bun + Firestore",
+        x: 310,
+        y: 80,
+        protocol: "TypeScript Event Bus + Firestore",
+        responsibility:
+          "Coordinates state updates, knowledge indexing, and scheduled workflow execution with automated tests.",
+        tone: "flame",
+      },
+      {
+        id: "mcp",
+        label: "MCP Server",
+        sublabel: "13 Typed Tools",
+        x: 550,
+        y: 45,
+        protocol: "Model Context Protocol (stdio / SSE)",
+        responsibility:
+          "Exposes typed search, memory, and workflow actions directly to AI coding agents.",
+        tone: "teal",
+      },
+      {
+        id: "hud",
+        label: "Live Dashboard",
+        sublabel: "Next.js Web App",
+        x: 550,
+        y: 135,
+        protocol: "Next.js App Router",
+        responsibility:
+          "Provides real-time visibility into tasks, knowledge graph search, and connected tool status.",
+        tone: "flame",
+      },
+    ],
+    edges: [
+      { from: "sources", to: "core", label: "sync" },
+      { from: "core", to: "mcp", label: "13 tools" },
+      { from: "core", to: "hud", label: "state" },
+    ],
+    tradeoffs: [
+      {
+        decision: "Model Context Protocol (MCP) over bespoke REST webhooks for agent integration",
+        rationale:
+          "Gives AI coding tools native typed discovery and validation with zero per-client glue code.",
+      },
+      {
+        decision: "Firestore working memory paired with local automated test fixtures",
+        rationale:
+          "Keeps sync fast across devices while letting all 419+ tests run deterministically in CI.",
+      },
+    ],
+  },
+  {
+    slug: "openfoci",
+    code: "05",
+    track: "sidequest",
+    category: "Hardware & R&D",
+    tag: "Right-to-Repair BLE Driver",
+    title: "OpenFOCI",
+    tagline:
+      "Right-to-repair open-source BLE wearable driver and 10 Hz respiration DSP (PyPI v0.1.1).",
+    badge: "PyPI v0.1.1 · 10 Hz DSP",
+    timeframe: "2025 – Present",
+    featured: false,
+    contextClient: "Open-source right-to-repair hardware project",
+    myRole: "Creator & Reverse-Engineering Lead",
+    coreConstraint: "Orphaned hardware locked behind deactivated vendor cloud servers",
+    verifiedOutcome: "Published openfoci v0.1.1 on PyPI with 15 passing tests & offline emulator",
+    summary:
+      "Right-to-repair open-source BLE driver reverse-engineering the WeChat AirSync (0xFEE7) GATT profile and MD5 WriteKey handshake to revive orphaned Tinylogics FOCI wearables. Streams 10 Hz respiration DSP locally to SQLite and MQTT/Home Assistant.",
+    problem:
+      "When Tinylogics dissolved in 2025, its auth servers went dark and the app disappeared — stranding working hardware behind a cloud login gate.",
+    architectureSummary:
+      "Clean-room Python/Bleak GATT driver implementing 20-byte MTU AirSync framing and MD5 WriteKey derivation, feeding a 10 Hz rolling bandpass respiration analyzer, SQLite/CSV sinks, and MQTT discovery.",
+    impactSummary:
+      "Published openfoci v0.1.1 on PyPI with 15 passing tests and a built-in synthetic waveform emulator.",
+    stack: ["Python", "BLE / CoreBluetooth", "SQLite", "MQTT", "Next.js"],
+    links: [
+      { label: "GitHub /OpenFOCI", href: "https://github.com/holy-script/OpenFOCI" },
+      { label: "PyPI openfoci", href: "https://pypi.org/project/openfoci/" },
+    ],
+    kpis: [
+      {
+        id: "foci-rate",
+        label: "Respiration Stream Rate",
+        valueText: "10 Hz DSP",
+        percent: 90,
+        detail: "Real-time diaphragmatic excursion & rolling BPM window",
+      },
+      {
+        id: "foci-auth",
+        label: "AirSync Protocol Recovery",
+        valueText: "100% Local",
+        percent: 100,
+        detail: "Zero vendor cloud dependency via MD5 WriteKey + CRC32 framing",
+      },
+      {
+        id: "foci-tests",
+        label: "Driver & Emulator Tests",
+        valueText: "15 Passing",
+        percent: 82,
+        detail: "Covers MTU slicing, checksum framing & synthetic generator",
+      },
+    ],
+    nodes: [
+      {
+        id: "soc",
+        label: "DA14580 Wearable",
+        sublabel: "GATT 0xFEE7 AirSync",
+        x: 70,
+        y: 80,
+        protocol: "BLE 4.0 / 20-byte MTU",
+        responsibility:
+          "Streams challenge-response packets and raw respiration telemetry over BLE.",
+        tone: "amber",
+      },
+      {
+        id: "driver",
+        label: "OpenFOCI Core",
+        sublabel: "MD5 WriteKey + DSP",
+        x: 310,
+        y: 80,
+        protocol: "Python Asyncio / CoreBluetooth",
+        responsibility:
+          "Completes AirSync handshake, reassembles 10 Hz waveforms, and runs rolling coherence analysis.",
+        tone: "flame",
+      },
+      {
+        id: "sinks",
+        label: "Local Persistence",
+        sublabel: "SQLite · CSV · MQTT",
+        x: 550,
+        y: 45,
+        protocol: "SQLite WAL + MQTT Discovery",
+        responsibility:
+          "Stores session waveforms locally and publishes state updates to Home Assistant.",
+        tone: "teal",
+      },
+      {
+        id: "ui",
+        label: "Web Cockpit",
+        sublabel: "Next.js Dashboard",
+        x: 550,
+        y: 135,
+        protocol: "WebSocket",
+        responsibility:
+          "Displays real-time breathing waveform and coherence feedback locally.",
+        tone: "flame",
+      },
+    ],
+    edges: [
+      { from: "soc", to: "driver", label: "0xFEE7" },
+      { from: "driver", to: "sinks", label: "persist" },
+      { from: "driver", to: "ui", label: "10 Hz" },
+    ],
+    tradeoffs: [
+      {
+        decision: "Built-in synthetic waveform emulator alongside the physical BLE driver",
+        rationale:
+          "Allows deterministic CI tests and UI iteration without requiring hardware worn on every run.",
+      },
+      {
+        decision: "Strict 20-byte MTU packet slicing in pure Python",
+        rationale:
+          "Avoids CoreBluetooth/BlueZ buffer drops across macOS and Linux on older BLE 4.0 devices.",
       },
     ],
   },
   {
     slug: "secondbeat",
-    code: "SYS-05",
-    category: "Hardware & DSP",
-    tag: "CLEAN-ROOM BIOFEEDBACK",
+    code: "06",
+    track: "sidequest",
+    category: "Hardware & R&D",
+    tag: "Cross-Platform Mobile App",
     title: "SecondBeat",
-    tagline: "Local-first cross-platform Flutter BLE biofeedback & respiration pacing product.",
-    badge: "FLUTTER + BLE + CLEAN-ROOM",
-    timeframe: "Active Venture",
+    tagline:
+      "Local-first cross-platform Flutter BLE biofeedback and respiration pacing app.",
+    badge: "Flutter · Local-First",
+    timeframe: "Active Side Project",
     featured: false,
+    contextClient: "Independent mobile biofeedback app",
+    myRole: "Creator & Mobile Engineer",
+    coreConstraint: "Zero mandatory cloud accounts & consistent low-latency BLE across iOS/Android",
+    verifiedOutcome: "Shared Flutter codebase streaming live 10 Hz BLE samples offline",
     summary:
-      "Clean-room local-first cross-platform Flutter mobile application and biofeedback product built around wearable respiration telemetry, real-time coherence scoring, and guided paced-breathing protocols.",
+      "Local-first cross-platform Flutter BLE biofeedback and respiration pacing app built around wearable telemetry, coherence scoring, and guided breathing sessions.",
     problem:
-      "Hardware drivers alone are inaccessible to everyday mobile users; biofeedback requires a calm, zero-cloud mobile cockpit with tight BLE latency and visual breathing cues.",
+      "Raw Python hardware drivers aren't practical for everyday mobile use; biofeedback needs a calm, offline-first mobile app with low BLE latency.",
     architectureSummary:
-      "Cross-platform Flutter BLE transport layer streaming live wearable respiration frames into a deterministic DSP buffer, coherence ring visualizer, and local session store.",
+      "Cross-platform Flutter BLE transport streaming wearable respiration frames into a Dart DSP buffer, pacing visualizer, and local session database.",
     impactSummary:
-      "Delivers offline-first cross-platform biofeedback without account gates, telemetry harvesting, or proprietary cloud lock-in.",
+      "Delivers offline-first biofeedback across iOS and Android without account gates or vendor cloud lock-in.",
     stack: ["Flutter", "Dart", "BLE", "DSP", "Local-First"],
     links: [{ label: "OpenFOCI Core", href: "https://github.com/holy-script/OpenFOCI" }],
     kpis: [
@@ -672,33 +837,32 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Cloud Dependency",
         valueText: "0% Required",
         percent: 100,
-        detail: "100% local-first physiological data ownership on device",
+        detail: "All session data stored locally on device",
       },
       {
         id: "sb-cadence",
-        label: "Visual Loop Target",
+        label: "UI Target",
         valueText: "60 FPS",
         percent: 92,
-        detail: "Smooth breathing orb cadence synced to 10 Hz BLE samples",
+        detail: "Smooth pacing feedback synced to 10 Hz BLE samples",
       },
       {
         id: "sb-platform",
-        label: "Cross-Platform Code",
+        label: "Shared Codebase",
         valueText: "iOS + Android",
         percent: 88,
-        detail: "Single clean-room Flutter codebase for mobile BLE telemetry",
+        detail: "Single Flutter codebase for BLE, DSP, and session history",
       },
     ],
     nodes: [
       {
         id: "ble",
         label: "Wearable BLE",
-        sublabel: "Optical / Resp Clip",
+        sublabel: "Resp Clip Sensor",
         x: 70,
         y: 80,
         protocol: "GATT Notifications",
-        responsibility:
-          "Streams raw chest/abdominal excursion telemetry over Bluetooth Low Energy.",
+        responsibility: "Streams raw excursion telemetry over Bluetooth Low Energy.",
         tone: "amber",
       },
       {
@@ -708,19 +872,17 @@ export const CASE_STUDIES: CaseStudy[] = [
         x: 310,
         y: 80,
         protocol: "Rolling Window Filter",
-        responsibility:
-          "Filters motion noise and computes breath rate, depth, and autonomic coherence percentages.",
+        responsibility: "Filters motion noise and computes breath rate and depth.",
         tone: "flame",
       },
       {
         id: "ui",
-        label: "Flutter Cockpit",
-        sublabel: "Paced Breath Orb",
+        label: "Flutter App",
+        sublabel: "Pacing + Local Store",
         x: 550,
         y: 80,
         protocol: "60 FPS Canvas + Local DB",
-        responsibility:
-          "Renders calm inhale/exhale pacing cues and stores session history locally.",
+        responsibility: "Renders guided pacing cues and stores session history locally.",
         tone: "teal",
       },
     ],
@@ -730,14 +892,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tradeoffs: [
       {
-        decision: "Local-first storage architecture with zero mandatory sign-up",
+        decision: "Local-first storage with zero mandatory sign-up",
         rationale:
-          "Directly counters the cloud-bricking failure mode seen in legacy wearable apps.",
+          "Directly avoids the cloud-shutdown failure mode seen in legacy wearable apps.",
       },
       {
-        decision: "Flutter shared codebase over separate Swift/Kotlin apps",
+        decision: "Single Flutter codebase over separate Swift/Kotlin apps",
         rationale:
-          "Unifies BLE packet decoding, DSP math, and custom canvas rendering while shipping simultaneously on iOS and Android.",
+          "Unifies BLE decoding, DSP math, and UI while shipping to iOS and Android together.",
       },
     ],
   },
@@ -746,49 +908,46 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const ENGINEERING_PRINCIPLES = [
   {
     code: "01",
-    title: "Local-First & Sovereign",
+    title: "Start From the Client Workflow",
     description:
-      "Systems shouldn't brick when a remote auth endpoint disappears. From OpenFOCI's clean-room BLE handshake to Fabric OS, critical tools work offline first.",
+      "Scope around real operational bottlenecks and stakeholder constraints before picking models or frameworks.",
   },
   {
     code: "02",
-    title: "Dual-Engine Pragmatism",
+    title: "Deterministic Guardrails Around Agents",
     description:
-      "Don't burn frontier-model latency on solved sub-problems. Pair deterministic fast paths (~300ms Jev, SQLite tapes, DSP math) with deep reasoning only where ambiguity lives.",
+      "Constrain probabilistic LLMs with typed schemas, fast deterministic paths, replayable traces, and automated tests.",
   },
   {
     code: "03",
-    title: "Single Source of Truth",
+    title: "Own the Full Stack End-to-End",
     description:
-      "Whether it's resume.yaml compiling ATS PDFs, JSON Resume, and /llms.txt, or typed architecture specs, eliminate manual drift through reproducible build pipelines.",
+      "From frontend UX and API design to cloud deployment, observability, and mentoring the engineers maintaining it.",
   },
 ];
 
 export const TECHNICAL_NOW = [
   {
-    key: "01 // FABRIC OS",
-    text: "Expanding proactive cloud workflows, MCP tool ergonomics, and ambient context routing.",
+    key: "Enterprise AI Delivery & Agents",
+    text: "Leading pharma AI analytics and document-interactive chat dashboards on Next.js, FastAPI, LangGraph, and AWS Bedrock.",
   },
   {
-    key: "02 // SECONDBEAT & OPENFOCI",
-    text: "Refining local-first Flutter BLE respiration DSP, coherence scoring, and WebGL feedback.",
+    key: "Fabric MCP & Automation",
+    text: "Hardening the 13-tool MCP server, knowledge indexing, and workflow integrations across Notion, Calendar, and Telegram.",
   },
   {
-    key: "03 // QAGENT",
-    text: "Hardening deterministic tape replay, self-healing DOM recovery, and SSE observability.",
+    key: "QAgent Reliability",
+    text: "Improving deterministic tape replay, self-healing DOM recovery, and SSE execution observability for E2E browser tests.",
   },
   {
-    key: "04 // CREATIVE LABS",
-    text: "Exploring parametric curves, procedural grid rewriting (MarkovJunior), and Godot 2D physics.",
+    key: "Creative Side Quests",
+    text: "Building software renderers, AI boss FSM prototypes, and open-source BLE hardware drivers on weekends.",
   },
 ];
 
-/**
- * Modular Personal / Off-Screen Notes card isolated here for easy future customization.
- */
 export const OFF_SCREEN_NOTES = {
-  eyebrow: "NOTES // OFF-SCREEN",
-  title: "Beyond the Terminal",
-  body: "Interested in tactile industrial interfaces, right-to-repair hardware hacking, generative geometry, and systems that respect human attention.",
-  tags: ["Right-to-Repair", "Generative Geometry", "Game Juice", "Quiet Craft"],
+  eyebrow: "Off-Screen",
+  title: "Beyond the Keyboard",
+  body: "Side-quest game prototyping, learning Japanese toward JLPT N3, and riding and exploring outside Hyderabad.",
+  tags: ["Side-Quest Games", "JLPT N3 Study", "Riding", "Right-to-Repair"],
 };

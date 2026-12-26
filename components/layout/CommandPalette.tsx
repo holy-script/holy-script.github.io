@@ -83,10 +83,10 @@ export function CommandPalette() {
 
   const items = useMemo<CommandItem[]>(() => {
     const navItems: CommandItem[] = [
-      { id: "nav-home", group: "Navigate", label: "Home — Mind Orb & Overview", hint: "/", keywords: "home index orb", run: () => { router.push("/"); closePalette(); } },
-      { id: "nav-work", group: "Navigate", label: "Work — Shipped Systems", hint: "/work", keywords: "work projects portfolio bento", run: () => { router.push("/work"); closePalette(); } },
-      { id: "nav-exp", group: "Navigate", label: "Experience — Washitsu Timeline", hint: "/experience", keywords: "experience career chryselys flowspace iitm", run: () => { router.push("/experience"); closePalette(); } },
-      { id: "nav-lab", group: "Navigate", label: "Lab — Live Builds & Playable Prototypes", hint: "/lab", keywords: "lab raycast openfoci fabric jev fsm git koi spritestack", run: () => { router.push("/lab"); triggerPulse("flame"); closePalette(); } },
+      { id: "nav-home", group: "Navigate", label: "Home — Overview & Pillars", hint: "/", keywords: "home index overview pillars", run: () => { router.push("/"); closePalette(); } },
+      { id: "nav-work", group: "Navigate", label: "Work — Core Systems & Side Quests", hint: "/work", keywords: "work projects portfolio pharma qagent fabric smarturlink", run: () => { router.push("/work"); closePalette(); } },
+      { id: "nav-exp", group: "Navigate", label: "Experience — Career Timeline", hint: "/experience", keywords: "experience career chryselys flowspace iitm", run: () => { router.push("/experience"); closePalette(); } },
+      { id: "nav-lab", group: "Navigate", label: "Lab — AI Engineering & Prototypes", hint: "/lab", keywords: "lab fabric qagent jev fsm raycast openfoci git koi spritestack", run: () => { router.push("/lab"); triggerPulse("flame"); closePalette(); } },
       { id: "nav-about", group: "Navigate", label: "About — Profile & Principles", hint: "/about", keywords: "about bio portrait now", run: () => { router.push("/about"); closePalette(); } },
       { id: "nav-resume", group: "Navigate", label: "Resume — Single-Source Dossier", hint: "/resume", keywords: "resume cv ats pdf", run: () => { router.push("/resume"); closePalette(); } },
       { id: "nav-contact", group: "Navigate", label: "Contact — Direct Transmission & QR", hint: "/contact", keywords: "contact email qr barcode", run: () => { router.push("/contact"); closePalette(); } },

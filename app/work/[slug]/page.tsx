@@ -58,9 +58,9 @@ export default async function CaseStudyPage({
       <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--grid)]">
           <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-            {study.category} {"//"} {study.tag}
+            {study.category} · {study.tag}
           </span>
-          <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
+          <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
             {study.badge}
           </span>
         </div>
@@ -83,33 +83,84 @@ export default async function CaseStudyPage({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {study.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
-              >
-                <span>{link.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-              </a>
-            ))}
+            {study.links.map((link) => {
+              const isExternal = link.href.startsWith("http");
+              return isExternal ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
+                >
+                  <span>{link.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              );
+            })}
           </div>
         </div>
       </header>
+
+      {/* Executive Readout Bar */}
+      <section
+        aria-label="Executive readout"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]"
+      >
+        <div className="bg-[var(--inset)] p-4 sm:p-5">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+            Context / Client
+          </div>
+          <div className="text-sm font-medium text-[var(--ink)] mt-1 leading-snug">
+            {study.contextClient}
+          </div>
+        </div>
+        <div className="bg-[var(--inset)] p-4 sm:p-5">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+            My Role
+          </div>
+          <div className="text-sm font-medium text-[var(--ink)] mt-1 leading-snug">
+            {study.myRole}
+          </div>
+        </div>
+        <div className="bg-[var(--inset)] p-4 sm:p-5">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+            Core Constraint
+          </div>
+          <div className="text-sm font-medium text-[var(--ink)] mt-1 leading-snug">
+            {study.coreConstraint}
+          </div>
+        </div>
+        <div className="bg-[var(--inset)] p-4 sm:p-5">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--teal)]">
+            Verified Outcome
+          </div>
+          <div className="text-sm font-medium text-[var(--ink)] mt-1 leading-snug">
+            {study.verifiedOutcome}
+          </div>
+        </div>
+      </section>
 
       {/* Problem -> Architecture -> Impact */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
         <div className="bg-[var(--surface)] p-5 sm:p-6">
           <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--amber)]">
-            01 // PROBLEM
+            01 · Problem
           </span>
           <p className="text-sm text-[var(--muted)] mt-2.5 leading-relaxed">{study.problem}</p>
         </div>
         <div className="bg-[var(--surface)] p-5 sm:p-6">
           <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-            02 // ARCHITECTURE
+            02 · Architecture
           </span>
           <p className="text-sm text-[var(--muted)] mt-2.5 leading-relaxed">
             {study.architectureSummary}
@@ -117,7 +168,7 @@ export default async function CaseStudyPage({
         </div>
         <div className="bg-[var(--surface)] p-5 sm:p-6">
           <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--teal)]">
-            03 // VERIFIED IMPACT
+            03 · Verified Impact
           </span>
           <p className="text-sm text-[var(--muted)] mt-2.5 leading-relaxed">
             {study.impactSummary}

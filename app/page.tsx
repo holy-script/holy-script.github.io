@@ -10,11 +10,10 @@ import {
   Terminal,
   User,
 } from "lucide-react";
-import { CASE_STUDIES, CORE_STACK, IDENTITY } from "@/data/portfolio";
+import { CASE_STUDIES, CORE_STACK, IDENTITY, PROOF_BAR_ITEMS } from "@/data/portfolio";
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
-import { MindOrbCanvas } from "@/components/interactive/MindOrbCanvas";
-import { HeroTelemetryPanel } from "@/components/interactive/HeroTelemetryPanel";
+import { DeliveryPillarsCard } from "@/components/home/DeliveryPillarsCard";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { MathCurveGlyph } from "@/components/MathCurveGlyph";
@@ -25,36 +24,36 @@ const PORTALS = [
   {
     href: "/work",
     code: "01",
-    title: "Shipped Systems",
-    desc: "Filterable Bento archive & interactive SVG architecture deep-dives.",
+    title: "Selected Work",
+    desc: "Core enterprise AI, agentic & SaaS case studies plus side quests.",
     icon: Cpu,
   },
   {
     href: "/experience",
     code: "02",
-    title: "Experience Timeline",
-    desc: "5 verified roles (Chryselys → rthetapi), IIT Madras, ZJU/UIUC & honors.",
+    title: "Experience",
+    desc: "5 verified roles (Chryselys → rthetapi), education & certifications.",
     icon: Briefcase,
   },
   {
     href: "/lab",
     code: "03",
-    title: "Live Lab & Prototypes",
-    desc: "Playable 2.5D Raycaster, Fabric cockpit, Jev FSM boss AI, Git Koi & SpriteStack.",
+    title: "Engineering Lab",
+    desc: "Live MCP cockpit, QAgent pipeline, Jev FSM & playable prototypes.",
     icon: FlaskConical,
   },
   {
     href: "/about",
     code: "04",
-    title: "About & Principles",
-    desc: "Engineering philosophy, technical /now focus & studio portrait.",
+    title: "About",
+    desc: "Background, engineering principles, current focus & portrait.",
     icon: User,
   },
   {
     href: "/resume",
     code: "05",
-    title: "Resume & /llms.txt",
-    desc: "Single-source ATS dossier, 1-page PDF, JSON Resume & Markdown copy.",
+    title: "Resume",
+    desc: "Single-source ATS dossier, 1-page PDF, JSON Resume & /llms.txt.",
     icon: FileText,
   },
 ];
@@ -62,41 +61,37 @@ const PORTALS = [
 export default function HomePage() {
   return (
     <div className="w-full">
-      {/* Top Micro-Telemetry Strip */}
+      {/* Minimal Availability Strip */}
       <div className="w-full border-b border-[var(--grid)] bg-[var(--inset)]">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)]">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] text-[var(--muted)]">
           <div className="flex items-center gap-2">
-            <MathCurveGlyph size={16} />
+            <MathCurveGlyph size={14} />
             <span>{IDENTITY.availability}</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <span className="text-[var(--teal)]">{IDENTITY.location}</span>
-            <span className="hidden sm:inline">⌘K COMMAND PALETTE</span>
+            <span className="hidden sm:inline text-[10px] tracking-wider uppercase">⌘K</span>
           </div>
         </div>
       </div>
 
-      {/* HERO SECTION (3-Second Hook + WebGL Mind Orb + Game-Juice Telemetry) */}
-      <section className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-8 pb-12 md:pt-10 md:pb-16 space-y-6">
+      {/* HERO SECTION: Clean Editorial Positioning + 3-Pillar Delivery Card */}
+      <section className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-8 pb-12 md:pt-12 md:pb-16 space-y-6">
         <div className="relative border border-[var(--grid)] bg-[var(--grid)] grid grid-cols-1 lg:grid-cols-12 gap-[1px]">
           <BloomAccent slot="hero" priority />
 
-          {/* Left: 3-Second Hook (7 cols) */}
-          <div className="lg:col-span-7 bg-[var(--surface)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
-            <div className="flex flex-col gap-4 pr-12 sm:pr-24">
+          {/* Left: Direct Positioning (7 cols) */}
+          <div className="lg:col-span-7 bg-[var(--surface)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
+            <div className="flex flex-col gap-5 pr-8 sm:pr-20">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-[var(--grid)] bg-[var(--inset)] self-start">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="live-ping absolute inline-flex h-full w-full rounded-full bg-[var(--teal)]" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--teal)]" />
-                </span>
-                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[var(--flame)]">
+                <span className="w-2 h-2 rounded-full bg-[var(--teal)]" aria-hidden="true" />
+                <span className="font-mono-tech text-[11px] font-semibold tracking-wide text-[var(--flame)]">
                   {IDENTITY.roleTitle}
                 </span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.04] text-[var(--ink)]">
-                Autonomous AI Agents,{" "}
-                <span className="text-[var(--flame)]">Hardware Telemetry</span> &amp; Production Systems.
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[48px] leading-[1.08] text-[var(--ink)]">
+                Shipping production AI agents and full-stack software with enterprise and startup teams.
               </h1>
 
               <p className="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed">
@@ -107,7 +102,7 @@ export default function HomePage() {
             {/* Core Stack Strip */}
             <div className="flex flex-col gap-2.5">
               <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)]">
-                CORE STACK // PRODUCTION RUNTIME
+                Core Stack
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {CORE_STACK.map((tech) => (
@@ -127,7 +122,7 @@ export default function HomePage() {
                 href="/work"
                 className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-5 py-3 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
               >
-                <span>Explore Work</span>
+                <span>View Selected Work</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
               <a
@@ -136,7 +131,7 @@ export default function HomePage() {
                 className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-3 min-h-[44px] bg-[var(--inset)] hover:bg-[var(--elevated)] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] inline-flex items-center gap-2"
               >
                 <Download className="w-4 h-4 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
-                <span>1-Page PDF</span>
+                <span>Resume PDF</span>
               </a>
               <a
                 href={IDENTITY.githubUrl}
@@ -150,33 +145,53 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right: WebGL2 Mind Orb Centerpiece (5 cols) */}
+          {/* Right: 3-Pillar Delivery Card (5 cols) */}
           <div className="lg:col-span-5 bg-[var(--surface)]">
-            <MindOrbCanvas />
+            <DeliveryPillarsCard />
           </div>
         </div>
 
-        {/* Game-Juice CLI & Telemetry Strip */}
-        <HeroTelemetryPanel />
+        {/* Clean 3-Column Verified Proof Bar */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+          {PROOF_BAR_ITEMS.map((item) => (
+            <div
+              key={item.title}
+              className="bg-[var(--inset)] px-6 py-4 flex flex-col gap-1"
+            >
+              <span
+                className={`font-display text-lg ${
+                  item.tone === "flame"
+                    ? "text-[var(--flame)]"
+                    : item.tone === "amber"
+                      ? "text-[var(--amber)]"
+                      : "text-[var(--teal)]"
+                }`}
+              >
+                {item.title}
+              </span>
+              <span className="text-sm text-[var(--muted)]">{item.detail}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* FLAGSHIP BENTO TEASER */}
+      {/* CORE WORK BENTO */}
       <section className="w-full border-t border-[var(--grid)] bg-[var(--inset)] py-12 md:py-14">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[var(--grid)]">
             <div>
-              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-                FLAGSHIP SYSTEMS // CASE STUDIES
+              <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
+                Selected Work
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-[var(--ink)] mt-1">
-                Built &amp; Shipped in Production
+                Core Systems &amp; Client Delivery
               </h2>
             </div>
             <Link
               href="/work"
               className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--flame)] hover:underline inline-flex items-center gap-1"
             >
-              <span>All 5 Case Studies</span>
+              <span>All Work &amp; Side Quests</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
@@ -185,39 +200,39 @@ export default function HomePage() {
             {FEATURED_SYSTEMS.map((sys, idx) => (
               <StaggerReveal key={sys.slug} index={idx} className="h-full">
                 <SpotlightCard portal className="p-6 h-full flex flex-col justify-between gap-5">
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
-                    <span className="font-mono-tech text-[11px] font-bold text-[var(--flame)]">
-                      {sys.code} <span className="text-[var(--muted)] font-normal">{"//"} {sys.tag}</span>
-                    </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
-                      {sys.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-2xl text-[var(--ink)]">{sys.title}</h3>
-                  <p className="text-sm text-[var(--muted)] leading-relaxed">{sys.tagline}</p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--grid)]">
-                  <div className="flex flex-wrap gap-1.5">
-                    {sys.stack.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono-tech text-[10px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
-                      >
-                        {tech}
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
+                      <span className="font-mono-tech text-[11px] font-semibold text-[var(--flame)]">
+                        {sys.code} <span className="text-[var(--muted)] font-normal">· {sys.category}</span>
                       </span>
-                    ))}
+                      <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
+                        {sys.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl text-[var(--ink)]">{sys.title}</h3>
+                    <p className="text-sm text-[var(--muted)] leading-relaxed">{sys.tagline}</p>
                   </div>
-                  <Link
-                    href={`/work/${sys.slug}`}
-                    className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--border-strong)] bg-[var(--inset)] hover:border-[var(--flame)] hover:text-[var(--flame)] text-[var(--ink)] inline-flex items-center gap-1"
-                  >
-                    <span>Architecture</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
-                </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--grid)]">
+                    <div className="flex flex-wrap gap-1.5">
+                      {sys.stack.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono-tech text-[10px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <Link
+                      href={`/work/${sys.slug}`}
+                      className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--border-strong)] bg-[var(--inset)] hover:border-[var(--flame)] hover:text-[var(--flame)] text-[var(--ink)] inline-flex items-center gap-1"
+                    >
+                      <span>Case Study</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </SpotlightCard>
               </StaggerReveal>
             ))}
@@ -225,14 +240,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* QUICK ROUTE PORTALS */}
+      {/* DIRECTORY PORTALS */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-12 pb-6">
         <div className="pb-4 mb-5 border-b border-[var(--grid)] flex items-center justify-between">
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--amber)]">
-            DIRECTORY // SITE ROUTES
+          <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--amber)]">
+            Directory
           </span>
           <span className="font-mono-tech text-[10px] text-[var(--muted)]">
-            PRESS ⌘K ANYWHERE
+            Press ⌘K anywhere
           </span>
         </div>
 

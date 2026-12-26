@@ -4,6 +4,7 @@ const DEFAULT_URL = "https://holy-script.github.io/holyscript/";
 const ROUTES = [
   "/",
   "/work/",
+  "/work/enterprise-pharma-ai/",
   "/work/fabric/",
   "/lab/",
   "/experience/",
@@ -148,6 +149,14 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         } else {
           console.log(`[verify-live] desktop meta build-sha confirmed: ${metaSha}`);
         }
+        const orbCount = await page.locator("[data-orb-tier], canvas").count();
+        if (orbCount !== 0) {
+          errors.push(`[Desktop] expected 0 orb/WebGL canvases on /, got ${orbCount}`);
+        }
+        const pillarsOk = await page.locator("[data-delivery-pillars='true']").count();
+        if (pillarsOk !== 1) {
+          errors.push(`[Desktop] missing 3-pillar DeliveryPillarsCard on /`);
+        }
         // Shift+X Blueprint check
         await page.keyboard.press("Shift+X");
         await page.waitForTimeout(150);
@@ -159,12 +168,35 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         if (bpOff !== "off") errors.push(`[Desktop] Blueprint Shift+X failed to turn off (got ${bpOff})`);
       }
 
+      if (route === "/work/") {
+        const workText = await page.evaluate(() => document.body.innerText);
+        for (const marker of ["Core Work", "Side Quests", "Enterprise Pharma AI Platforms"]) {
+          if (!workText.includes(marker)) {
+            errors.push(`[Desktop] /work missing expected marker: ${marker}`);
+          }
+        }
+      }
+
       if (route === "/lab/") {
         const bodyText = await page.evaluate(() => document.body.innerText);
-        for (const marker of ["Raycast", "The Fabric", "Jev FSM Boss State Gate"]) {
+        for (const marker of [
+          "AI, Agents & Engineering Systems",
+          "Games & Creative Side Quests",
+          "The Fabric",
+          "QAgent",
+          "Jev FSM Boss State Gate",
+          "Raycast",
+        ]) {
           if (!bodyText.includes(marker)) {
             errors.push(`[Desktop] /lab missing expected authentic project marker: ${marker}`);
           }
+        }
+        const brokenFabric = await page.evaluate(() => {
+          const img = document.querySelector('img[src*="fabric-cockpit.webp"]');
+          return !img || !img.complete || img.naturalWidth === 0;
+        });
+        if (brokenFabric) {
+          errors.push(`[Desktop] /lab fabric-cockpit.webp failed to load`);
         }
         const idleIframes = await page.locator("iframe").count();
         if (idleIframes !== 0) {
@@ -224,11 +256,15 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           console.log(`[verify-live] mobile meta build-sha confirmed: ${metaSha}`);
         }
 
-        const tier = await mp.locator("[data-orb-tier]").getAttribute("data-orb-tier");
-        if (tier !== "low") {
-          errors.push(`[Mobile] MindOrbCanvas expected data-orb-tier="low", got "${tier}"`);
+        const orbCount = await mp.locator("[data-orb-tier], canvas").count();
+        if (orbCount !== 0) {
+          errors.push(`[Mobile] expected 0 orb/WebGL canvases on /, got ${orbCount}`);
+        }
+        const pillarsOk = await mp.locator("[data-delivery-pillars='true']").count();
+        if (pillarsOk !== 1) {
+          errors.push(`[Mobile] missing 3-pillar DeliveryPillarsCard on /`);
         } else {
-          console.log(`[verify-live] mobile MindOrbCanvas tier confirmed: ${tier}`);
+          console.log(`[verify-live] mobile 3-pillar DeliveryPillarsCard confirmed`);
         }
 
         const deltas = await mp.evaluate(async () => {

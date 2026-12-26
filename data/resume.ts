@@ -78,10 +78,10 @@ export interface ResumeData {
 export const RESUME_DATA: ResumeData = {
   "basics": {
     "name": "Palash Johri",
-    "label": "Full-Stack & AI Systems Engineer",
+    "label": "Full-Stack & Agentic AI Engineer",
     "email": "palashjohricool@gmail.com",
     "phone": "+91 9559268346",
-    "website": "https://holyscript.tech",
+    "website": "https://holy-script.github.io/holyscript/",
     "location": {
       "city": "Hyderabad",
       "region": "Telangana",
@@ -89,7 +89,7 @@ export const RESUME_DATA: ResumeData = {
       "timezone": "IST",
       "display": "Hyderabad, India (IST)"
     },
-    "summary": "Full-Stack & AI Systems Engineer building autonomous multi-agent systems on AWS Bedrock & LangGraph, reverse-engineered BLE hardware telemetry pipelines, and high-craft Next.js/FastAPI web products.",
+    "summary": "Full-Stack & Agentic AI Engineer working directly with enterprise and startup teams to design, lead, and ship production AI agents and full-stack software across Next.js, TypeScript, FastAPI, LangGraph, AWS Bedrock, and MCP.",
     "profiles": [
       {
         "network": "GitHub",
@@ -119,7 +119,7 @@ export const RESUME_DATA: ResumeData = {
       "dateRange": "Aug 2025 – Present",
       "location": "Hyderabad, Telangana, India · Hybrid",
       "current": true,
-      "summary": "Lead cross-functional engineering teams architecting, deploying, and scaling enterprise agentic AI systems on AWS for global pharmaceutical clients (including Gilead), while mentoring and interviewing full-stack engineers.",
+      "summary": "Lead cross-functional engineering teams architecting, deploying, and scaling enterprise agentic AI systems on AWS for global pharmaceutical clients, while mentoring and interviewing full-stack engineers.",
       "highlights": [
         "Lead cross-functional teams building enterprise pharma AI platforms (segmentation, forecasting, and document-interactive chat dashboards) using Next.js, TypeScript, FastAPI, LangGraph, LangChain, AWS S3, and AWS Bedrock.",
         "Architected QAgent, a dual-engine cognitive QA router pairing ~300ms DOM target matching (TypeSafe AI Jev) with Claude Sonnet 4 on AWS Bedrock, LangGraph SQLite checkpointing, and live @xyflow/react SSE execution graphs."
@@ -228,13 +228,30 @@ export const RESUME_DATA: ResumeData = {
   ],
   "projects": [
     {
-      "name": "The Fabric (4F Meta-OS)",
+      "name": "QAgent",
       "code": "SYS-01",
-      "tagline": "Cybernetic personal OS, 13 MCP tools & 3,843+ KB nodes",
+      "tagline": "Self-healing E2E browser QA agent with ~300ms Jev + AWS Bedrock Claude Sonnet 4",
+      "url": "https://github.com/holy-script/QAgent",
+      "highlights": [
+        "Combined ~300ms DOM target matching (Jev) with AWS Bedrock Claude Sonnet 4 recovery, pinned Playwright Chromium, Fernet secret masking, Axe a11y audits, and deterministic CI tape replay."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "Playwright",
+        "AWS Bedrock",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "The Fabric (MCP Server & AI Workflow Hub)",
+      "code": "SYS-02",
+      "tagline": "13-tool MCP server and workflow hub unifying Firestore, Notion, Calendar & Telegram",
       "url": "https://github.com/holy-script/fabric",
       "liveUrl": "https://fabric-one-sage.vercel.app",
       "highlights": [
-        "Built personal cybernetic OS unifying BLE bio-telemetry, macOS ambient daemons, Telegram bot, Dynamic Island OLED HUD, and a 3,843+ node knowledge graph with 13 MCP tools and 419+ passing tests."
+        "Built a 13-tool Model Context Protocol (MCP) server and AI workflow hub unifying Firestore working memory, Notion, Calendar, Telegram, and a 3,843+ node knowledge base with 419+ passing automated tests."
       ],
       "stack": [
         "TypeScript",
@@ -247,45 +264,27 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       "name": "OpenFOCI",
-      "code": "SYS-02",
-      "tagline": "Right-to-repair reverse-engineered BLE respiration telemetry driver (PyPI v0.1.1)",
+      "code": "SYS-03",
+      "tagline": "Right-to-repair open-source BLE wearable driver & 10 Hz respiration DSP (PyPI v0.1.1)",
       "url": "https://github.com/holy-script/OpenFOCI",
       "liveUrl": "https://pypi.org/project/openfoci/",
       "highlights": [
-        "Reverse-engineered WeChat AirSync (0xFEE7) GATT & MD5 WriteKey handshake to revive Tinylogics FOCI wearables; streams 10 Hz diaphragmatic DSP to a Three.js Mind Orb cockpit & MQTT/Home Assistant."
+        "Reverse-engineered WeChat AirSync (0xFEE7) GATT & MD5 WriteKey handshake to revive Tinylogics FOCI wearables; streams 10 Hz diaphragmatic DSP locally to SQLite and MQTT/Home Assistant."
       ],
       "stack": [
         "Python",
         "CoreBluetooth",
         "Next.js",
-        "Three.js",
         "SQLite",
         "MQTT"
       ]
     },
     {
-      "name": "QAgent",
-      "code": "SYS-03",
-      "tagline": "Dual-engine autonomous self-healing E2E browser QA agent",
-      "url": "https://github.com/holy-script/QAgent",
-      "highlights": [
-        "Combined ~300ms DOM target matching (Jev) with AWS Bedrock Claude Sonnet 4 recovery, pinned Playwright Chromium, Fernet secret masking, Axe a11y audits, and live @xyflow/react SSE execution graphs."
-      ],
-      "stack": [
-        "Python",
-        "FastAPI",
-        "LangGraph",
-        "Playwright",
-        "AWS Bedrock",
-        "Next.js"
-      ]
-    },
-    {
       "name": "SecondBeat",
       "code": "SYS-04",
-      "tagline": "Clean-room local-first Flutter BLE biofeedback & respiration DSP app",
+      "tagline": "Local-first cross-platform Flutter BLE biofeedback & respiration pacing app",
       "highlights": [
-        "Built clean-room cross-platform Flutter biofeedback & paced-breathing product streaming live wearable respiration telemetry."
+        "Built local-first cross-platform Flutter biofeedback & paced-breathing app streaming live wearable respiration telemetry."
       ],
       "stack": [
         "Flutter",
