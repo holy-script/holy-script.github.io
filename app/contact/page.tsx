@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IDENTITY } from "@/data/portfolio";
 import { ContactPanel } from "@/components/contact/ContactPanel";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,9 +15,9 @@ export default function ContactPage() {
         <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
           Contact
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+        <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
           Get in Touch
-        </h1>
+        </SplitHeadline>
         <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2">
           {IDENTITY.location} · Email, resume PDF &amp; verified links.
         </p>

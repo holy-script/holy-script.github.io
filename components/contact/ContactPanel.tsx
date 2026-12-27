@@ -8,6 +8,7 @@ import { assetPath } from "@/lib/assets";
 import { LINKS_URL } from "@/lib/site";
 import { HolyScriptBarcode } from "@/components/HolyScriptBarcode";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 
 const FABRIC_API_BASE =
   process.env.NEXT_PUBLIC_FABRIC_API_URL || "https://fabric-one-sage.vercel.app";
@@ -152,13 +153,15 @@ export function ContactPanel() {
             </Link>
           </div>
 
-          <a
-            href={`mailto:${IDENTITY.email}`}
-            className="tactile-btn w-full py-3 px-4 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] font-mono-tech text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
-          >
-            <span>Send Email</span>
-            <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-          </a>
+          <MagneticButton strength={3} className="w-full">
+            <a
+              href={`mailto:${IDENTITY.email}`}
+              className="tactile-btn w-full py-3 px-4 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] font-mono-tech text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
+            >
+              <span>Send Email</span>
+              <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          </MagneticButton>
         </div>
 
         {/* Ping Palash Live (Telegram) Form */}
@@ -230,14 +233,16 @@ export function ContactPanel() {
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="submit"
-              disabled={pingStatus === "sending"}
-              className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] border border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--teal)] inline-flex items-center gap-1.5 disabled:opacity-60"
-            >
-              <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span>{pingStatus === "sending" ? "Sending..." : "Send Telegram Ping"}</span>
-            </button>
+            <MagneticButton strength={3}>
+              <button
+                type="submit"
+                disabled={pingStatus === "sending"}
+                className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] border border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--teal)] inline-flex items-center gap-1.5 disabled:opacity-60"
+              >
+                <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>{pingStatus === "sending" ? "Sending..." : "Send Telegram Ping"}</span>
+              </button>
+            </MagneticButton>
 
             {feedback && (
               <span

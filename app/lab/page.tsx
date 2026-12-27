@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LabShowcase } from "@/components/lab/LabShowcase";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -14,9 +15,9 @@ export default function LabPage() {
         <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
           Engineering Lab
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+        <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
           AI, Agents &amp; Engineering
-        </h1>
+        </SplitHeadline>
         <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2">
           Live MCP dashboard, QAgent pipeline, real-time decision routing &amp; shipped systems.
         </p>

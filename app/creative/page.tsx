@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LabEmbedCard } from "@/components/lab/LabEmbedCard";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Creative",
@@ -18,9 +19,9 @@ export default function CreativePage() {
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--amber)]">
             Creative Studio
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
             Games, Renderers &amp; Hardware
-          </h1>
+          </SplitHeadline>
           <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2">
             Side-quest experiments built outside enterprise work. Click-to-launch keeps mobile fast.
           </p>

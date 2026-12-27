@@ -13,9 +13,15 @@ interface ProjectDemoMediaProps {
   slug: CaseStudy["slug"];
   tall?: boolean;
   active?: boolean;
+  heightClassName?: string;
 }
 
-export function ProjectDemoMedia({ slug, tall = false, active = true }: ProjectDemoMediaProps) {
+export function ProjectDemoMedia({
+  slug,
+  tall = false,
+  active = true,
+  heightClassName,
+}: ProjectDemoMediaProps) {
   const entry = DEMO_MEDIA[slug];
   const shouldReduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -39,7 +45,7 @@ export function ProjectDemoMedia({ slug, tall = false, active = true }: ProjectD
     );
   }
 
-  const heightClass = tall ? "aspect-[16/9] max-h-[420px]" : "h-36";
+  const heightClass = heightClassName ?? (tall ? "aspect-[16/9] max-h-[420px]" : "h-36");
 
   if (shouldReduce) {
     return (

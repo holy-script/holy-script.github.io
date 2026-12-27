@@ -241,6 +241,19 @@ export function ArchitectureDiagram({
                   stroke={selected ? tone : "var(--grid)"}
                   strokeWidth={selected ? 2 : 1}
                 />
+                {selected && (
+                  <rect
+                    x="-3"
+                    y="-3"
+                    width="154"
+                    height="66"
+                    fill="none"
+                    stroke={tone}
+                    strokeWidth="1"
+                    opacity="0.45"
+                    className="pointer-events-none"
+                  />
+                )}
                 <rect width="148" height="3" fill={tone} />
                 {exploded && (
                   <text

@@ -7,6 +7,8 @@ import { CaseStudyStoryFlow } from "@/components/work/CaseStudyStoryFlow";
 import { JuicyMeter } from "@/components/interactive/JuicyMeter";
 import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
 import { DEMO_MEDIA } from "@/data/demo-media";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 
 export const dynamicParams = false;
 
@@ -67,7 +69,9 @@ export default async function CaseStudyPage({
           </span>
         </div>
 
-        <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)]">{study.title}</h1>
+        <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)]">
+          {study.title}
+        </SplitHeadline>
         <p className="text-base sm:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
           {study.summary}
         </p>
@@ -87,26 +91,28 @@ export default async function CaseStudyPage({
           <div className="flex flex-wrap gap-2">
             {study.links.map((link) => {
               const isExternal = link.href.startsWith("http");
-              return isExternal ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
-                >
-                  <span>{link.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
-                >
-                  <span>{link.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                </Link>
+              return (
+                <MagneticButton key={link.href} strength={3}>
+                  {isExternal ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
+                  )}
+                </MagneticButton>
               );
             })}
           </div>

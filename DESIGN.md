@@ -1,6 +1,6 @@
 # DESIGN.md — HolyScript Multi-Page Design System
 
-> Multi-page engineering portfolio and single-source-of-truth resume system for **Palash Johri (`holyscript.tech`)**, grounded in `docs/WEB_DESIGN_KB_RESEARCH.md`.
+> Multi-page engineering portfolio and single-source-of-truth resume system for **Palash Johri (`holy-script.github.io`)**, grounded in `docs/WEB_DESIGN_KB_RESEARCH.md`.
 
 ---
 
@@ -39,7 +39,7 @@ Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh
 
 ## 3. Multi-Page Static App Router Architecture
 
-- `/` — Clean **Full-Stack & Agentic AI Engineer** positioning, 3-pillar `DeliveryPillarsCard` (Client-Facing AI Delivery, End-to-End Full-Stack & Agents, Team & Technical Leadership), clean 3-column verified proof bar, curated 4-card Core Work 3D Portal Bento (`SpotlightCard` with `portal`), quick route portals. Zero WebGL orb on home.
+- `/` — Clean **Full-Stack & Agentic AI Engineer** positioning, 3-pillar `DeliveryPillarsCard` (Client-Facing AI Delivery, End-to-End Full-Stack & Agents, Team & Technical Leadership), clean 3-column verified proof bar, `GithubActivityStrip`, `KineticKeywordBand`, viewport-constrained GSAP `ScrollTrigger` pinned `CoreWorkSpotlight` (state-driven discrete one-shot stage transitions, zero bottom cutoff, zero mid-wipe half-states), `CountUpMetric` numbers strip, and quick route portals. Zero WebGL orb on home.
 - `/work` — Two clear tracks: **Core Work** (`enterprise-pharma-ai`, `qagent`, `smarturlink`, `fabric`) followed by **Side Quests & Hardware R&D** (`openfoci`, `secondbeat`), with category filters and frame-offset stagger reveals.
 - `/work/[slug]` — Static case studies with Executive Readout bar (`Context / Client`, `My Role`, `Core Constraint`, `Verified Outcome`), Problem → Architecture → Verified Impact, clickable SVG `ArchitectureDiagram` (Flat vs. Exploded Stack toggle + animated fly-lines), `JuicyMeter` benchmarks, Engineering Tradeoffs, and Next/Prev pagination.
 - `/experience` — Vertical chronological timeline driven by `data/resume.ts` (all 5 verified roles) + sticky Education (`IIT Madras`, `ZJU / UIUC`) & Honors (`AZ-204`, `FOSSEE`, `JLPT N5`).
@@ -52,7 +52,7 @@ Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh
 
 ---
 
-## 4. Botanical Aura, Glance Pulse & Blueprint X-Ray Mode
+## 4. Botanical Aura & Glance Pulse
 
 - All 10 transparent WebP cutouts (`public/assets/flowers/01.webp`–`10.webp`) are retained and managed via `BloomProvider` + `BloomCurator` (`Blooms` floating button & `⌘K`).
 - Four independent slots (`hero: #01`, `work: #04`, `about: #07`, `footer: #03`) render via `<BloomAccent />` with layered radial Botanical Aura glow (`Soft` / `Rich` / `Off`), persisted in `localStorage` (`hs-bloom-slots`, `hs-bloom-aura`).
@@ -69,8 +69,8 @@ Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh
 - **Wave 5A Additions:** Tagged `v4.0-stable` & `backup/v4-stable` before editing. Added desktop Sticky Split-Screen `CoreWorkSpotlight`, `ProjectDemoMedia` video fallback slot, `GithubActivityStrip`, dedicated `/links/` Bento hub, dedicated `/creative/` space (separating games/hardware from `/lab/`), live Fabric availability + Telegram Ping UI on `/contact/`, and standalone literal-hex high-contrast QR export.
 - **Wave 6 Motion & Craft Architecture (`v5.0-stable` checkpoint):**
   - **Desktop-Only Single-Ticker Lenis (`SmoothScrollProvider.tsx`):** Strictly guarded by `(min-width: 1024px) and (pointer: fine)` and `prefers-reduced-motion: no-preference`, driven by `gsap.ticker` (`autoRaf: false`, `lagSmoothing(0)`), paused cleanly when `CommandPalette` or `BloomCurator` open. Mobile/touch runs zero Lenis overhead.
-  - **GSAP `ScrollTrigger` Pinned Core Work Showcase (`CoreWorkSpotlight.tsx`):** Pre-mounts all 4 project stages stacked with continuous scrubbed `clipPath` + scale transitions, single-video playback control (`ProjectDemoMedia` `active` prop), vertical `01 / 04` progress rail, and click-to-scroll chapter tabs/rows (`onMouseEnter` switching completely removed).
-  - **Masked `SplitText` Headlines (`SplitHeadline.tsx`):** GSAP `SplitText` line-masked reveals on the Hero H1 and section display headings with static fallback under reduced motion.
-  - **Scroll-Linked Case-Study Diagrams (`CaseStudyStoryFlow.tsx`):** Desktop `lg:sticky` `ArchitectureDiagram` synced to narrative beats (*01 Problem → 02 Architecture → 03 Verified Impact → 04 Engineering Tradeoffs*) while preserving manual node clicks and Flat/Exploded toggle.
-  - **Tactile Craft Polish:** First-visit `SignaturePreloader` curtain (`sessionStorage`, skipped via `?no-intro=1` or reduced motion), scroll-scrubbed `KineticKeywordBand`, `CountUpMetric` KPI readouts, subtle `MagneticButton` CTAs (`≤ 4px`), Dark Mode matte SVG noise grain, and soft `SiteHeader` bottom fade strip.
+  - **GSAP `ScrollTrigger` Pinned Core Work Showcase (`CoreWorkSpotlight.tsx`):** Strictly viewport-constrained (`lg:h-[min(calc(100svh-96px),640px)]`, `start: "top top+=76"`) so the pinned frame never clips on `1440×820` laptops. Pure state-driven left stage (discrete one-shot GSAP fade/lift transitions, **no** scrubbed `clipPath` wipes so mid-scroll never freezes half-current/half-next), single-video playback control (`ProjectDemoMedia` `active` prop), vertical `01 / 04` progress rail, and click-to-scroll chapter tabs/rows (`onMouseEnter` switching completely removed).
+  - **Masked `SplitText` Headlines (`SplitHeadline.tsx`):** GSAP `SplitText` line-masked reveals on the Hero H1 and primary `h1` headers across `/`, `/work`, `/work/[slug]`, `/experience`, `/lab`, `/creative`, `/about`, and `/contact` with static fallback under reduced motion.
+  - **Scroll-Linked Case-Study Diagrams (`CaseStudyStoryFlow.tsx`):** Desktop `lg:sticky lg:top-20` `ArchitectureDiagram` capped to `max-h-[calc(100svh-96px)]` and synced to narrative beats (*01 Problem → 02 Architecture → 03 Verified Impact → 04 Engineering Tradeoffs*) with tactile active-node ring highlight while preserving manual node clicks and Flat/Exploded toggle.
+  - **Tactile Craft Polish:** First-visit `SignaturePreloader` curtain (`sessionStorage`, skipped via `?no-intro=1` or reduced motion), scroll-scrubbed `KineticKeywordBand`, `CountUpMetric` KPI readouts, subtle `MagneticButton` CTAs (`≤ 4px`) on `/`, `/work/[slug]`, `/resume`, and `/contact`, Dark Mode matte SVG noise grain, and soft `SiteHeader` bottom fade strip.
 - **Reporting Rule:** Never declare a push "deployed" until `gh run watch --exit-status` finishes green for BOTH `deploy` and `verify-live` and the live `build-sha` is confirmed.

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -23,12 +23,15 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
   const stageRefs = useRef<Array<HTMLDivElement | null>>([]);
   const progressFillRef = useRef<HTMLDivElement | null>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const prevIdxRef = useRef(0);
   const activeIdxRef = useRef(0);
+  const hasMountedRef = useRef(false);
   const { scrollTo } = useSmoothScroll();
 
   const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(systems.length - 1, 0));
   const activeSystem = systems[safeIndex] ?? systems[0];
 
+  // Initial state & ScrollTrigger pin (pure state-driven — ZERO scrubbed clipPath mid-wipes!)
   useGSAP(
     () => {
       if (!pinRef.current || systems.length <= 1) return;
@@ -39,92 +42,68 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
         const stages = stageRefs.current.filter(Boolean) as HTMLDivElement[];
         const count = systems.length;
 
-        // Layer 0 starts fully revealed; subsequent layers start clipped from bottom
         stages.forEach((el, idx) => {
-          if (idx === 0) {
-            gsap.set(el, {
-              clipPath: "inset(0% 0% 0% 0%)",
-              scale: 1,
-              opacity: 1,
-              zIndex: 1,
-              pointerEvents: "auto",
-            });
-          } else {
-            gsap.set(el, {
-              clipPath: "inset(100% 0% 0% 0%)",
-              scale: 1.04,
-              opacity: 0.45,
-              zIndex: idx + 1,
-              pointerEvents: "none",
-            });
-          }
+          const isInitial = idx === activeIdxRef.current;
+          gsap.set(el, {
+            clipPath: "none",
+            opacity: isInitial ? 1 : 0,
+            y: isInitial ? 0 : idx < activeIdxRef.current ? -14 : 14,
+            scale: isInitial ? 1 : 0.985,
+            zIndex: isInitial ? 10 : 1,
+            pointerEvents: isInitial ? "auto" : "none",
+          });
         });
 
         if (progressFillRef.current) {
-          gsap.set(progressFillRef.current, { scaleY: 0, transformOrigin: "top center" });
+          gsap.set(progressFillRef.current, {
+            scaleY: count > 1 ? activeIdxRef.current / (count - 1) : 1,
+            transformOrigin: "top center",
+          });
         }
 
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: pinRef.current,
-            start: "top top+=84",
-            end: () => `+=${Math.round(window.innerHeight * 0.78 * (count - 1))}`,
-            pin: true,
-            scrub: 0.65,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const nextIdx = Math.min(
-                count - 1,
-                Math.max(0, Math.round(self.progress * (count - 1)))
-              );
-              if (nextIdx !== activeIdxRef.current) {
-                activeIdxRef.current = nextIdx;
-                setActiveIndex(nextIdx);
-                stages.forEach((el, idx) => {
-                  el.style.pointerEvents = idx === nextIdx ? "auto" : "none";
-                });
-              }
-            },
+        const st = ScrollTrigger.create({
+          trigger: pinRef.current,
+          start: "top top+=76",
+          end: () => `+=${Math.round(window.innerHeight * 0.68 * (count - 1))}`,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressFillRef.current) {
+              gsap.set(progressFillRef.current, { scaleY: self.progress });
+            }
+            const nextIdx = Math.min(
+              count - 1,
+              Math.max(0, Math.floor(self.progress * count * 0.9999))
+            );
+            if (nextIdx !== activeIdxRef.current) {
+              activeIdxRef.current = nextIdx;
+              setActiveIndex(nextIdx);
+            }
           },
         });
 
-        scrollTriggerRef.current = tl.scrollTrigger ?? null;
-
-        if (progressFillRef.current) {
-          tl.to(progressFillRef.current, { scaleY: 1, duration: count - 1 }, 0);
-        }
-
-        for (let i = 1; i < count; i++) {
-          const prev = stages[i - 1];
-          const curr = stages[i];
-          const startPos = i - 1;
-
-          tl.to(
-            prev,
-            {
-              scale: 0.97,
-              opacity: 0.35,
-              duration: 1,
-            },
-            startPos
-          );
-          tl.to(
-            curr,
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              scale: 1,
-              opacity: 1,
-              duration: 1,
-            },
-            startPos
-          );
-        }
+        scrollTriggerRef.current = st;
 
         return () => {
+          st.kill();
           scrollTriggerRef.current = null;
         };
+      });
+
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: reduce)", () => {
+        const stages = stageRefs.current.filter(Boolean) as HTMLDivElement[];
+        stages.forEach((el, idx) => {
+          const isCurrent = idx === activeIdxRef.current;
+          gsap.set(el, {
+            clipPath: "none",
+            opacity: isCurrent ? 1 : 0,
+            y: 0,
+            scale: 1,
+            zIndex: isCurrent ? 10 : 1,
+            pointerEvents: isCurrent ? "auto" : "none",
+          });
+        });
       });
 
       return () => mm.revert();
@@ -132,17 +111,90 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
     { scope: rootRef, dependencies: [systems.length] }
   );
 
+  // Discrete one-shot GSAP state transition whenever activeIndex changes (scroll OR click)
+  useEffect(() => {
+    const stages = stageRefs.current.filter(Boolean) as HTMLDivElement[];
+    if (stages.length === 0) return;
+
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      prevIdxRef.current = safeIndex;
+      activeIdxRef.current = safeIndex;
+      return;
+    }
+
+    const direction = safeIndex >= prevIdxRef.current ? 1 : -1;
+    prevIdxRef.current = safeIndex;
+    activeIdxRef.current = safeIndex;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    stages.forEach((el, idx) => {
+      if (prefersReduced) {
+        gsap.set(el, {
+          clipPath: "none",
+          opacity: idx === safeIndex ? 1 : 0,
+          y: 0,
+          scale: 1,
+          zIndex: idx === safeIndex ? 10 : 1,
+          pointerEvents: idx === safeIndex ? "auto" : "none",
+        });
+        return;
+      }
+
+      if (idx === safeIndex) {
+        gsap.fromTo(
+          el,
+          {
+            clipPath: "none",
+            opacity: 0,
+            y: direction * 18,
+            scale: 1.015,
+            zIndex: 10,
+            pointerEvents: "auto",
+          },
+          {
+            clipPath: "none",
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.36,
+            ease: "power3.out",
+            overwrite: "auto",
+          }
+        );
+      } else {
+        gsap.to(el, {
+          clipPath: "none",
+          opacity: 0,
+          y: idx < safeIndex ? -14 : 14,
+          scale: 0.985,
+          zIndex: 1,
+          pointerEvents: "none",
+          duration: 0.28,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+    });
+  }, [safeIndex]);
+
   const handleSelectChapter = useCallback(
     (index: number) => {
-      const clamped = Math.min(Math.max(index, 0), systems.length - 1);
+      const count = systems.length;
+      const clamped = Math.min(Math.max(index, 0), count - 1);
       const st = scrollTriggerRef.current;
 
-      if (st && systems.length > 1) {
-        const targetScroll = st.start + (st.end - st.start) * (clamped / (systems.length - 1));
-        scrollTo(targetScroll, { duration: 0.72 });
-      } else {
-        activeIdxRef.current = clamped;
-        setActiveIndex(clamped);
+      activeIdxRef.current = clamped;
+      setActiveIndex(clamped);
+
+      if (st && count > 1) {
+        const targetProgress =
+          clamped === 0 ? 0 : clamped === count - 1 ? 1 : (clamped + 0.5) / count;
+        const targetScroll = st.start + (st.end - st.start) * targetProgress;
+        scrollTo(targetScroll, { duration: 0.65 });
       }
     },
     [scrollTo, systems.length]
@@ -158,13 +210,14 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
       data-core-spotlight="true"
       data-active-slug={activeSystem.slug}
     >
-      {/* Desktop GSAP ScrollTrigger Pinned & Scrubbed Showcase */}
+      {/* Desktop Viewport-Constrained Pinned Showcase (zero cutoff, zero mid-wipe half-states) */}
       <div
         ref={pinRef}
-        className="hidden lg:grid lg:grid-cols-12 gap-5 xl:gap-6 items-stretch"
+        data-spotlight-pin="true"
+        className="hidden lg:grid lg:grid-cols-12 gap-4 xl:gap-5 items-stretch lg:h-[min(calc(100svh-96px),640px)]"
       >
-        {/* Left: Pre-mounted Stacked Stages (zero remounting / zero video flash) */}
-        <div className="lg:col-span-6 xl:col-span-7 relative border border-[var(--grid)] bg-[var(--surface)] overflow-hidden min-h-[600px] xl:min-h-[620px]">
+        {/* Left: Pre-mounted Stacked Stages (zero remounting, pure one-shot state transitions) */}
+        <div className="lg:col-span-6 xl:col-span-7 relative border border-[var(--grid)] bg-[var(--surface)] overflow-hidden h-full min-h-0">
           {systems.map((sys, idx) => {
             const isActive = idx === safeIndex;
             return (
@@ -175,17 +228,21 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                 }}
                 data-stage-slug={sys.slug}
                 aria-hidden={!isActive}
-                className="absolute inset-0 bg-[var(--surface)] flex flex-col justify-between will-change-transform"
+                className="absolute inset-0 bg-[var(--surface)] flex flex-col justify-between overflow-hidden will-change-transform"
                 style={{
-                  zIndex: idx + 1,
+                  zIndex: isActive ? 10 : 1,
                   opacity: isActive ? 1 : 0,
                   pointerEvents: isActive ? "auto" : "none",
                 }}
               >
-                <div>
-                  <ProjectDemoMedia slug={sys.slug} tall active={isActive} />
-                  <div className="p-5 xl:p-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--grid)]">
+                <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+                  <ProjectDemoMedia
+                    slug={sys.slug}
+                    active={isActive}
+                    heightClassName="h-[195px] xl:h-[235px] 2xl:h-[260px] shrink-0"
+                  />
+                  <div className="p-4 xl:p-5 space-y-3 flex-1 min-h-0 overflow-hidden">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
                       <span className="font-mono-tech text-[11px] font-semibold text-[var(--flame)]">
                         {sys.code}{" "}
                         <span className="text-[var(--muted)] font-normal">· {sys.category}</span>
@@ -195,25 +252,25 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                       </span>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <h3 className="font-display text-2xl xl:text-3xl text-[var(--ink)]">
+                    <div className="space-y-1">
+                      <h3 className="font-display text-2xl xl:text-[26px] leading-tight text-[var(--ink)]">
                         {sys.title}
                       </h3>
-                      <p className="text-sm text-[var(--muted)] leading-relaxed line-clamp-3">
+                      <p className="text-xs xl:text-sm text-[var(--muted)] leading-relaxed line-clamp-2">
                         {sys.summary}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-3 gap-2 pt-0.5">
                       {sys.kpis.slice(0, 3).map((kpi) => (
                         <div
                           key={kpi.id}
-                          className="border border-[var(--grid)] bg-[var(--inset)] p-2.5"
+                          className="border border-[var(--grid)] bg-[var(--inset)] p-2"
                         >
                           <div className="font-mono-tech text-[9px] uppercase tracking-wider text-[var(--muted)] truncate">
                             {kpi.label}
                           </div>
-                          <div className="font-mono-tech text-xs font-bold text-[var(--teal)] mt-0.5">
+                          <div className="font-mono-tech text-xs font-bold text-[var(--teal)] mt-0.5 truncate">
                             {kpi.valueText}
                           </div>
                         </div>
@@ -222,7 +279,8 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                   </div>
                 </div>
 
-                <div className="px-5 xl:px-6 pb-5 pt-3 border-t border-[var(--grid)] flex flex-wrap items-center justify-between gap-3 bg-[var(--surface)]">
+                {/* Pinned Bottom Stack + CTA Bar (always 100% visible) */}
+                <div className="shrink-0 px-4 xl:px-5 py-3 border-t border-[var(--grid)] flex flex-wrap items-center justify-between gap-2.5 bg-[var(--surface)]">
                   <div className="flex flex-wrap gap-1.5">
                     {sys.stack.slice(0, 5).map((tech) => (
                       <span
@@ -236,7 +294,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
 
                   <Link
                     href={`/work/${sys.slug}`}
-                    className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5 shrink-0"
+                    className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5 shrink-0"
                   >
                     <span>Case Study</span>
                     <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -247,10 +305,10 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
           })}
         </div>
 
-        {/* Right: Progress Rail + Clickable Chapter Tabs & Rows (NO onMouseEnter hijacking) */}
-        <div className="lg:col-span-6 xl:col-span-5 flex gap-4">
+        {/* Right: Progress Rail + Clickable Chapter Tabs & Compact Rows */}
+        <div className="lg:col-span-6 xl:col-span-5 flex gap-3.5 h-full min-h-0">
           {/* Vertical Scrubbed Progress Rail (01 / 04) */}
-          <div className="hidden xl:flex flex-col items-center justify-between py-2 shrink-0 w-10">
+          <div className="hidden xl:flex flex-col items-center justify-between py-1 shrink-0 w-8">
             <span className="font-mono-tech text-[10px] font-bold text-[var(--flame)]">
               {String(safeIndex + 1).padStart(2, "0")}
             </span>
@@ -266,10 +324,10 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
             </span>
           </div>
 
-          <div className="flex-1 flex flex-col gap-3">
+          <div className="flex-1 flex flex-col gap-2.5 h-full min-h-0">
             {/* Numbered Chapter Tabs */}
             <div
-              className="grid grid-cols-4 gap-1 border border-[var(--grid)] bg-[var(--surface)] p-1"
+              className="shrink-0 grid grid-cols-4 gap-1 border border-[var(--grid)] bg-[var(--surface)] p-1"
               role="tablist"
               aria-label="Core work chapters"
             >
@@ -282,7 +340,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectChapter(idx)}
-                    className={`font-mono-tech text-[11px] py-1.5 min-h-[32px] border transition-colors ${
+                    className={`font-mono-tech text-[11px] py-1 min-h-[30px] border transition-colors ${
                       active
                         ? "border-[var(--flame)] bg-[var(--elevated)] text-[var(--flame)] font-bold"
                         : "border-transparent text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--inset)]"
@@ -294,8 +352,8 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
               })}
             </div>
 
-            {/* Chapter Rows (Click-only — hover NEVER hijacks!) */}
-            <div className="flex-1 flex flex-col justify-between gap-2.5">
+            {/* Compact Chapter Rows (Click-only — hover NEVER hijacks!) */}
+            <div className="flex-1 min-h-0 flex flex-col gap-2">
               {systems.map((sys, idx) => {
                 const active = idx === safeIndex;
                 return (
@@ -312,38 +370,40 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                         handleSelectChapter(idx);
                       }
                     }}
-                    className={`cursor-pointer border px-5 py-4 flex-1 flex flex-col justify-between gap-2 transition-colors duration-200 ${
+                    className={`cursor-pointer border px-4 py-2.5 xl:py-3 min-h-0 flex-1 flex flex-col justify-between gap-1.5 transition-colors duration-200 overflow-hidden ${
                       active
                         ? "border-[var(--flame)] bg-[var(--elevated)]"
                         : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--border-strong)]"
                     }`}
                   >
-                    <div className="space-y-1">
+                    <div className="space-y-0.5 min-h-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono-tech text-[11px] font-bold text-[var(--flame)]">
+                        <span className="font-mono-tech text-[10px] font-bold text-[var(--flame)] truncate">
                           {sys.code} · {sys.category}
                         </span>
-                        <span className="font-mono-tech text-[10px] text-[var(--muted)]">
+                        <span className="font-mono-tech text-[10px] text-[var(--muted)] shrink-0">
                           {sys.timeframe}
                         </span>
                       </div>
-                      <h3 className="font-display text-xl text-[var(--ink)]">{sys.title}</h3>
-                      <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2">
+                      <h3 className="font-display text-lg xl:text-xl leading-snug text-[var(--ink)] truncate">
+                        {sys.title}
+                      </h3>
+                      <p className="text-xs text-[var(--muted)] leading-snug line-clamp-1">
                         {sys.tagline}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--grid)]">
-                      <span className="font-mono-tech text-[11px] text-[var(--teal)] truncate max-w-[75%]">
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--grid)]">
+                      <span className="font-mono-tech text-[10px] xl:text-[11px] text-[var(--teal)] truncate">
                         {sys.verifiedOutcome}
                       </span>
                       <Link
                         href={`/work/${sys.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)] hover:text-[var(--flame)] inline-flex items-center gap-1 shrink-0"
+                        className="font-mono-tech text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)] hover:text-[var(--flame)] inline-flex items-center gap-1 shrink-0"
                       >
                         <span>Open</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
                       </Link>
                     </div>
                   </div>

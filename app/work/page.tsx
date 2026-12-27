@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { WorkGallery } from "@/components/work/WorkGallery";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -17,9 +18,9 @@ export default function WorkPage() {
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             Selected Work
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
             Case Studies
-          </h1>
+          </SplitHeadline>
           <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2">
             Enterprise AI platforms, agentic workflows, and production SaaS — plus side quests.
           </p>

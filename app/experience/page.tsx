@@ -4,6 +4,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -21,9 +22,9 @@ export default function ExperiencePage() {
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             Experience
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
             Experience &amp; Credentials
-          </h1>
+          </SplitHeadline>
           <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2">
             {experience.length} verified roles across enterprise AI, full-stack SaaS &amp; automation.
           </p>

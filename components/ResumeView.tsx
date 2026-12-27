@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 
 function formatResumeMarkdown(): string {
   const { basics, experience, projects, skills, education, honors } = RESUME_DATA;
@@ -79,14 +80,16 @@ export function ResumeView() {
       {/* Action Bar */}
       <div className="no-print border border-[var(--grid)] bg-[var(--inset)] p-3 sm:p-4 mb-6 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <a
-            href={assetPath("/Palash_Johri_Resume.pdf")}
-            download="Palash_Johri_Resume.pdf"
-            className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>Download 1-Page PDF</span>
-          </a>
+          <MagneticButton strength={3}>
+            <a
+              href={assetPath("/Palash_Johri_Resume.pdf")}
+              download="Palash_Johri_Resume.pdf"
+              className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Download 1-Page PDF</span>
+            </a>
+          </MagneticButton>
 
           <button
             type="button"

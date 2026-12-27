@@ -360,6 +360,83 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     }
     await dCtx.close();
 
+    // --- DESKTOP VIEWPORT FIT & NON-HALFWAY CHECK (1440x820 realistic MacBook viewport) ---
+    const macCtx = await browser.newContext({ viewport: { width: 1440, height: 820 } });
+    const macPage = await macCtx.newPage();
+    macPage.on("pageerror", (e) => errors.push(`[MacBook pageerror] ${e.message}`));
+    await macPage.goto(`${joinUrl(baseUrl, "/")}?no-intro=1&v=${Date.now()}`, { waitUntil: "networkidle" });
+    await macPage.waitForTimeout(300);
+
+    const pinFit = await macPage.evaluate(async () => {
+      const pin = document.querySelector("[data-spotlight-pin='true']");
+      if (!pin) return { ok: false, reason: "missing [data-spotlight-pin]" };
+
+      // Scroll slightly into the pinned showcase runway
+      const pinStart = pin.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo(0, pinStart + 220);
+      await new Promise((r) => setTimeout(r, 450));
+
+      const rect = pin.getBoundingClientRect();
+      return {
+        ok: rect.top >= 60 && rect.bottom <= window.innerHeight,
+        top: rect.top,
+        bottom: rect.bottom,
+        vh: window.innerHeight,
+      };
+    });
+    if (!pinFit.ok) {
+      errors.push(
+        `[Desktop 1440x820] pinned CoreWorkSpotlight clipped: top=${pinFit.top?.toFixed(1)}, bottom=${pinFit.bottom?.toFixed(1)}, vh=${pinFit.vh}`
+      );
+    } else {
+      console.log(
+        `[verify-live] desktop 1440x820 viewport fit PASSED: top=${pinFit.top.toFixed(1)}px, bottom=${pinFit.bottom.toFixed(1)}px <= ${pinFit.vh}px`
+      );
+    }
+
+    // Check 35% and 62% progress marks for strictly 1 visible stage and zero clip-path inset wipes
+    for (const frac of [0.35, 0.62]) {
+      const stageCheck = await macPage.evaluate(async (p) => {
+        const pin = document.querySelector("[data-spotlight-pin='true']");
+        const stages = Array.from(document.querySelectorAll("[data-core-spotlight='true'] [data-stage-slug]"));
+        if (!pin || stages.length < 4) return { ok: false, reason: "missing stages" };
+        const pinSpacer = pin.closest(".pin-spacer") || pin;
+        const startY = pinSpacer.getBoundingClientRect().top + window.scrollY - 76;
+        const runway = Math.round(window.innerHeight * 0.68 * (stages.length - 1));
+        window.scrollTo(0, startY + runway * p);
+        await new Promise((r) => setTimeout(r, 520));
+
+        const states = stages.map((el) => {
+          const cs = getComputedStyle(el);
+          return {
+            slug: el.getAttribute("data-stage-slug"),
+            opacity: parseFloat(cs.opacity),
+            clipPath: cs.clipPath,
+          };
+        });
+        const fullVisible = states.filter((s) => s.opacity > 0.95);
+        const hidden = states.filter((s) => s.opacity < 0.05);
+        const clipped = states.filter((s) => s.clipPath && s.clipPath.includes("inset("));
+        return {
+          ok: fullVisible.length === 1 && hidden.length === stages.length - 1 && clipped.length === 0,
+          active: fullVisible.map((s) => s.slug),
+          states,
+          clippedCount: clipped.length,
+        };
+      }, frac);
+
+      if (!stageCheck.ok) {
+        errors.push(
+          `[Desktop 1440x820] mid-scroll (${Math.round(frac * 100)}%) state check failed: ${JSON.stringify(stageCheck)}`
+        );
+      } else {
+        console.log(
+          `[verify-live] desktop 1440x820 non-halfway (${Math.round(frac * 100)}%) PASSED: active=${stageCheck.active[0]}, clipped=0`
+        );
+      }
+    }
+    await macCtx.close();
+
     // --- MOBILE (390x844, touch) ---
     const mCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },

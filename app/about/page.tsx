@@ -11,6 +11,7 @@ import {
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "About",
@@ -28,9 +29,9 @@ export default function AboutPage() {
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             About
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
             About Palash Johri
-          </h1>
+          </SplitHeadline>
           <p className="text-sm sm:text-base text-[var(--muted)] max-w-2xl mt-2 leading-relaxed">
             {IDENTITY.heroSubline}
           </p>
