@@ -5,6 +5,7 @@ const ROUTES = [
   "/",
   "/work/",
   "/work/enterprise-pharma-ai/",
+  "/work/qagent/",
   "/work/fabric/",
   "/lab/",
   "/creative/",
@@ -33,6 +34,16 @@ const ARTIFACTS = [
   "assets/demos/smarturlink.webp",
   "assets/demos/fabric.mp4",
   "assets/demos/fabric.webp",
+  "assets/infographics/enterprise-pharma-ai-infographic.svg",
+  "assets/infographics/enterprise-pharma-ai-infographic.webp",
+  "assets/infographics/qagent-infographic.svg",
+  "assets/infographics/qagent-infographic.webp",
+  "assets/infographics/smarturlink-infographic.svg",
+  "assets/infographics/smarturlink-infographic.webp",
+  "assets/infographics/fabric-infographic.svg",
+  "assets/infographics/fabric-infographic.webp",
+  "assets/infographics/portfolio-overview-infographic.svg",
+  "assets/infographics/portfolio-overview-infographic.webp",
 ];
 
 function parseArgs(argv) {
@@ -189,6 +200,19 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       );
       if (overflow) errors.push(`[Desktop] horizontal overflow on ${route}`);
 
+      if (route === "/work/qagent/" || route === "/work/fabric/") {
+        const mobileInfoOk = await mp.evaluate(() => {
+          const el = document.querySelector("[data-project-infographic='true']");
+          const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+          return Boolean(el) && !overflow;
+        });
+        if (!mobileInfoOk) {
+          errors.push(`[Mobile ${route}] ProjectInfographic missing or overflowed`);
+        } else {
+          console.log(`[verify-live] mobile ${route} ProjectInfographic PASSED`);
+        }
+      }
+
       if (route === "/") {
         // Wait for SignaturePreloader curtain (if shown on first session visit) to unmount cleanly
         const preloader = page.locator("[data-signature-preloader='true']");
@@ -325,6 +349,28 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
         if (!ogImage || !ogImage.includes("og-image.png")) {
           errors.push(`[Desktop] missing/invalid og:image meta: ${ogImage}`);
+        }
+      }
+
+      if (route === "/work/qagent/" || route === "/work/fabric/") {
+        const infoCheck = await page.evaluate(() => {
+          const el = document.querySelector("[data-project-infographic='true']");
+          if (!el) return { ok: false, reason: "missing [data-project-infographic]" };
+          const svg = el.querySelector("svg");
+          if (!svg) return { ok: false, reason: "missing svg inside infographic" };
+          const r = svg.getBoundingClientRect();
+          const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+          return {
+            ok: r.width > 100 && r.height > 60 && !overflow,
+            width: Math.round(r.width),
+            height: Math.round(r.height),
+            overflow,
+          };
+        });
+        if (!infoCheck.ok) {
+          errors.push(`[Desktop ${route}] ProjectInfographic check failed: ${JSON.stringify(infoCheck)}`);
+        } else {
+          console.log(`[verify-live] desktop ${route} ProjectInfographic PASSED (${infoCheck.width}x${infoCheck.height})`);
         }
       }
 
@@ -611,6 +657,19 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         () => document.documentElement.scrollWidth > window.innerWidth + 1
       );
       if (overflow) errors.push(`[Mobile] horizontal overflow on ${route}`);
+
+      if (route === "/work/qagent/" || route === "/work/fabric/") {
+        const mobileInfoOk = await mp.evaluate(() => {
+          const el = document.querySelector("[data-project-infographic='true']");
+          const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+          return Boolean(el) && !overflow;
+        });
+        if (!mobileInfoOk) {
+          errors.push(`[Mobile ${route}] ProjectInfographic missing or overflowed`);
+        } else {
+          console.log(`[verify-live] mobile ${route} ProjectInfographic PASSED`);
+        }
+      }
 
       if (route === "/") {
         const metaSha = await mp.locator('meta[name="build-sha"]').getAttribute("content");

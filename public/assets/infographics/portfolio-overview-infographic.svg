@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Palash Johri — Full-Stack &amp; Agentic AI Engineer">
+  
+  <defs>
+    <radialGradient id="glow-flame" cx="15%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#ff531a" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#ff531a" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#140f0d" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="88%" cy="88%" r="52%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14" />
+      <stop offset="60%" stop-color="#2dd4bf" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#140f0d" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dot-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#3a2a22" opacity="0.55" />
+    </pattern>
+    <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffb347" />
+      <stop offset="50%" stop-color="#ff531a" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+    <marker id="arrow-flame" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#ff531a" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#2dd4bf" />
+    </marker>
+  </defs>
+  <style>
+    .t-display { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .t-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .flow-packet { stroke-dasharray: 10 14; }
+    .status-pulse { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-packet { animation: dashMove 1.8s linear infinite; }
+      .flow-packet-d1 { animation: dashMove 1.8s linear infinite 0.3s; }
+      .flow-packet-d2 { animation: dashMove 1.8s linear infinite 0.6s; }
+      .status-pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+      .status-pulse-d1 { animation: pulseGlow 2.4s ease-in-out infinite 0.45s; }
+      .status-pulse-d2 { animation: pulseGlow 2.4s ease-in-out infinite 0.9s; }
+      .status-pulse-d3 { animation: pulseGlow 2.4s ease-in-out infinite 1.35s; }
+    }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.65); }
+    }
+  </style>
+  
+  <rect width="1600" height="900" fill="#140f0d" />
+  <rect width="1600" height="900" fill="url(#dot-grid)" opacity="0.65" />
+  <rect width="1600" height="900" fill="url(#glow-flame)" />
+  <rect width="1600" height="900" fill="url(#glow-teal)" />
+  <rect x="28" y="28" width="1544" height="844" rx="16" fill="none" stroke="#3a2a22" stroke-width="1.5" />
+  <!-- Top Accent Rule -->
+  <rect x="28" y="28" width="1544" height="4" rx="2" fill="url(#flow-grad)" opacity="0.85" />
+  <!-- Corner Registration Marks -->
+  <path d="M 48 64 L 48 48 L 64 48" fill="none" stroke="#ff531a" stroke-width="2" />
+  <path d="M 1552 64 L 1552 48 L 1536 48" fill="none" stroke="#2dd4bf" stroke-width="2" />
+  <path d="M 48 836 L 48 852 L 64 852" fill="none" stroke="#ffb347" stroke-width="2" />
+  <path d="M 1552 836 L 1552 852 L 1536 852" fill="none" stroke="#ff531a" stroke-width="2" />
+  <!-- Footer Bar -->
+  <line x1="72" y1="816" x2="1528" y2="816" stroke="#3a2a22" stroke-width="1" />
+  <text x="72" y="846" class="t-mono" font-size="14" fill="#b8a498" letter-spacing="0.4">Production AI Systems · Self-Healing QA · Multi-Tenant SaaS · MCP Tooling</text>
+  <text x="1528" y="846" text-anchor="end" class="t-mono" font-size="14" font-weight="600" fill="#f8f2ec" letter-spacing="0.8">holy-script.github.io · OVERVIEW</text>
+
+  <!-- Header -->
+  <rect x="72" y="70" width="356" height="32" rx="6" fill="#261c17" stroke="#3a2a22" stroke-width="1" />
+  <circle cx="92" cy="86" r="4.5" fill="#2dd4bf" />
+  <text x="108" y="91" class="t-mono" font-size="13" font-weight="700" fill="#2dd4bf" letter-spacing="1.2">SYSTEMS ARCHITECTURE PORTFOLIO</text>
+
+  <text x="72" y="160" class="t-display" font-size="48" font-weight="700" fill="#f8f2ec" letter-spacing="-1.2">Palash Johri — Full-Stack &amp; Agentic AI Engineer</text>
+  <text x="72" y="206" class="t-display" font-size="21" font-weight="500" fill="#b8a498">Four production systems spanning governed cloud AI, self-healing QA, commercial SaaS, and MCP tooling.</text>
+
+  <!-- Subtle Horizontal Connecting Flow Spine behind Bento -->
+  <line x1="780" y1="380" x2="820" y2="380" stroke="#ff531a" stroke-width="3" class="flow-packet" />
+  <line x1="780" y1="640" x2="820" y2="640" stroke="#2dd4bf" stroke-width="3" class="flow-packet flow-packet-d1" />
+
+  <!-- 2x2 System Pillars Bento -->
+  
+  <g>
+    <rect x="72" y="266" width="708" height="228" rx="14" fill="#1d1512" stroke="#3a2a22" stroke-width="1.5" />
+    <rect x="72" y="266" width="708" height="5" rx="2.5" fill="#ffb347" />
+    <rect x="100" y="294" width="58" height="30" rx="6" fill="#261c17" stroke="#ffb347" stroke-width="1" stroke-opacity="0.7" />
+    <text x="129" y="314" text-anchor="middle" class="t-mono" font-size="14" font-weight="700" fill="#ffb347">01</text>
+    <rect x="496" y="294" width="256" height="30" rx="6" fill="#261c17" stroke="#3a2a22" stroke-width="1" />
+    <circle cx="514" cy="309" r="4.5" fill="#ffb347" opacity="0.3" class="status-pulse" />
+    <circle cx="514" cy="309" r="4" fill="#ffb347" />
+    <text x="528" y="314" class="t-mono" font-size="13" font-weight="700" fill="#f8f2ec">3 AI Modules · AWS Bedrock</text>
+
+    <text x="100" y="380" class="t-display" font-size="34" font-weight="700" fill="#f8f2ec">Enterprise Pharma AI</text>
+    <text x="100" y="416" class="t-display" font-size="20" font-weight="500" fill="#b8a498">Governed AI workspace with cited answers</text>
+
+    <line x1="100" y1="444" x2="752" y2="444" stroke="#3a2a22" stroke-width="1" />
+    <text x="100" y="472" class="t-mono" font-size="14" fill="#ffb347">S3 · FastAPI · LangGraph · Bedrock</text>
+  </g>
+  <g>
+    <rect x="820" y="266" width="708" height="228" rx="14" fill="#1d1512" stroke="#3a2a22" stroke-width="1.5" />
+    <rect x="820" y="266" width="708" height="5" rx="2.5" fill="#ff531a" />
+    <rect x="848" y="294" width="58" height="30" rx="6" fill="#261c17" stroke="#ff531a" stroke-width="1" stroke-opacity="0.7" />
+    <text x="877" y="314" text-anchor="middle" class="t-mono" font-size="14" font-weight="700" fill="#ff531a">02</text>
+    <rect x="1244" y="294" width="256" height="30" rx="6" fill="#261c17" stroke="#3a2a22" stroke-width="1" />
+    <circle cx="1262" cy="309" r="4.5" fill="#ff531a" opacity="0.3" class="status-pulse status-pulse-d1" />
+    <circle cx="1262" cy="309" r="4" fill="#ff531a" />
+    <text x="1276" y="314" class="t-mono" font-size="13" font-weight="700" fill="#f8f2ec">~300ms Target · Zero Leaks</text>
+
+    <text x="848" y="380" class="t-display" font-size="34" font-weight="700" fill="#f8f2ec">QAgent</text>
+    <text x="848" y="416" class="t-display" font-size="20" font-weight="500" fill="#b8a498">Self-healing tests with ~300ms fast path</text>
+
+    <line x1="848" y1="444" x2="1500" y2="444" stroke="#3a2a22" stroke-width="1" />
+    <text x="848" y="472" class="t-mono" font-size="14" fill="#ff531a">Playwright · Jev · Claude Sonnet 4</text>
+  </g>
+  <g>
+    <rect x="72" y="526" width="708" height="228" rx="14" fill="#1d1512" stroke="#3a2a22" stroke-width="1.5" />
+    <rect x="72" y="526" width="708" height="5" rx="2.5" fill="#2dd4bf" />
+    <rect x="100" y="554" width="58" height="30" rx="6" fill="#261c17" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.7" />
+    <text x="129" y="574" text-anchor="middle" class="t-mono" font-size="14" font-weight="700" fill="#2dd4bf">03</text>
+    <rect x="496" y="554" width="256" height="30" rx="6" fill="#261c17" stroke="#3a2a22" stroke-width="1" />
+    <circle cx="514" cy="569" r="4.5" fill="#2dd4bf" opacity="0.3" class="status-pulse status-pulse-d2" />
+    <circle cx="514" cy="569" r="4" fill="#2dd4bf" />
+    <text x="528" y="574" class="t-mono" font-size="13" font-weight="700" fill="#f8f2ec">5 Locales · Postgres RLS</text>
+
+    <text x="100" y="640" class="t-display" font-size="34" font-weight="700" fill="#f8f2ec">SmartURLink</text>
+    <text x="100" y="676" class="t-display" font-size="20" font-weight="500" fill="#b8a498">5-language commercial SaaS with billing</text>
+
+    <line x1="100" y1="704" x2="752" y2="704" stroke="#3a2a22" stroke-width="1" />
+    <text x="100" y="732" class="t-mono" font-size="14" fill="#2dd4bf">Next.js · Supabase · Stripe</text>
+  </g>
+  <g>
+    <rect x="820" y="526" width="708" height="228" rx="14" fill="#1d1512" stroke="#3a2a22" stroke-width="1.5" />
+    <rect x="820" y="526" width="708" height="5" rx="2.5" fill="#ff531a" />
+    <rect x="848" y="554" width="58" height="30" rx="6" fill="#261c17" stroke="#ff531a" stroke-width="1" stroke-opacity="0.7" />
+    <text x="877" y="574" text-anchor="middle" class="t-mono" font-size="14" font-weight="700" fill="#ff531a">04</text>
+    <rect x="1244" y="554" width="256" height="30" rx="6" fill="#261c17" stroke="#3a2a22" stroke-width="1" />
+    <circle cx="1262" cy="569" r="4.5" fill="#ff531a" opacity="0.3" class="status-pulse status-pulse-d3" />
+    <circle cx="1262" cy="569" r="4" fill="#ff531a" />
+    <text x="1276" y="574" class="t-mono" font-size="13" font-weight="700" fill="#f8f2ec">419+ Tests · 3,843+ Notes</text>
+
+    <text x="848" y="640" class="t-display" font-size="34" font-weight="700" fill="#f8f2ec">The Fabric</text>
+    <text x="848" y="676" class="t-display" font-size="20" font-weight="500" fill="#b8a498">One typed AI workspace with 13 live tools</text>
+
+    <line x1="848" y1="704" x2="1500" y2="704" stroke="#3a2a22" stroke-width="1" />
+    <text x="848" y="732" class="t-mono" font-size="14" fill="#ff531a">Bun · Firestore · MCP Server</text>
+  </g>
+
+  <!-- Bottom Highlight Strip -->
+  <rect x="72" y="766" width="1456" height="34" rx="8" fill="#261c17" stroke="#3a2a22" stroke-width="1" opacity="0.9" />
+  <text x="800" y="788" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#b8a498" letter-spacing="0.8">
+    EXPLORE INTERACTIVE CASE STUDIES &amp; LIVE DEMOS AT  <tspan fill="#ffb347">holy-script.github.io</tspan>
+  </text>
+</svg>

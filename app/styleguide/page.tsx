@@ -9,6 +9,7 @@ import { MetricStrip } from "@/components/home/MetricStrip";
 import { QAgentPipelineCard } from "@/components/lab/QAgentPipelineCard";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
+import { ProjectInfographic } from "@/components/work/ProjectInfographic";
 
 export const metadata: Metadata = {
   title: "Styleguide",
@@ -124,6 +125,17 @@ export default function StyleguidePage() {
             <QAgentPipelineCard />
           </div>
         </div>
+      </section>
+
+      {/* 4. Interactive Project Infographic */}
+      <section className="space-y-4">
+        <SectionHeader
+          eyebrow="04 · Infographic Component"
+          title="Theme-Aware System Infographic"
+          subtitle="Interactive Before → After + animated SVG flow + direct SVG/PNG exports."
+          tone="teal"
+        />
+        <ProjectInfographic slug="qagent" />
       </section>
     </Container>
   );

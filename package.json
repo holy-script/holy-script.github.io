@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "resume:build": "node scripts/build-resume.mjs",
+    "infographics:build": "node scripts/generate-infographics.mjs",
     "test:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {

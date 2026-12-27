@@ -6,6 +6,7 @@ import { CASE_STUDIES } from "@/data/portfolio";
 import { CaseStudyStoryFlow } from "@/components/work/CaseStudyStoryFlow";
 import { JuicyMeter } from "@/components/interactive/JuicyMeter";
 import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
+import { ProjectInfographic } from "@/components/work/ProjectInfographic";
 import { DEMO_MEDIA } from "@/data/demo-media";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { MagneticButton } from "@/components/motion/MagneticButton";
@@ -125,6 +126,9 @@ export default async function CaseStudyPage({
           <ProjectDemoMedia slug={study.slug} tall />
         </section>
       )}
+
+      {/* Theme-Aware Interactive Project Infographic (Core Work studies) */}
+      <ProjectInfographic slug={study.slug} />
 
       {/* Executive Readout Bar */}
       <section
