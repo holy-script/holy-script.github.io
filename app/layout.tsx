@@ -118,13 +118,39 @@ const PERSON_JSON_LD = {
 const PREPAINT_SCRIPT = `
 (function() {
   try {
+    var vibes = ['deep-tide', 'sea-mist', 'twilight-cove', 'driftwood-linen', 'ember-wood'];
+    var lightVibes = { 'sea-mist': true, 'driftwood-linen': true };
+    var defaults = {
+      'deep-tide': ['glass', 'coastal-mix'],
+      'sea-mist': ['glass', 'coastal-mix'],
+      'twilight-cove': ['soft', 'coastal-mix'],
+      'driftwood-linen': ['soft', 'coastal-mix'],
+      'ember-wood': ['crisp', 'palash-only']
+    };
     var params = new URLSearchParams(window.location.search);
+    var urlVibe = params.get('vibe');
     var urlTheme = params.get('theme');
-    var stored = localStorage.getItem('hs-theme');
-    var theme = (urlTheme === 'light' || urlTheme === 'dark')
-      ? urlTheme
-      : ((stored === 'light' || stored === 'dark') ? stored : 'dark');
-    document.documentElement.dataset.theme = theme;
+    var storedVibe = localStorage.getItem('hs-vibe');
+    var vibe = vibes.indexOf(urlVibe) !== -1
+      ? urlVibe
+      : (urlTheme === 'light' ? 'sea-mist' : (urlTheme === 'dark' ? 'deep-tide' : (vibes.indexOf(storedVibe) !== -1 ? storedVibe : 'deep-tide')));
+    var theme = lightVibes[vibe] ? 'light' : 'dark';
+    var urlSurface = params.get('surface');
+    var storedSurface = localStorage.getItem('hs-surface');
+    var surface = (urlSurface === 'glass' || urlSurface === 'soft' || urlSurface === 'crisp')
+      ? urlSurface
+      : ((!urlVibe && (storedSurface === 'glass' || storedSurface === 'soft' || storedSurface === 'crisp')) ? storedSurface : defaults[vibe][0]);
+    var urlElements = params.get('elements');
+    var storedElements = localStorage.getItem('hs-elements');
+    var validEl = ['coastal-mix', 'coastal-only', 'palash-only', 'minimal'];
+    var elements = validEl.indexOf(urlElements) !== -1
+      ? urlElements
+      : ((!urlVibe && validEl.indexOf(storedElements) !== -1) ? storedElements : defaults[vibe][1]);
+    var root = document.documentElement;
+    root.dataset.vibe = vibe;
+    root.dataset.theme = theme;
+    root.dataset.surface = surface;
+    root.dataset.elements = elements;
     var meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) meta.setAttribute('content', theme);
   } catch (e) {}
@@ -139,13 +165,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-vibe="deep-tide"
       data-theme="dark"
+      data-surface="glass"
+      data-elements="coastal-mix"
       suppressHydrationWarning
     >
       <head>
         <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#140f0d" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebe2d4" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08131a" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebf3f5" />
         <meta name="build-sha" content={BUILD_SHA} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

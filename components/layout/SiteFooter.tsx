@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
+import { VIBES } from "@/data/vibes";
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
+import { useSite } from "@/components/providers/SiteProviders";
 
 export function SiteFooter() {
+  const { vibe, surface } = useSite();
+  const activeVibe = VIBES[vibe];
   return (
     <footer className="no-print relative overflow-hidden w-full border-t border-[var(--grid)] bg-[var(--inset)] mt-12">
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 relative">
@@ -75,7 +79,7 @@ export function SiteFooter() {
         <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--muted)]">
           <span>© 2026 PALASH JOHRI // HOLYSCRIPT.TECH</span>
           <span className="text-[var(--teal)]">{IDENTITY.location}</span>
-          <span>EMBER WOOD &amp; WARM SAND</span>
+          <span>{activeVibe.label.toUpperCase()} · {surface.toUpperCase()}</span>
         </div>
       </div>
     </footer>

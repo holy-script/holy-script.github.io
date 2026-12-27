@@ -3,6 +3,7 @@ import { ArrowRight, Download, Terminal } from "lucide-react";
 import { CASE_STUDIES, CORE_STACK, IDENTITY, PROOF_BAR_ITEMS } from "@/data/portfolio";
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
+import { TideDivider } from "@/components/bloom/TideDivider";
 import { DeliveryPillarsCard } from "@/components/home/DeliveryPillarsCard";
 import { CoreWorkSpotlight } from "@/components/home/CoreWorkSpotlight";
 import { GithubActivityStrip } from "@/components/home/GithubActivityStrip";
@@ -37,7 +38,7 @@ export default function HomePage() {
 
       {/* HERO SECTION: Punchy 4-Word Headline + 3-Pillar Delivery Card */}
       <section className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 pt-8 pb-12 md:pt-12 md:pb-16 space-y-6">
-        <div className="relative border border-[var(--grid)] bg-[var(--grid)] grid grid-cols-1 lg:grid-cols-12 gap-[1px]">
+        <div className="hero-shell relative border border-[var(--grid)] bg-[var(--grid)] grid grid-cols-1 lg:grid-cols-12 gap-[1px]">
           <BloomAccent slot="hero" priority />
 
           {/* Left: High-Contrast Display Hook (7 cols) */}
@@ -146,6 +147,9 @@ export default function HomePage() {
         <GithubActivityStrip />
       </section>
 
+      {/* Subtle Ocean Caustic Section Divider */}
+      <TideDivider />
+
       {/* Scroll-Scrubbed Low-Contrast Editorial Keyword Band */}
       <KineticKeywordBand />
 
@@ -165,6 +169,9 @@ export default function HomePage() {
           <CoreWorkSpotlight systems={FEATURED_SYSTEMS} />
         </Container>
       </section>
+
+      {/* Subtle Ocean Caustic Section Divider */}
+      <TideDivider />
 
       {/* Verified Outcome Metrics Strip */}
       <section className="w-full border-t border-[var(--grid)] bg-[var(--bg)]">

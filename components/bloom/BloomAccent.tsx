@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { FLOWERS, type BloomSlotId } from "@/data/portfolio";
+import type { BloomSlotId } from "@/data/portfolio";
+import { findDecorativeAsset } from "@/data/vibes";
 import { assetPath } from "@/lib/assets";
 import { useSite } from "@/components/providers/SiteProviders";
 
@@ -19,26 +20,32 @@ const SLOT_DEFAULT_POS: Record<BloomSlotId, string> = {
 };
 
 /**
- * Renders the user-selected transparent Palash flower cutout for a given page slot
- * over a soft, layered radial Botanical Aura glow. Never placed behind the portrait.
+ * Renders the user-selected transparent decorative cutout (either a Palash flower
+ * or a coastal UI accent element) over a soft, layered radial ambient glow.
+ * Never placed behind the portrait; pointer-events-none and safe on mobile.
  */
 export function BloomAccent({ slot, className, priority = false }: BloomAccentProps) {
-  const { slots, auraLevel } = useSite();
-  const flowerId = slots[slot];
-  if (flowerId === null) return null;
+  const { slots, elementsMode, auraLevel } = useSite();
+  if (elementsMode === "minimal") return null;
 
-  const flower = FLOWERS.find((f) => f.id === flowerId) ?? FLOWERS[0];
+  const assetId = slots[slot];
+  const asset = findDecorativeAsset(assetId);
+  if (!asset) return null;
+
   const posClasses = className ?? SLOT_DEFAULT_POS[slot];
+  const isWash = asset.id === "tide-mist-wash";
 
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none select-none absolute z-20 ${posClasses}`}
     >
-      {auraLevel !== "off" && (
+      {auraLevel !== "off" && !isWash && (
         <div
           className={`absolute inset-0 -m-5 rounded-full transition-opacity duration-300 ${
-            auraLevel === "rich" ? "blur-3xl opacity-100 scale-125" : "blur-2xl opacity-80 scale-105"
+            auraLevel === "rich"
+              ? "blur-3xl opacity-100 scale-125"
+              : "blur-2xl opacity-80 scale-105"
           }`}
           style={{
             background:
@@ -47,14 +54,16 @@ export function BloomAccent({ slot, className, priority = false }: BloomAccentPr
         />
       )}
       <img
-        src={assetPath(flower.src)}
+        src={assetPath(asset.src)}
         alt=""
-        width={flower.width}
-        height={flower.height}
+        width={asset.width}
+        height={asset.height}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? undefined : "lazy"}
         decoding="async"
-        className="petal-cutout relative z-10 w-full h-auto object-contain transition-transform duration-300"
+        className={`petal-cutout relative z-10 w-full h-auto object-contain transition-transform duration-300 ${
+          isWash ? "opacity-55 scale-125" : ""
+        }`}
       />
     </div>
   );

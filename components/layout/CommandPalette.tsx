@@ -89,6 +89,7 @@ export function CommandPalette() {
       { id: "nav-about", group: "Navigate", label: "About — Profile & Principles", hint: "/about", keywords: "about bio portrait now", run: () => { router.push("/about"); closePalette(); } },
       { id: "nav-resume", group: "Navigate", label: "Resume — Single-Source Dossier", hint: "/resume", keywords: "resume cv ats pdf", run: () => { router.push("/resume"); closePalette(); } },
       { id: "nav-contact", group: "Navigate", label: "Contact — Direct Transmission & QR", hint: "/contact", keywords: "contact email qr barcode", run: () => { router.push("/contact"); closePalette(); } },
+      { id: "nav-explore", group: "Navigate", label: "Explore — 5-Vibe Design & Element Comparison", hint: "/explore", keywords: "explore vibe theme coastal deep tide sea mist twilight cove driftwood linen ember wood", run: () => { router.push("/explore"); closePalette(); } },
       { id: "nav-styleguide", group: "Navigate", label: "Styleguide — Design System Workbench", hint: "/styleguide", keywords: "styleguide design system ui primitives specimens dev", run: () => { router.push("/styleguide"); closePalette(); } },
     ];
 
@@ -108,9 +109,9 @@ export function CommandPalette() {
       {
         id: "act-theme",
         group: "Action",
-        label: theme === "dark" ? "Switch to Warm Sand (Light Mode)" : "Switch to Ember Wood (Dark Mode)",
-        hint: "Theme",
-        keywords: "theme dark light ember sand mode",
+        label: "Cycle Vibe Preset (Deep Tide → Sea Mist → Cove → Linen → Ember)",
+        hint: "Vibe",
+        keywords: "theme vibe dark light ember sand coastal tide mist cove linen mode",
         run: () => {
           toggleTheme();
           closePalette();
@@ -119,9 +120,9 @@ export function CommandPalette() {
       {
         id: "act-bloom",
         group: "Action",
-        label: "Open Bloom Curator (Per-Position Flowers)",
-        hint: "Curator",
-        keywords: "bloom flower palash aura curator",
+        label: "Open Vibe Studio (Presets, Surfaces & Elements)",
+        hint: "Studio",
+        keywords: "bloom flower palash coastal aura curator vibe studio",
         run: () => {
           setCuratorOpen(true);
           triggerPulse("amber");
@@ -164,7 +165,7 @@ export function CommandPalette() {
     ];
 
     return [...navItems, ...caseItems, ...actions];
-  }, [router, theme, toggleTheme, triggerPulse, setCuratorOpen, copiedEmail, closePalette]);
+  }, [router, toggleTheme, triggerPulse, setCuratorOpen, copiedEmail, closePalette]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

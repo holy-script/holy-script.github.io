@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { Command, Menu, Moon, Sun, X } from "lucide-react";
+import { Command, Menu, Moon, Sun, Waves, X } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
+import { VIBES } from "@/data/vibes";
 import { useSite } from "@/components/providers/SiteProviders";
 
 const NAV_LINKS = [
@@ -27,7 +28,8 @@ function isActiveRoute(pathname: string, href: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
-  const { theme, toggleTheme, pulse, setPaletteOpen } = useSite();
+  const { vibe, theme, toggleTheme, pulse, setPaletteOpen } = useSite();
+  const activeVibe = VIBES[vibe];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [themeBurstKey, setThemeBurstKey] = useState(0);
   const shouldReduce = useReducedMotion();
@@ -130,7 +132,8 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={handleToggleTheme}
-            aria-label={theme === "dark" ? "Switch to Warm Sand light theme" : "Switch to Ember Wood dark theme"}
+            title={`Current vibe: ${activeVibe.label} — click to cycle (Deep Tide → Sea Mist → Twilight Cove → Driftwood Linen → Ember Wood)`}
+            aria-label={`Current vibe ${activeVibe.label}. Click to cycle to next vibe.`}
             className="relative overflow-hidden tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] border border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--border-strong)] text-[var(--ink)] flex items-center gap-1.5"
           >
             {themeBurstKey > 0 && !shouldReduce && (
@@ -144,17 +147,14 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             )}
-            {theme === "dark" ? (
-              <>
-                <Sun className="relative z-10 w-3.5 h-3.5 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
-                <span className="relative z-10 hidden sm:inline">Sand</span>
-              </>
+            {vibe === "ember-wood" ? (
+              <Moon className="relative z-10 w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
+            ) : theme === "light" ? (
+              <Sun className="relative z-10 w-3.5 h-3.5 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
             ) : (
-              <>
-                <Moon className="relative z-10 w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
-                <span className="relative z-10 hidden sm:inline">Ember</span>
-              </>
+              <Waves className="relative z-10 w-3.5 h-3.5 text-[var(--teal)]" strokeWidth={1.75} aria-hidden="true" />
             )}
+            <span className="relative z-10 hidden sm:inline">{activeVibe.shortLabel}</span>
           </button>
 
           <button

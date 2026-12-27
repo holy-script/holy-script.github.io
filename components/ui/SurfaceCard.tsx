@@ -27,7 +27,7 @@ export function SurfaceCard({
 
   return (
     <div
-      className={`border border-[var(--grid)] bg-[var(--surface)] ${padClass} ${className}`}
+      className={`surface-card border border-[var(--grid)] bg-[var(--surface)] ${padClass} ${className}`}
     >
       {children}
     </div>
