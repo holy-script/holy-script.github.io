@@ -343,7 +343,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         const infoCheck = await page.evaluate(() => {
           const el = document.querySelector("[data-project-infographic='true']");
           if (!el) return { ok: false, reason: "missing [data-project-infographic]" };
-          const svg = el.querySelector("svg");
+          const svg = el.querySelector("svg[viewBox='0 0 1120 176']");
           if (!svg) return { ok: false, reason: "missing svg inside infographic" };
           const r = svg.getBoundingClientRect();
           const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
