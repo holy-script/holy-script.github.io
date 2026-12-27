@@ -87,7 +87,7 @@ export function ThinkingNotes() {
                   <p className="text-[15px] sm:text-base text-[var(--ink)]/90 leading-[1.65] max-w-[68ch] pt-3">
                     {note.body}
                   </p>
-                  <p className="border-l-2 border-[var(--teal)]/60 pl-3 text-sm font-medium text-[var(--teal)]">
+                  <p className="text-sm font-medium text-[var(--teal)] pt-0.5">
                     {note.takeaway}
                   </p>
                 </div>
