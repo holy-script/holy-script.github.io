@@ -420,8 +420,8 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         }
         const badgeOk = await page.locator("[data-availability-badge='true']").count();
         if (badgeOk !== 1) errors.push(`[Desktop] missing AvailabilityBadge on /contact`);
-        const formOk = await page.locator("[data-telegram-form='true']").count();
-        if (formOk !== 1) errors.push(`[Desktop] missing Telegram ping form on /contact`);
+        const formOk = await page.locator("[data-live-contact-form='true']").count();
+        if (formOk !== 1) errors.push(`[Desktop] missing live contact form on /contact`);
         const honeypotOk = await page.locator("input[name='website']").count();
         if (honeypotOk !== 1) errors.push(`[Desktop] missing honeypot input on /contact`);
 
@@ -430,6 +430,19 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           await decodeQrElement(page.locator("[data-qr-svg='true']"), expectedLinksUrl);
         } catch (qrErr) {
           errors.push(`[Desktop QR] ${qrErr instanceof Error ? qrErr.message : String(qrErr)}`);
+        }
+      }
+
+      if (route === "/work/") {
+        const lensToggle = page.locator("[data-reader-lens-toggle='true']");
+        if ((await lensToggle.count()) !== 1) {
+          errors.push(`[Desktop] missing ReaderLensToggle on /work/`);
+        } else {
+          await lensToggle.locator("button:has-text('Technical')").click();
+          await page.waitForTimeout(220);
+          await lensToggle.locator("button:has-text('Overview')").click();
+          await page.waitForTimeout(220);
+          console.log(`[verify-live] /work/ ReaderLensToggle Overview <-> Technical PASSED`);
         }
       }
 
@@ -702,6 +715,34 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       );
       if (overflow) errors.push(`[Mobile] horizontal overflow on ${route}`);
 
+      if (route === "/contact/") {
+        const taBox = await mp.evaluate(() => {
+          const ta = document.querySelector("[data-live-contact-form='true'] textarea");
+          if (!ta) return null;
+          const r = ta.getBoundingClientRect();
+          return { w: r.width, h: r.height, right: r.right };
+        });
+        if (!taBox || taBox.w < 260 || taBox.h < 96 || taBox.right > 390) {
+          errors.push(`[Mobile /contact/] quick note textarea fit failed: ${JSON.stringify(taBox)}`);
+        } else {
+          console.log(`[verify-live] mobile /contact/ textarea fit PASSED (${Math.round(taBox.w)}x${Math.round(taBox.h)}, right=${Math.round(taBox.right)}px)`);
+        }
+      }
+
+      if (route === "/" || route === "/contact/" || route === "/links/") {
+        const copyCheck = await mp.evaluate(() => {
+          const txt = document.body.innerText.toLowerCase();
+          return {
+            hasTelegram: txt.includes("telegram"),
+            hasPlainEnglish: txt.includes("plain english") || txt.includes("plain-english"),
+            hasEmDash: document.body.innerText.includes("\u2014") || document.title.includes("\u2014"),
+          };
+        });
+        if (copyCheck.hasTelegram) errors.push(`[Mobile ${route}] found forbidden "telegram" copy`);
+        if (copyCheck.hasPlainEnglish) errors.push(`[Mobile ${route}] found forbidden "plain english" copy`);
+        if (copyCheck.hasEmDash) errors.push(`[Mobile ${route}] found forbidden em dash`);
+      }
+
       if (route === "/work/qagent/" || route === "/work/fabric/") {
         const mobileInfoOk = await mp.evaluate(() => {
           const el = document.querySelector("[data-project-infographic='true']");
@@ -723,19 +764,45 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           console.log(`[verify-live] mobile meta build-sha confirmed: ${metaSha}`);
         }
         const badgeOverlapsBloom = await mp.evaluate(() => {
-          const bloom = document.querySelector("main section [aria-hidden='true'] img")?.getBoundingClientRect();
-          const badge = Array.from(document.querySelectorAll("main section span")).find((el) =>
-            el.textContent?.includes("Full-Stack & Agentic AI Engineer")
-          )?.parentElement?.getBoundingClientRect();
-          if (!bloom || !badge) return false;
-          const ox = Math.min(bloom.right, badge.right) - Math.max(bloom.left, badge.left);
-          const oy = Math.min(bloom.bottom, badge.bottom) - Math.max(bloom.top, badge.top);
-          return ox > 4 && oy > 4;
+          const bloom = document.querySelector("[data-palash-flower='true']")?.getBoundingClientRect();
+          const h1 = document.querySelector("h1")?.getBoundingClientRect();
+          if (!bloom || !h1) return { overlaps: false, flowerW: bloom ? Math.round(bloom.width) : 0 };
+          const ox = Math.min(bloom.right, h1.right) - Math.max(bloom.left, h1.left);
+          const oy = Math.min(bloom.bottom, h1.bottom) - Math.max(bloom.top, h1.top);
+          return { overlaps: ox > 4 && oy > 4, flowerW: Math.round(bloom.width), glowCount: document.querySelectorAll("[data-palash-glow='true']").length };
         });
-        if (badgeOverlapsBloom) {
-          errors.push(`[Mobile] hero BloomAccent overlaps role badge pill at 390px`);
+        if (badgeOverlapsBloom.overlaps) {
+          errors.push(`[Mobile] hero Palash flower overlaps <h1> at 390px`);
         } else {
-          console.log(`[verify-live] mobile hero bloom/badge clearance confirmed`);
+          console.log(`[verify-live] mobile hero bloom/h1 clearance confirmed (width=${badgeOverlapsBloom.flowerW}px, glows=${badgeOverlapsBloom.glowCount})`);
+        }
+        if (badgeOverlapsBloom.flowerW < 72) {
+          errors.push(`[Mobile] hero Palash flower too small at 390px: ${badgeOverlapsBloom.flowerW}px (< 72px)`);
+        }
+        if (!badgeOverlapsBloom.glowCount || badgeOverlapsBloom.glowCount < 1) {
+          errors.push(`[Mobile] missing visible Palash glow layer on /`);
+        }
+
+        // Check floating Contact Live sheet & roomy mobile textarea
+        const trigger = mp.locator("[data-floating-contact-trigger='true']");
+        if ((await trigger.count()) !== 1) {
+          errors.push(`[Mobile] missing floating Contact Live button on /`);
+        } else {
+          await trigger.click();
+          await mp.waitForTimeout(320);
+          const taBox = await mp.evaluate(() => {
+            const ta = document.querySelector("[data-floating-contact-sheet='true'] textarea");
+            if (!ta) return null;
+            const r = ta.getBoundingClientRect();
+            return { w: r.width, h: r.height, right: r.right };
+          });
+          if (!taBox || taBox.w < 260 || taBox.h < 96 || taBox.right > 390) {
+            errors.push(`[Mobile] floating Contact Live textarea fit failed: ${JSON.stringify(taBox)}`);
+          } else {
+            console.log(`[verify-live] mobile floating Contact Live textarea fit PASSED (${Math.round(taBox.w)}x${Math.round(taBox.h)}, right=${Math.round(taBox.right)}px)`);
+          }
+          await mp.locator("button[aria-label='Close Contact Live']").click();
+          await mp.waitForTimeout(260);
         }
 
         const deltas = await mp.evaluate(async () => {

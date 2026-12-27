@@ -10,6 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/data/portfolio";
 import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useSite } from "@/components/providers/SiteProviders";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,12 +29,13 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
   const activeIdxRef = useRef(0);
   const hasMountedRef = useRef(false);
   const { scrollTo } = useSmoothScroll();
+  const { readerLens } = useSite();
   const shouldReduce = useReducedMotion();
 
   const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(systems.length - 1, 0));
   const activeSystem = systems[safeIndex] ?? systems[0];
 
-  // Initial state & ScrollTrigger pin (pure state-driven — ZERO scrubbed clipPath mid-wipes!)
+  // Initial state & ScrollTrigger pin (pure state-driven, zero scrubbed clipPath mid-wipes)
   useGSAP(
     () => {
       if (!pinRef.current || systems.length <= 1) return;
@@ -273,7 +275,9 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                       {sys.title}
                     </h3>
                     <p className="text-[15px] text-[var(--muted)] leading-[1.55]">
-                      {sys.summary}
+                      {readerLens === "technical"
+                        ? (sys.technicalSummary ?? sys.architectureSummary)
+                        : (sys.overviewSummary ?? sys.summary)}
                     </p>
                   </div>
 
@@ -376,7 +380,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
               })}
             </div>
 
-            {/* Breathable Chapter Rows (Click-only — hover NEVER hijacks, ZERO truncation!) */}
+            {/* Breathable Chapter Rows (Click-only, hover never hijacks, zero truncation) */}
             <div className="flex-1 min-h-0 min-w-0 flex flex-col gap-2.5">
               {systems.map((sys, idx) => {
                 const active = idx === safeIndex;
@@ -412,7 +416,9 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                         {sys.title}
                       </h3>
                       <p className="text-[14px] text-[var(--muted)] leading-[1.45]">
-                        {sys.tagline}
+                        {readerLens === "technical"
+                          ? (sys.technicalTagline ?? sys.tagline)
+                          : (sys.overviewTagline ?? sys.tagline)}
                       </p>
                     </button>
 
@@ -456,7 +462,11 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                   </span>
                 </div>
                 <h3 className="font-display text-2xl text-[var(--ink)]">{sys.title}</h3>
-                <p className="text-[15px] text-[var(--muted)] leading-[1.55]">{sys.tagline}</p>
+                <p className="text-[15px] text-[var(--muted)] leading-[1.55]">
+                  {readerLens === "technical"
+                    ? (sys.technicalTagline ?? sys.tagline)
+                    : (sys.overviewTagline ?? sys.tagline)}
+                </p>
               </div>
             </div>
 

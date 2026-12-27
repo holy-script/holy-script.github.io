@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Command, Menu, Moon, Sun, X } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { useSite } from "@/components/providers/SiteProviders";
@@ -57,7 +57,7 @@ export function SiteHeader() {
 
   return (
     <header className="no-print sticky top-0 z-30 w-full border-b border-[var(--grid)] bg-[var(--header-bg)] backdrop-blur-md">
-      {/* Glance-style Top-Edge Radial Light Burst (GPU-composited transform + opacity only) */}
+      {/* Top-Edge Radial Light Burst (GPU-composited transform + opacity only) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {pulse.key > 0 && !shouldReduce && (
           <motion.span
@@ -73,6 +73,7 @@ export function SiteHeader() {
           />
         )}
       </div>
+
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 h-16 flex items-center justify-between gap-3">
         {/* Monogram & Domain */}
         <div className="flex items-center gap-2.5 min-w-0">
@@ -88,7 +89,7 @@ export function SiteHeader() {
           </span>
         </div>
 
-        {/* Desktop Glance-style Floating Nav */}
+        {/* Desktop Floating Nav */}
         <nav
           aria-label="Primary"
           className="hidden lg:flex items-center border border-[var(--grid)] bg-[var(--surface)] p-0.5"
@@ -163,44 +164,97 @@ export function SiteHeader() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden p-2 min-w-[38px] min-h-[38px] border border-[var(--grid)] bg-[var(--surface)] text-[var(--ink)] flex items-center justify-center"
+            className="lg:hidden relative p-2 min-w-[38px] min-h-[38px] rounded-[var(--btn-radius)] border border-[var(--glass-border)] bg-[var(--surface)] text-[var(--ink)] flex items-center justify-center overflow-hidden"
           >
-            {mobileMenuOpen ? (
-              <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Menu className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileMenuOpen ? (
+                <motion.span
+                  key="close-icon"
+                  initial={shouldReduce ? false : { opacity: 0, rotate: -60, scale: 0.85 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={shouldReduce ? undefined : { opacity: 0, rotate: 60, scale: 0.85 }}
+                  transition={{ duration: shouldReduce ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center"
+                >
+                  <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="menu-icon"
+                  initial={shouldReduce ? false : { opacity: 0, rotate: 60, scale: 0.85 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={shouldReduce ? undefined : { opacity: 0, rotate: -60, scale: 0.85 }}
+                  transition={{ duration: shouldReduce ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center"
+                >
+                  <Menu className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <nav
-          aria-label="Mobile"
-          className="lg:hidden border-t border-[var(--grid)] bg-[var(--surface)] px-4 py-3 grid grid-cols-2 gap-1.5"
-        >
-          {NAV_LINKS.map((item) => {
-            const active = isActiveRoute(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={`font-mono-tech text-xs uppercase tracking-wider px-3 py-2.5 min-h-[40px] border flex items-center justify-between ${
-                  active
-                    ? "border-[var(--flame)] bg-[var(--elevated)] text-[var(--ink)] font-bold"
-                    : "border-[var(--grid)] bg-[var(--inset)] text-[var(--muted)]"
-                }`}
-              >
-                <span>{item.label}</span>
-                {active && <span className="w-1.5 h-1.5 bg-[var(--flame)]" aria-hidden="true" />}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
+      {/* Animated Mobile Navigation Drawer + Subtle Backdrop Fade */}
+      <AnimatePresence initial={false}>
+        {mobileMenuOpen && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Dismiss navigation menu"
+              initial={shouldReduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={shouldReduce ? undefined : { opacity: 0 }}
+              transition={{ duration: shouldReduce ? 0 : 0.22 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden fixed inset-x-0 top-16 bottom-0 bg-black/30 backdrop-blur-[2px] z-20"
+            />
+            <motion.nav
+              key="mobile-drawer"
+              aria-label="Mobile"
+              initial={shouldReduce ? false : { height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={shouldReduce ? undefined : { height: 0, opacity: 0 }}
+              transition={{ duration: shouldReduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden relative z-30 overflow-hidden border-t border-[var(--grid)] bg-[var(--surface)] shadow-xl"
+            >
+              <div className="px-4 py-3 grid grid-cols-2 gap-1.5">
+                {NAV_LINKS.map((item, idx) => {
+                  const active = isActiveRoute(pathname, item.href);
+                  return (
+                    <motion.div
+                      key={item.href}
+                      initial={shouldReduce ? false : { opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: shouldReduce ? 0 : 0.2,
+                        delay: shouldReduce ? 0 : idx * 0.03,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`font-mono-tech text-xs uppercase tracking-wider px-3 py-2.5 min-h-[42px] rounded-[var(--btn-radius)] border flex items-center justify-between transition-colors ${
+                          active
+                            ? "border-[var(--flame)] bg-[var(--elevated)] text-[var(--ink)] font-bold"
+                            : "border-[var(--grid)] bg-[var(--inset)] text-[var(--muted)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {active && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--flame)]" aria-hidden="true" />
+                        )}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* GPU-composited Scroll Progress Rail */}
       {!shouldReduce && (

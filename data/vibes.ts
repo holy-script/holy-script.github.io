@@ -241,7 +241,7 @@ export const VIBES: Record<VibeId, VibePreset> = {
     id: "driftwood-linen",
     label: "Driftwood Linen",
     shortLabel: "Linen",
-    tagline: "Sun-bleached beach neutral light — calm matte editorial feel.",
+    tagline: "Sun-bleached beach neutral light, calm matte editorial feel.",
     scheme: "light",
     defaultSurface: "soft",
     defaultElements: "coastal-mix",

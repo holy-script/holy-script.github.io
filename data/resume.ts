@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM resume/resume.yaml BY scripts/build-resume.mjs — DO NOT EDIT MANUALLY.
+// AUTO-GENERATED FROM resume/resume.yaml BY scripts/build-resume.mjs. DO NOT EDIT MANUALLY.
 
 export interface ResumeProfile {
   network: string;
@@ -112,7 +112,7 @@ export const RESUME_DATA: ResumeData = {
     {
       "id": "chryselys",
       "company": "Chryselys",
-      "role": "Associate",
+      "role": "Full-Stack & AI Developer (Associate)",
       "employmentType": "Full-time",
       "startDate": "2025-08",
       "endDate": "Present",

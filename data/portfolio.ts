@@ -57,7 +57,7 @@ export const IDENTITY = {
   devpostUrl: "https://devpost.com/holy-script",
   roleTitle: "Full-Stack & Agentic AI Engineer",
   heroSubline:
-    "I partner with enterprise and startup teams to design, build, and ship reliable AI products — from first conversation to production.",
+    "I partner with enterprise and startup teams to design, build, and ship reliable AI products, from first conversation to production.",
 };
 
 export const CORE_STACK = [
@@ -213,6 +213,8 @@ export interface CaseStudy {
   tag: string;
   title: string;
   tagline: string;
+  overviewTagline?: string;
+  technicalTagline?: string;
   badge: string;
   timeframe: string;
   featured: boolean;
@@ -220,7 +222,11 @@ export interface CaseStudy {
   myRole: string;
   coreConstraint: string;
   verifiedOutcome: string;
+  overviewOutcome?: string;
+  technicalOutcome?: string;
   summary: string;
+  overviewSummary?: string;
+  technicalSummary?: string;
   problem: string;
   architectureSummary: string;
   impactSummary: string;
@@ -242,15 +248,25 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Enterprise Pharma AI Platforms",
     tagline:
       "Turning complex pharma research and forecasts into cited answers.",
+    overviewTagline:
+      "Turning complex pharma research and forecasts into cited answers.",
+    technicalTagline:
+      "FastAPI + LangGraph + AWS Bedrock RAG workspace with S3 document ingestion and citation grounding.",
     badge: "Chryselys · Enterprise",
     timeframe: "Aug 2025 – Present",
     featured: true,
     contextClient: "Global pharmaceutical clients (anonymized), Chryselys",
-    myRole: "Associate — Technical Lead & Client-Facing Engineer",
+    myRole: "Full-Stack & AI Developer (Associate)",
     coreConstraint: "Enterprise security, auditability & stakeholder trust across regulated data",
     verifiedOutcome: "3 core AI modules shipped in production",
+    overviewOutcome: "3 core AI modules shipped in production",
+    technicalOutcome: "3 modules on AWS Bedrock, FastAPI & LangGraph with auditable citations",
     summary:
       "Helped commercial and analytics teams move from static slide decks to a secure, citation-backed AI workspace covering segmentation, trend forecasting, and document Q&A.",
+    overviewSummary:
+      "Helped commercial and analytics teams move from static slide decks to a secure, citation-backed AI workspace covering segmentation, trend forecasting, and document Q&A.",
+    technicalSummary:
+      "Next.js/TypeScript client apps backed by typed FastAPI services, LangGraph retrieval workflows, AWS S3 document ingestion, and AWS Bedrock foundation models with structured citation grounding.",
     problem:
       "Enterprise analytics teams relied on static slide decks and slow manual queries across fragmented documents, forecasting tables, and segmentation reports.",
     architectureSummary:
@@ -355,6 +371,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "QAgent",
     tagline:
       "Automated web testing that repairs itself when UI changes.",
+    overviewTagline:
+      "Automated web testing that repairs itself when UI changes.",
+    technicalTagline:
+      "Dual-engine LangGraph + Playwright QA agent pairing ~300ms Jev DOM targeting with Bedrock Claude Sonnet 4 recovery.",
     badge: "~300ms Fast Path · Replayable",
     timeframe: "2025 – Present",
     featured: true,
@@ -362,8 +382,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     myRole: "Creator & Lead Architect",
     coreConstraint: "Brittle selectors & slow, expensive pure-vision browser agent loops",
     verifiedOutcome: "Fast ~300ms actions with zero leaked secrets",
+    overviewOutcome: "Fast ~300ms actions with zero leaked secrets",
+    technicalOutcome: "~300ms Jev fast path, Fernet AEAD secret masking & deterministic CI tape replay",
     summary:
       "Traditional browser tests break on routine edits. QAgent pairs a fast local decision engine (~300ms) with Claude Sonnet 4 recovery so tests self-heal and replay reliably.",
+    overviewSummary:
+      "Traditional browser tests break on routine edits. QAgent pairs a fast local decision engine (~300ms) with Claude Sonnet 4 recovery so tests self-heal and replay reliably.",
+    technicalSummary:
+      "7-stage LangGraph state machine over pinned Playwright Chromium with Fernet-masked credentials, Axe a11y audits, immutable replay tapes, and live @xyflow/react SSE streaming.",
     problem:
       "Brittle CSS selectors break on routine UI edits, while pure multimodal LLM browser loops are slow, costly, and risk leaking credentials into traces.",
     architectureSummary:
@@ -468,6 +494,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "SmartURLink",
     tagline:
       "A 5-language link analytics SaaS built from idea to paying users.",
+    overviewTagline:
+      "A 5-language link analytics SaaS built from idea to paying users.",
+    technicalTagline:
+      "Next.js App Router + Supabase Postgres RLS + idempotent Stripe webhooks across 5 locales.",
     badge: "5 Locales · Stripe + RLS",
     timeframe: "May 2025 – Aug 2025",
     featured: true,
@@ -475,8 +505,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     myRole: "Full-Stack Developer (End-to-End Ownership)",
     coreConstraint: "European multi-locale launch, strict tenant isolation & 3DS subscription billing",
     verifiedOutcome: "Live at smarturlink.com across 5 locales",
+    overviewOutcome: "Live at smarturlink.com across 5 locales",
+    technicalOutcome: "5-locale i18n routing, RLS tenant isolation & idempotent Stripe 3DS billing",
     summary:
       "End-to-end commercial SaaS delivery featuring multi-language UX, recurring Stripe subscription billing, and strict database-enforced workspace isolation.",
+    overviewSummary:
+      "End-to-end commercial SaaS delivery featuring multi-language UX, recurring Stripe subscription billing, and strict database-enforced workspace isolation.",
+    technicalSummary:
+      "Next.js App Router frontend backed by Supabase Postgres Row-Level Security, signed Stripe webhook entitlement syncing, and 5-locale internationalized edge middleware.",
     problem:
       "The client needed a commercial, multi-locale platform ready for European recurring billing, workspace isolation, and fast redirects.",
     architectureSummary:
@@ -582,6 +618,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "The Fabric",
     tagline:
       "A personal AI workspace uniting notes, calendar, and 13 live tools.",
+    overviewTagline:
+      "A personal AI workspace uniting notes, calendar, and 13 live tools.",
+    technicalTagline:
+      "Bun/TypeScript 13-tool MCP server unifying Firestore memory, Notion, Calendar & Telegram.",
     badge: "419+ Tests · 13 MCP Tools",
     timeframe: "2024 – Present",
     featured: true,
@@ -589,8 +629,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     myRole: "Creator & Full-Stack Engineer",
     coreConstraint: "Fragmented personal knowledge, calendars, and agent tools with no shared memory",
     verifiedOutcome: "419+ automated tests · 3,843+ indexed notes",
+    overviewOutcome: "419+ automated tests · 3,843+ indexed notes",
+    technicalOutcome: "419+ passing tests, 13 typed MCP tools & 3,843+ indexed graph nodes",
     summary:
-      "Gives AI assistants reliable context across daily tools — notes, calendar, Notion, and Telegram — instead of living in disconnected silos.",
+      "Gives AI assistants reliable context across daily tools: notes, calendar, Notion, and Telegram, instead of living in disconnected silos.",
+    overviewSummary:
+      "Gives AI assistants reliable context across daily tools: notes, calendar, Notion, and Telegram, instead of living in disconnected silos.",
+    technicalSummary:
+      "Unified Bun/TypeScript event bus connecting Firestore working memory, Notion, Calendar, and Telegram into a 13-tool MCP server and live Next.js management dashboard.",
     problem:
       "Notes, calendars, tasks, and coding agents lived in disconnected silos with no shared context or typed tool interface.",
     architectureSummary:
@@ -697,7 +743,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: "Right-to-Repair BLE Driver",
     title: "OpenFOCI",
     tagline:
-      "Right-to-repair open-source BLE wearable driver and 10 Hz respiration DSP (PyPI v0.1.1).",
+      "Reviving orphaned wellness wearables with open-source local software.",
+    overviewTagline:
+      "Reviving orphaned wellness wearables with open-source local software.",
+    technicalTagline:
+      "Right-to-repair Python BLE driver implementing 0xFEE7 AirSync GATT & 10 Hz respiration DSP (PyPI v0.1.1).",
     badge: "PyPI v0.1.1 · 10 Hz DSP",
     timeframe: "2025 – Present",
     featured: false,
@@ -705,10 +755,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     myRole: "Creator & Reverse-Engineering Lead",
     coreConstraint: "Orphaned hardware locked behind deactivated vendor cloud servers",
     verifiedOutcome: "Published openfoci v0.1.1 on PyPI with 15 passing tests & offline emulator",
+    overviewOutcome: "Published openfoci v0.1.1 on PyPI with zero vendor cloud lock-in",
+    technicalOutcome: "PyPI v0.1.1 · 0xFEE7 MD5 WriteKey auth, 10 Hz DSP & 15 passing tests",
     summary:
       "Right-to-repair open-source BLE driver reverse-engineering the WeChat AirSync (0xFEE7) GATT profile and MD5 WriteKey handshake to revive orphaned Tinylogics FOCI wearables. Streams 10 Hz respiration DSP locally to SQLite and MQTT/Home Assistant.",
+    overviewSummary:
+      "When Tinylogics shut down, working focus wearables stopped connecting. OpenFOCI brings them back completely offline with local storage and Home Assistant support.",
+    technicalSummary:
+      "Clean-room Python/Bleak GATT driver implementing 20-byte MTU AirSync framing, MD5 WriteKey derivation, and CRC32 checks, streaming 10 Hz diaphragmatic DSP to SQLite and MQTT.",
     problem:
-      "When Tinylogics dissolved in 2025, its auth servers went dark and the app disappeared — stranding working hardware behind a cloud login gate.",
+      "When Tinylogics dissolved in 2025, its auth servers went dark and the app disappeared, stranding working hardware behind a cloud login gate.",
     architectureSummary:
       "Clean-room Python/Bleak GATT driver implementing 20-byte MTU AirSync framing and MD5 WriteKey derivation, feeding a 10 Hz rolling bandpass respiration analyzer, SQLite/CSV sinks, and MQTT discovery.",
     impactSummary:
@@ -813,7 +869,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: "Cross-Platform Mobile App",
     title: "SecondBeat",
     tagline:
-      "Local-first cross-platform Flutter BLE biofeedback and respiration pacing app.",
+      "Offline-first mobile breathing and biofeedback app for iOS and Android.",
+    overviewTagline:
+      "Offline-first mobile breathing and biofeedback app for iOS and Android.",
+    technicalTagline:
+      "Cross-platform Flutter BLE biofeedback client with Dart rolling-window DSP and local storage.",
     badge: "Flutter · Local-First",
     timeframe: "Active Side Project",
     featured: false,
@@ -821,8 +881,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     myRole: "Creator & Mobile Engineer",
     coreConstraint: "Zero mandatory cloud accounts & consistent low-latency BLE across iOS/Android",
     verifiedOutcome: "Shared Flutter codebase streaming live 10 Hz BLE samples offline",
+    overviewOutcome: "Calm offline biofeedback across iOS and Android with no account required",
+    technicalOutcome: "Single Flutter codebase · 60 FPS canvas pacing synced to 10 Hz BLE DSP",
     summary:
       "Local-first cross-platform Flutter BLE biofeedback and respiration pacing app built around wearable telemetry, coherence scoring, and guided breathing sessions.",
+    overviewSummary:
+      "A calm mobile app for guided breathing and live wearable feedback that keeps every session private on your device.",
+    technicalSummary:
+      "Cross-platform Flutter BLE transport streaming 10 Hz respiration frames into a Dart rolling-window DSP buffer, 60 FPS pacing canvas, and local session store.",
     problem:
       "Raw Python hardware drivers aren't practical for everyday mobile use; biofeedback needs a calm, offline-first mobile app with low BLE latency.",
     architectureSummary:

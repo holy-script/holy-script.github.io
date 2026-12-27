@@ -31,6 +31,7 @@ import {
 } from "@/data/vibes";
 
 export type PulseTone = "flame" | "teal" | "amber";
+export type ReaderLens = "overview" | "technical";
 
 interface PulseState {
   key: number;
@@ -59,10 +60,14 @@ interface SiteContextValue {
   resetSlots: () => void;
   auraLevel: AuraLevel;
   setAuraLevel: (level: AuraLevel) => void;
+  readerLens: ReaderLens;
+  setReaderLens: (lens: ReaderLens) => void;
   curatorOpen: boolean;
   setCuratorOpen: (open: boolean) => void;
   paletteOpen: boolean;
   setPaletteOpen: (open: boolean) => void;
+  contactOpen: boolean;
+  setContactOpen: (open: boolean) => void;
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null);
@@ -108,9 +113,11 @@ export function SiteProviders({ children }: { children: ReactNode }) {
   const [showDivider, setShowDividerState] = useState<boolean>(VIBES[DEFAULT_VIBE].showDivider);
   const [slots, setSlots] = useState<DecorativeSlotMap>(VIBES[DEFAULT_VIBE].defaultSlots);
   const [auraLevel, setAuraLevelState] = useState<AuraLevel>("soft");
+  const [readerLens, setReaderLensState] = useState<ReaderLens>("overview");
   const [pulse, setPulse] = useState<PulseState>({ key: 0, tone: "teal" });
   const [curatorOpen, setCuratorOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   const theme: ThemeMode = VIBES[vibe].scheme;
@@ -172,6 +179,14 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       if (storedAura === "soft" || storedAura === "rich" || storedAura === "off") {
         setAuraLevelState(storedAura);
       }
+
+      const urlLens = params.get("lens");
+      const storedLens = localStorage.getItem("hs-reader-lens");
+      if (urlLens === "technical" || urlLens === "overview") {
+        setReaderLensState(urlLens);
+      } else if (storedLens === "technical" || storedLens === "overview") {
+        setReaderLensState(storedLens);
+      }
     } catch {
       // Ignore storage access errors
     } finally {
@@ -218,6 +233,15 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       // Ignore
     }
   }, [auraLevel, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem("hs-reader-lens", readerLens);
+    } catch {
+      // Ignore
+    }
+  }, [readerLens, hydrated]);
 
   const triggerPulse = useCallback((tone: PulseTone = "teal") => {
     setPulse((prev) => ({ key: prev.key + 1, tone }));
@@ -335,6 +359,10 @@ export function SiteProviders({ children }: { children: ReactNode }) {
     setAuraLevelState(level);
   }, []);
 
+  const setReaderLens = useCallback((lens: ReaderLens) => {
+    setReaderLensState(lens);
+  }, []);
+
   const value = useMemo<SiteContextValue>(
     () => ({
       vibe,
@@ -358,10 +386,14 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       resetSlots,
       auraLevel,
       setAuraLevel,
+      readerLens,
+      setReaderLens,
       curatorOpen,
       setCuratorOpen,
       paletteOpen,
       setPaletteOpen,
+      contactOpen,
+      setContactOpen,
     }),
     [
       vibe,
@@ -385,8 +417,11 @@ export function SiteProviders({ children }: { children: ReactNode }) {
       resetSlots,
       auraLevel,
       setAuraLevel,
+      readerLens,
+      setReaderLens,
       curatorOpen,
       paletteOpen,
+      contactOpen,
     ]
   );
 

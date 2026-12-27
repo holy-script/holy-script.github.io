@@ -35,7 +35,7 @@ export function useSmoothScroll(): SmoothScrollContextValue {
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { paletteOpen, curatorOpen } = useSite();
+  const { paletteOpen, curatorOpen, contactOpen } = useSite();
   const lenisRef = useRef<Lenis | null>(null);
   const lastPathnameRef = useRef<string | null>(null);
 
@@ -101,16 +101,16 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Pause Lenis cleanly when modal dialogs are open
+  // Pause Lenis cleanly when modal dialogs or floating contact sheet are open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (paletteOpen || curatorOpen) {
+    if (paletteOpen || curatorOpen || contactOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [paletteOpen, curatorOpen]);
+  }, [paletteOpen, curatorOpen, contactOpen]);
 
   // Reset scroll cleanly on route navigation (preserve hash anchors) & refresh ScrollTrigger
   useEffect(() => {

@@ -11,6 +11,7 @@ import { SignaturePreloader } from "@/components/layout/SignaturePreloader";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { BloomCurator } from "@/components/bloom/BloomCurator";
+import { FloatingContactWidget } from "@/components/contact/FloatingContactWidget";
 import "./globals.css";
 
 function readBuildSha(): string {
@@ -33,7 +34,7 @@ const OG_IMAGE_URL = `${SITE_URL}og-image.png`;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Palash Johri — Full-Stack & Agentic AI Engineer",
+    default: "Palash Johri | Full-Stack & Agentic AI Engineer",
     template: "%s | Palash Johri",
   },
   description:
@@ -63,22 +64,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Palash Johri — Full-Stack & Agentic AI Engineer",
+    title: "Palash Johri | Full-Stack & Agentic AI Engineer",
     description:
-      "Agentic AI. Production Systems. Client delivery, full-stack engineering, and team leadership — from scoping to production.",
+      "Agentic AI. Production Systems. Client delivery, full-stack engineering, and team leadership, from scoping to production.",
     siteName: "Palash Johri",
     images: [
       {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Palash Johri — Full-Stack & Agentic AI Engineer",
+        alt: "Palash Johri | Full-Stack & Agentic AI Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Palash Johri — Full-Stack & Agentic AI Engineer",
+    title: "Palash Johri | Full-Stack & Agentic AI Engineer",
     description:
       "Agentic AI. Production Systems. Client delivery, full-stack engineering, and team leadership.",
     images: [OG_IMAGE_URL],
@@ -209,6 +210,7 @@ export default function RootLayout({
               <SiteFooter />
               <CommandPalette />
               <BloomCurator />
+              <FloatingContactWidget />
             </div>
           </SmoothScrollProvider>
         </SiteProviders>

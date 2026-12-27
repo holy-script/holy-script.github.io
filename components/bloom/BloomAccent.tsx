@@ -14,15 +14,15 @@ interface BloomAccentProps {
 }
 
 const SLOT_DEFAULT_POS: Record<BloomSlotId, string> = {
-  hero: "w-14 sm:w-24 md:w-32 lg:w-36 -top-4 -right-1 sm:-top-7 sm:-right-3 md:-top-8 md:-right-5",
-  work: "w-14 sm:w-24 md:w-28 -top-3 -right-1 sm:-top-5 sm:-right-3",
-  about: "w-14 sm:w-24 md:w-28 -top-3 -right-1 sm:-top-5 sm:-right-4",
-  footer: "hidden sm:block w-24 md:w-28 top-3 right-0 md:right-2",
+  hero: "w-24 sm:w-32 md:w-36 lg:w-40 -top-4 -right-1 sm:-top-7 sm:-right-3 md:-top-8 md:-right-5",
+  work: "w-20 sm:w-28 md:w-32 -top-3 -right-1 sm:-top-5 sm:-right-3",
+  about: "w-20 sm:w-28 md:w-32 -top-3 -right-1 sm:-top-5 sm:-right-4",
+  footer: "w-20 sm:w-24 md:w-28 top-2 right-1 md:right-2",
 };
 
 /**
  * Renders the user-selected transparent decorative cutout (either a Palash flower
- * or a coastal UI accent element) over a soft, layered radial ambient glow.
+ * or a coastal UI accent element) over a warm two-layer radial ambient glow.
  * Never placed behind the portrait; pointer-events-none and safe on mobile.
  */
 export function BloomAccent({
@@ -50,14 +50,15 @@ export function BloomAccent({
     >
       {auraLevel !== "off" && !isWash && (
         <div
-          className={`absolute inset-0 -m-5 rounded-full transition-opacity duration-300 ${
+          data-palash-glow="true"
+          className={`bloom-breathe absolute inset-0 -m-4 sm:-m-6 rounded-full transition-opacity duration-300 ${
             auraLevel === "rich"
-              ? "blur-3xl opacity-100 scale-125"
-              : "blur-2xl opacity-80 scale-105"
+              ? "blur-2xl sm:blur-3xl opacity-100 scale-125"
+              : "blur-xl sm:blur-2xl opacity-95 scale-110"
           }`}
           style={{
             background:
-              "radial-gradient(circle at 55% 45%, var(--aura-glow) 0%, var(--aura-secondary) 48%, transparent 74%)",
+              "radial-gradient(circle at 52% 48%, var(--palash-glow-core, var(--aura-glow)) 0%, var(--palash-glow-halo, var(--aura-secondary)) 46%, transparent 74%)",
           }}
         />
       )}

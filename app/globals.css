@@ -36,13 +36,15 @@
   --header-bg: rgba(12, 19, 34, 0.82);
   --aura-glow: rgba(125, 211, 252, 0.18);
   --aura-secondary: rgba(255, 122, 79, 0.14);
+  --palash-glow-core: rgba(255, 112, 64, 0.42);
+  --palash-glow-halo: rgba(255, 168, 92, 0.22);
   --spotlight: rgba(125, 211, 252, 0.12);
   --petal-shadow: drop-shadow(0 14px 28px rgba(4, 7, 16, 0.65));
   --glass-bg: rgba(20, 30, 51, 0.76);
   --glass-border: rgba(148, 197, 248, 0.18);
 }
 
-/* 1. DEEP TIDE — Cool Coastal Dark */
+/* 1. DEEP TIDE: Cool Coastal Dark */
 :root[data-vibe="deep-tide"] {
   color-scheme: dark;
   --bg: #08131a;
@@ -69,7 +71,7 @@
   --glass-border: rgba(125, 211, 252, 0.18);
 }
 
-/* 2. SEA MIST — Cool Coastal Light (Airy Salt-Air Linen, Final Light Default) */
+/* 2. SEA MIST: Cool Coastal Light (Airy Salt-Air Linen, Final Light Default) */
 :root[data-vibe="sea-mist"],
 :root[data-theme="light"]:not([data-vibe]) {
   color-scheme: light;
@@ -91,13 +93,15 @@
   --header-bg: rgba(235, 243, 245, 0.84);
   --aura-glow: rgba(3, 105, 161, 0.15);
   --aura-secondary: rgba(173, 49, 10, 0.10);
+  --palash-glow-core: rgba(212, 72, 24, 0.26);
+  --palash-glow-halo: rgba(255, 148, 72, 0.16);
   --spotlight: rgba(10, 102, 96, 0.09);
   --petal-shadow: drop-shadow(0 12px 22px rgba(15, 36, 48, 0.20));
   --glass-bg: rgba(245, 250, 251, 0.80);
   --glass-border: rgba(15, 36, 48, 0.14);
 }
 
-/* 3. TWILIGHT COVE — Blue-Hour Indigo Dark + Soft Coral Sunset (Final Dark Default) */
+/* 3. TWILIGHT COVE: Blue-Hour Indigo Dark + Soft Coral Sunset (Final Dark Default) */
 :root[data-vibe="twilight-cove"],
 :root[data-theme="dark"]:not([data-vibe]) {
   color-scheme: dark;
@@ -119,13 +123,15 @@
   --header-bg: rgba(12, 19, 34, 0.82);
   --aura-glow: rgba(125, 211, 252, 0.18);
   --aura-secondary: rgba(255, 122, 79, 0.14);
+  --palash-glow-core: rgba(255, 112, 64, 0.42);
+  --palash-glow-halo: rgba(255, 168, 92, 0.22);
   --spotlight: rgba(125, 211, 252, 0.12);
   --petal-shadow: drop-shadow(0 14px 28px rgba(4, 7, 16, 0.65));
   --glass-bg: rgba(20, 30, 51, 0.76);
   --glass-border: rgba(148, 197, 248, 0.18);
 }
 
-/* 4. DRIFTWOOD LINEN — Sun-Bleached Cool-Warm Beach Neutral Light */
+/* 4. DRIFTWOOD LINEN: Sun-Bleached Cool-Warm Beach Neutral Light */
 :root[data-vibe="driftwood-linen"] {
   color-scheme: light;
   --bg: #e7eceb;
@@ -152,7 +158,7 @@
   --glass-border: rgba(26, 38, 43, 0.12);
 }
 
-/* 5. EMBER WOOD — Preserved Wave 8 Warm Dark Instrument Baseline */
+/* 5. EMBER WOOD: Preserved Wave 8 Warm Dark Instrument Baseline */
 :root[data-vibe="ember-wood"] {
   color-scheme: dark;
   --bg: #140f0d;
@@ -311,7 +317,7 @@ html.lenis body {
   background-position: 0 0, 7px 11px;
 }
 
-/* Fixed GPU Tactile Grain Overlay — both modes genuinely perceptible */
+/* Fixed GPU Tactile Grain Overlay: both modes genuinely perceptible */
 body::before {
   content: "";
   position: fixed;
@@ -664,6 +670,65 @@ dialog::backdrop {
   .live-ping {
     opacity: 0.75;
     animation: ping-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Infinite GPU-composited horizontal marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track-left,
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track-left {
+    animation: marquee-left 34s linear infinite;
+  }
+  .marquee-track-right {
+    animation: marquee-right 38s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track-left,
+  .marquee-wrap:hover .marquee-track-right {
+    animation-play-state: paused;
+  }
+  .bloom-breathe {
+    animation: bloom-breathe 6s ease-in-out infinite;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bloom-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
   }
 }
 

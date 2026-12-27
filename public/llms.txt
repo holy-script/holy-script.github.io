@@ -13,28 +13,28 @@
 - Devpost: https://devpost.com/holy-script
 
 ## Experience (Verified Chronology)
-### Associate — Chryselys (Full-time | Aug 2025 – Present)
+### Full-Stack & AI Developer (Associate) · Chryselys (Full-time | Aug 2025 – Present)
 Location: Hyderabad, Telangana, India · Hybrid
 - Lead cross-functional teams building enterprise pharma AI platforms (segmentation, forecasting, and document-interactive chat dashboards) using Next.js, TypeScript, FastAPI, LangGraph, LangChain, AWS S3, and AWS Bedrock.
 - Architected QAgent, a dual-engine cognitive QA router pairing ~300ms DOM target matching (TypeSafe AI Jev) with Claude Sonnet 4 on AWS Bedrock, LangGraph SQLite checkpointing, and live @xyflow/react SSE execution graphs.
 - Stack: Next.js, TypeScript, FastAPI, LangGraph, LangChain, AWS Bedrock, AWS S3
 
-### Contractor — FlowSpace (Freelance | Feb 2025 – Jan 2026)
+### Contractor · FlowSpace (Freelance | Feb 2025 – Jan 2026)
 Location: Remote
 - Shipped end-to-end full-stack web features, resilient backend API workflows, and responsive UI components across fast-moving contract delivery sprints.
 - Stack: TypeScript, React, Next.js, Node.js, PostgreSQL
 
-### N8N AI Automation Developer — Jennings Consulting Services (Freelance | May 2025 – Oct 2025)
+### N8N AI Automation Developer · Jennings Consulting Services (Freelance | May 2025 – Oct 2025)
 Location: Remote
 - Automated TCPA/TILA legal violation screening, CRM intake triggers, Google Workspace pipelines, and Gemini API structured document generation for autonomous case handling.
 - Stack: n8n, TypeScript, Gemini API, Google Workspace, Webhooks
 
-### Full Stack Developer — URLINK (Freelance | May 2025 – Aug 2025)
+### Full Stack Developer · URLINK (Freelance | May 2025 – Aug 2025)
 Location: Remote
 - Engineered and launched SmartURLink (smarturlink.com) with Next.js, TypeScript, Node.js, Supabase auth/DB, Stripe recurring subscriptions, and 5-language i18n localization.
 - Stack: Next.js, TypeScript, Node.js, Supabase, Stripe, i18n
 
-### Jr. MERN Stack Developer — rthetapi (Full-time | Aug 2023 – Jul 2024)
+### Jr. MERN Stack Developer · rthetapi (Full-time | Aug 2023 – Jul 2024)
 Location: Lucknow, Uttar Pradesh, India · Remote
 - Modernized Hapi.js, Node.js, and MongoDB backend architecture and automated zero-downtime CI/CD deployment pipelines using GitHub Actions and AWS EC2.
 - Stack: Node.js, Hapi.js, MongoDB, React, GitHub Actions, AWS EC2
@@ -66,8 +66,8 @@ Location: Lucknow, Uttar Pradesh, India · Remote
 - **Cloud, Data & Hardware**: AWS (S3, EC2), PostgreSQL, MongoDB, Supabase, Firestore, SQLite, Redis, Stripe, GitHub Actions, BLE / CoreBluetooth, MQTT, n8n
 
 ## Education & Honors
-- **IIT Madras** — B.S. in Data Science and Applications (2021 – Present, B.Sc.-level credits complete). Deep Learning, Data Visualization Design, Networking, Privacy & Security (completing 4-year B.S. coursework).
-- **Zhejiang University / UIUC Joint Institute** — B.Sc./B.Eng, Electronics & Computer Engineering (2018 – 2020, Dual-Degree Track). Foundational coursework in computer architecture, embedded electronics, signals, and software engineering.
+- **IIT Madras**: B.S. in Data Science and Applications (2021 – Present, B.Sc.-level credits complete). Deep Learning, Data Visualization Design, Networking, Privacy & Security (completing 4-year B.S. coursework).
+- **Zhejiang University / UIUC Joint Institute**: B.Sc./B.Eng, Electronics & Computer Engineering (2018 – 2020, Dual-Degree Track). Foundational coursework in computer architecture, embedded electronics, signals, and software engineering.
 - **Microsoft Azure Developer Associate (AZ-204)** (Microsoft, 2023)
 - **FOSSEE Python Hackathon Winner** (IIT Bombay / FOSSEE, 2022)
 - **Japanese Language Proficiency (JLPT N5)** (Japan Foundation, Dec 2026)

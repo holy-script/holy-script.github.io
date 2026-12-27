@@ -130,6 +130,22 @@ async function runAudit() {
 
           // 1. axe-core WCAG 2.1 A + AA audit
           await page.addScriptTag({ path: axePath });
+          const wave11Copy = await page.evaluate(() => {
+            const text = document.body.innerText || "";
+            const title = document.title || "";
+            const lower = text.toLowerCase();
+            return {
+              hasEmDash: text.includes("\u2014") || title.includes("\u2014"),
+              hasPlainEnglish: lower.includes("plain english") || lower.includes("plain-english"),
+            };
+          });
+          if (wave11Copy.hasEmDash) {
+            failures.push(`[COPY ${vp.name} ${mode} ${route}] found em dash in rendered text or title`);
+          }
+          if (wave11Copy.hasPlainEnglish) {
+            failures.push(`[COPY ${vp.name} ${mode} ${route}] found "plain english" in rendered text`);
+          }
+
           const axeResults = await page.evaluate(async () => {
             return await window.axe.run(
               { exclude: [["[data-kinetic-band='true']"]] },

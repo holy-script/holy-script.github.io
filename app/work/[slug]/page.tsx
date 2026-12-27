@@ -11,6 +11,8 @@ import { ProjectInfographic } from "@/components/work/ProjectInfographic";
 import { DEMO_MEDIA } from "@/data/demo-media";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { ReaderLensToggle } from "@/components/ui/ReaderLensToggle";
+import { CaseStudyLensText } from "@/components/work/CaseStudyLensText";
 
 export const dynamicParams = false;
 
@@ -27,7 +29,7 @@ export async function generateMetadata({
   const study = CASE_STUDIES.find((cs) => cs.slug === slug);
   if (!study) return { title: "Case Study Not Found | Palash Johri" };
   return {
-    title: `${study.title} — Case Study | Palash Johri`,
+    title: `${study.title} | Case Study`,
     description: study.tagline,
   };
 }
@@ -62,8 +64,8 @@ export default async function CaseStudyPage({
 
       {/* Masthead */}
       <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 space-y-5">
-        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-12 sm:w-20 md:w-24 -top-2 right-1 sm:-top-3 sm:right-2" />
-        <div className="space-y-4 pr-16 sm:pr-28">
+        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-20 sm:w-24 md:w-28 -top-3 right-1 sm:-top-4 sm:right-2" />
+        <div className="space-y-4 pr-24 sm:pr-32">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--glass-border)]">
             <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
               {study.category} · {study.tag}
@@ -73,12 +75,18 @@ export default async function CaseStudyPage({
             </span>
           </div>
 
-          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] w-fit max-w-full">
-            {study.title}
-          </SplitHeadline>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] w-fit max-w-full">
+              {study.title}
+            </SplitHeadline>
+            <ReaderLensToggle className="self-start sm:self-end" />
+          </div>
         </div>
         <p className="text-base sm:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-          {study.summary}
+          <CaseStudyLensText
+            overview={study.overviewSummary ?? study.summary}
+            technical={study.technicalSummary ?? study.architectureSummary}
+          />
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -168,7 +176,10 @@ export default async function CaseStudyPage({
             Verified Outcome
           </div>
           <div className="text-sm font-medium text-[var(--ink)] mt-1 leading-snug">
-            {study.verifiedOutcome}
+            <CaseStudyLensText
+              overview={study.overviewOutcome ?? study.verifiedOutcome}
+              technical={study.technicalOutcome ?? study.verifiedOutcome}
+            />
           </div>
         </div>
       </section>

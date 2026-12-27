@@ -69,33 +69,12 @@ export function BloomCurator() {
   };
 
   if (!curatorOpen) {
-    return (
-      <div className="no-print fixed bottom-4 right-4 z-40">
-        <button
-          type="button"
-          onClick={() => setCuratorOpen(true)}
-          aria-expanded="false"
-          className="tactile-btn font-mono-tech text-[11px] font-semibold uppercase tracking-wider px-3.5 py-2 min-h-[40px] bg-[var(--surface)]/95 backdrop-blur-md text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] flex items-center gap-2 shadow-lg"
-        >
-          <span className="flex items-center -space-x-1" aria-hidden="true">
-            <span
-              className="w-2.5 h-2.5 rounded-full border border-white/20"
-              style={{ backgroundColor: VIBES[vibe].swatches.teal }}
-            />
-            <span
-              className="w-2.5 h-2.5 rounded-full border border-white/20"
-              style={{ backgroundColor: VIBES[vibe].swatches.flame }}
-            />
-          </span>
-          <span>Vibe Studio</span>
-        </button>
-      </div>
-    );
+    return null;
   }
 
   return (
     <aside
-      aria-label="Vibe Studio — Theme, Surface & Element Explorer"
+      aria-label="Vibe Studio: Theme, Surface & Element Explorer"
       className="no-print fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-md max-h-[82vh] flex flex-col bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--border-strong)] shadow-2xl rounded-xl overflow-hidden"
     >
       <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[var(--grid)] bg-[var(--inset)] shrink-0">

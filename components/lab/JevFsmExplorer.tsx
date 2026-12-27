@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Swords } from "lucide-react";
+import { useSite } from "@/components/providers/SiteProviders";
 
 interface BossStateSpec {
   id: string;
@@ -169,6 +171,8 @@ export function JevFsmExplorer() {
   const [bossId, setBossId] = useState<string>("bringer");
   const [distance, setDistance] = useState<number>(110);
   const [enraged, setEnraged] = useState<boolean>(false);
+  const { readerLens } = useSite();
+  const shouldReduce = useReducedMotion();
 
   const boss = REAL_BOSSES.find((b) => b.id === bossId) ?? REAL_BOSSES[3];
 
@@ -222,11 +226,33 @@ export function JevFsmExplorer() {
             <h2 className="font-display text-2xl text-[var(--ink)]">
               Jev FSM Boss State Gate
             </h2>
-            <p className="text-[15px] text-[var(--muted)] mt-1 leading-[1.6]">
-              <strong className="text-[var(--ink)]">What this does:</strong> Lets you test how a
-              fast AI decision engine picks a game boss&apos;s next move based on distance and HP,
-              while keeping all combat physics predictable and safe.
-            </p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={readerLens}
+                initial={shouldReduce ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduce ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: shouldReduce ? 0 : 0.18 }}
+                className="text-[15px] text-[var(--muted)] mt-1 leading-[1.6]"
+              >
+                {readerLens === "technical" ? (
+                  <>
+                    <strong className="text-[var(--ink)]">State gate:</strong> Distance- and
+                    HP-constrained candidate weights derived directly from{" "}
+                    <code className="font-mono-tech text-xs text-[var(--ink)]">
+                      game/boss/defs.ts
+                    </code>{" "}
+                    keep LLM move selection strictly within deterministic combat frames.
+                  </>
+                ) : (
+                  <>
+                    <strong className="text-[var(--ink)]">What this does:</strong> Lets you test
+                    how a fast AI decision engine picks a game boss&apos;s next move based on
+                    distance and HP, while keeping all combat physics predictable and safe.
+                  </>
+                )}
+              </motion.p>
+            </AnimatePresence>
           </div>
 
           <div role="tablist" aria-label="Boss definitions" className="grid grid-cols-2 gap-1.5">
@@ -239,16 +265,24 @@ export function JevFsmExplorer() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setBossId(b.id)}
-                  className={`text-left p-2.5 border transition-colors ${
+                  className={`relative text-left p-2.5 border transition-colors overflow-hidden ${
                     active
-                      ? "border-[var(--flame)] bg-[var(--elevated)]"
+                      ? "border-[var(--flame)]"
                       : "border-[var(--grid)] bg-[var(--inset)] hover:border-[var(--border-strong)]"
                   }`}
                 >
-                  <div className="font-mono-tech text-[10px] font-bold text-[var(--flame)]">
+                  {active && (
+                    <motion.span
+                      layoutId={shouldReduce ? undefined : "jev-active-boss"}
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-[var(--elevated)]"
+                    />
+                  )}
+                  <div className="relative z-10 font-mono-tech text-[10px] font-bold text-[var(--flame)]">
                     {b.name} · {b.hp} HP
                   </div>
-                  <div className="text-xs text-[var(--muted)] truncate mt-0.5">{b.title}</div>
+                  <div className="relative z-10 text-xs text-[var(--muted)] truncate mt-0.5">{b.title}</div>
                 </button>
               );
             })}
@@ -302,7 +336,15 @@ export function JevFsmExplorer() {
         </div>
 
         {/* Right: Valid State Gate Table & Rules Fallback Weights */}
-        <div className="lg:col-span-7 space-y-2.5">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={boss.id}
+            initial={shouldReduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduce ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: shouldReduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 space-y-2.5"
+          >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--grid)]">
             <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)]">
               SYSTEM-1 CANDIDATE STATES ({boss.states.length})
@@ -378,7 +420,8 @@ export function JevFsmExplorer() {
               );
             })}
           </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </article>
   );

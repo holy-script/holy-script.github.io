@@ -28,7 +28,7 @@ function formatResumeMarkdown(): string {
   lines.push("");
   lines.push("## Experience");
   for (const job of experience) {
-    lines.push(`### ${job.role} — ${job.company} (${job.employmentType} | ${job.dateRange})`);
+    lines.push(`### ${job.role} · ${job.company} (${job.employmentType} | ${job.dateRange})`);
     lines.push(`*${job.location}*`);
     for (const h of job.highlights) {
       lines.push(`- ${h}`);
@@ -39,7 +39,7 @@ function formatResumeMarkdown(): string {
   lines.push("## Flagship Systems & Open Source");
   for (const proj of projects) {
     const link = proj.liveUrl || proj.url;
-    lines.push(`### ${proj.name}${link ? ` ([link](${link}))` : ""} — ${proj.tagline}`);
+    lines.push(`### ${proj.name}${link ? ` ([link](${link}))` : ""} · ${proj.tagline}`);
     for (const h of proj.highlights) {
       lines.push(`- ${h}`);
     }
@@ -52,10 +52,10 @@ function formatResumeMarkdown(): string {
   lines.push("");
   lines.push("## Education & Honors");
   for (const edu of education) {
-    lines.push(`- **${edu.institution}** — ${edu.degree} (${edu.dateRange}, ${edu.status}): ${edu.details}`);
+    lines.push(`- **${edu.institution}**: ${edu.degree} (${edu.dateRange}, ${edu.status}): ${edu.details}`);
   }
   for (const h of honors) {
-    lines.push(`- **${h.title}** — ${h.issuer} (${h.year})`);
+    lines.push(`- **${h.title}** · ${h.issuer} (${h.year})`);
   }
   return lines.join("\n");
 }

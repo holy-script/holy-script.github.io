@@ -16,6 +16,7 @@ import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ReaderLensToggle } from "@/components/ui/ReaderLensToggle";
 
 const FEATURED_SYSTEMS = CASE_STUDIES.filter((cs) => cs.featured);
 
@@ -44,7 +45,7 @@ export default function HomePage() {
 
             {/* Left: High-Contrast Display Hook (7 cols) */}
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-7">
-            <div className="flex flex-col gap-5 pr-16 sm:pr-24">
+            <div className="flex flex-col gap-5 pr-24 sm:pr-32">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-[var(--grid)] bg-[var(--inset)] self-start max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[var(--teal)] shrink-0" aria-hidden="true" />
                 <span className="font-mono-tech text-xs font-semibold tracking-wide text-[var(--flame)] truncate">
@@ -158,15 +159,18 @@ export default function HomePage() {
       {/* CORE WORK GSAP SCROLLTRIGGER PINNED & SCRUBBED SHOWCASE */}
       <section className="w-full bg-[var(--inset)] py-12 md:py-16">
         <Container className="space-y-6">
-          <SectionHeader
-            eyebrow="Selected Work"
-            title="Core Systems & Client Delivery"
-            subtitle="Plain-English outcomes first, with full architecture and technical proof inside each case study."
-            actionLabel="All Work & Side Quests"
-            actionHref="/work"
-            tone="flame"
-            scrollTriggered
-          />
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <SectionHeader
+              eyebrow="Selected Work"
+              title="Core Systems & Client Delivery"
+              subtitle="Outcomes first, with architecture and technical proof inside each case study."
+              actionLabel="All Work & Side Quests"
+              actionHref="/work"
+              tone="flame"
+              scrollTriggered
+            />
+            <ReaderLensToggle className="self-start sm:self-end" />
+          </div>
 
           <CoreWorkSpotlight systems={FEATURED_SYSTEMS} />
         </Container>
@@ -182,7 +186,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* "How I Think" — 3 Expandable 30-Second Notes */}
+      {/* "How I Think": 3 Scroll-Triggered Expandable Notes */}
       <section className="w-full border-t border-[var(--grid)] bg-[var(--bg)] py-12 md:py-16">
         <Container>
           <ThinkingNotes />

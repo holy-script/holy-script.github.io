@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ShieldCheck, Zap } from "lucide-react";
+import { useSite } from "@/components/providers/SiteProviders";
 
 interface PipelineStep {
   id: string;
@@ -74,6 +76,8 @@ const PIPELINE_STEPS: PipelineStep[] = [
 
 export function QAgentPipelineCard() {
   const [selectedId, setSelectedId] = useState<string>("decide");
+  const { readerLens } = useSite();
+  const shouldReduce = useReducedMotion();
   const active = PIPELINE_STEPS.find((s) => s.id === selectedId) ?? PIPELINE_STEPS[2];
 
   const badgeClass =
@@ -103,11 +107,31 @@ export function QAgentPipelineCard() {
             <h3 className="font-display text-2xl text-[var(--ink)]">
               Self-Healing Browser QA State Machine
             </h3>
-            <p className="text-[15px] text-[var(--muted)] mt-1 max-w-2xl leading-[1.6]">
-              <strong className="text-[var(--ink)]">What this does:</strong> Instead of breaking on
-              tiny UI changes, QAgent watches a web app step by step and recovers automatically.
-              Click any of the 7 stages below to inspect the loop.
-            </p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={readerLens}
+                initial={shouldReduce ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduce ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: shouldReduce ? 0 : 0.18 }}
+                className="text-[15px] text-[var(--muted)] mt-1 max-w-2xl leading-[1.6]"
+              >
+                {readerLens === "technical" ? (
+                  <>
+                    <strong className="text-[var(--ink)]">Architecture:</strong> LangGraph state
+                    machine routing routine DOM decisions through TypeSafe AI Jev (~300ms) and
+                    escalating ambiguous steps to Bedrock Claude Sonnet 4 with Fernet secret
+                    masking.
+                  </>
+                ) : (
+                  <>
+                    <strong className="text-[var(--ink)]">What this does:</strong> Instead of
+                    breaking on tiny UI changes, QAgent watches a web app step by step and recovers
+                    automatically. Click any of the 7 stages below to inspect the loop.
+                  </>
+                )}
+              </motion.p>
+            </AnimatePresence>
           </div>
           <a
             href="https://github.com/holy-script/QAgent"
@@ -135,20 +159,28 @@ export function QAgentPipelineCard() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setSelectedId(step.id)}
-                className={`text-left p-2.5 border transition-colors ${
+                className={`relative text-left p-2.5 border transition-colors overflow-hidden ${
                   selected
-                    ? "border-[var(--flame)] bg-[var(--elevated)]"
+                    ? "border-[var(--flame)]"
                     : "border-[var(--grid)] bg-[var(--inset)] hover:border-[var(--border-strong)]"
                 }`}
               >
+                {selected && (
+                  <motion.span
+                    layoutId={shouldReduce ? undefined : "qagent-active-tab"}
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[var(--elevated)]"
+                  />
+                )}
                 <div
-                  className={`font-mono-tech text-[11px] font-bold ${
+                  className={`relative z-10 font-mono-tech text-[11px] font-bold ${
                     selected ? "text-[var(--flame)]" : "text-[var(--ink)]"
                   }`}
                 >
                   {step.label}
                 </div>
-                <div className="font-mono-tech text-[9px] text-[var(--muted)] mt-0.5 uppercase tracking-wider">
+                <div className="relative z-10 font-mono-tech text-[9px] text-[var(--muted)] mt-0.5 uppercase tracking-wider">
                   {step.latency}
                 </div>
               </button>
@@ -157,26 +189,35 @@ export function QAgentPipelineCard() {
         </div>
 
         {/* Active Step Inspector */}
-        <div className="border border-[var(--grid)] bg-[var(--inset)] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-          <div className="md:col-span-4 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono-tech text-xs font-bold text-[var(--ink)] uppercase">
-                Stage {active.label}
-              </span>
-              <span className={`font-mono-tech text-[9px] uppercase px-1.5 py-0.5 border bg-[var(--surface)] ${badgeClass}`}>
-                {active.engine} · {active.latency}
-              </span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active.id}
+            initial={shouldReduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduce ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: shouldReduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="border border-[var(--grid)] bg-[var(--inset)] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
+          >
+            <div className="md:col-span-4 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono-tech text-xs font-bold text-[var(--ink)] uppercase">
+                  Stage {active.label}
+                </span>
+                <span className={`font-mono-tech text-[9px] uppercase px-1.5 py-0.5 border bg-[var(--surface)] ${badgeClass}`}>
+                  {active.engine} · {active.latency}
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-[var(--muted)]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--teal)]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Fernet secret masking active</span>
+              </div>
             </div>
-            <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-[var(--muted)]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--teal)]" strokeWidth={1.75} aria-hidden="true" />
-              <span>Fernet secret masking active</span>
+            <div className="md:col-span-8 space-y-1.5">
+              <p className="text-sm font-medium text-[var(--ink)]">{active.summary}</p>
+              <p className="text-xs text-[var(--muted)] leading-relaxed">{active.detail}</p>
             </div>
-          </div>
-          <div className="md:col-span-8 space-y-1.5">
-            <p className="text-sm font-medium text-[var(--ink)]">{active.summary}</p>
-            <p className="text-xs text-[var(--muted)] leading-relaxed">{active.detail}</p>
-          </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </article>
   );

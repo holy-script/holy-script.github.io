@@ -43,7 +43,7 @@ export default function CreativePage() {
           code="SIDE-01"
           subtitle="2.5D Software Raycaster"
           badge="Embeddable · Playable"
-          title="Raycast — Vertical 2.5D Sprite Lab"
+          title="Raycast: Vertical 2.5D Sprite Lab"
           description="TypeScript 2.5D raycaster: 384×240 framebuffer, jetpack flight & 1,216-frame sprite atlas."
           previewSrc="/assets/lab/raycast-gameplay.webp"
           previewAlt="Gameplay screenshot from Palash Johri's TypeScript 2.5D vertical raycaster"

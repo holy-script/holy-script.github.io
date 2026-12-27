@@ -3,20 +3,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
-import { VIBES } from "@/data/vibes";
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
-import { useSite } from "@/components/providers/SiteProviders";
 
 export function SiteFooter() {
-  const { vibe, surface } = useSite();
-  const activeVibe = VIBES[vibe];
   return (
     <footer className="no-print relative overflow-hidden w-full border-t border-[var(--grid)] bg-[var(--inset)] mt-12">
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 relative">
         <BloomAccent slot="footer" />
 
-        <div className="py-8 sm:pr-24 md:pr-32 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-b border-[var(--grid)]">
+        <div className="py-8 pr-20 sm:pr-24 md:pr-32 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-b border-[var(--grid)]">
           <div className="md:col-span-5 flex flex-col gap-2">
             <div className="font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
               <span className="text-[var(--flame)] mr-1.5">{IDENTITY.monogram}</span>
@@ -76,10 +72,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--muted)]">
-          <span>© 2026 PALASH JOHRI // HOLYSCRIPT.TECH</span>
+        <div className="py-5 pr-20 sm:pr-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--muted)]">
+          <span>© 2026 PALASH JOHRI</span>
           <span className="text-[var(--teal)]">{IDENTITY.location}</span>
-          <span>{activeVibe.label.toUpperCase()} · {surface.toUpperCase()}</span>
         </div>
       </div>
     </footer>

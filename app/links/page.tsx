@@ -18,7 +18,7 @@ import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 
 export const metadata: Metadata = {
   title: "Links",
-  description: "Quick Bento link hub for Palash Johri — Resume, Work, LinkedIn, GitHub, Telegram Ping, Lab & Creative Studio.",
+  description: "Quick Bento link hub for Palash Johri: Resume, Work, LinkedIn, GitHub, Contact Live, Lab & Creative Studio.",
 };
 
 const TILES = [
@@ -43,7 +43,7 @@ const TILES = [
   },
   {
     href: "/contact",
-    label: "Live Telegram Ping",
+    label: "Contact Live",
     sub: "Direct message",
     icon: Send,
     external: false,

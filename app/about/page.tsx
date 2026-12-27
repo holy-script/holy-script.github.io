@@ -25,7 +25,7 @@ export default function AboutPage() {
       {/* Header with optional outer-corner BloomAccent strictly away from portrait */}
       <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8">
         <BloomAccent slot="about" />
-        <div className="pr-16 sm:pr-24">
+        <div className="pr-24 sm:pr-32">
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             About
           </span>
@@ -73,7 +73,7 @@ export default function AboutPage() {
             <p className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.65] max-w-[65ch]">
               At Chryselys, I partner directly with global pharma teams to turn messy research,
               forecasting tables, and slide decks into reliable AI dashboards on Next.js, FastAPI,
-              LangGraph, and AWS Bedrock — while mentoring engineers and keeping delivery calm and
+              LangGraph, and AWS Bedrock, while mentoring engineers and keeping delivery calm and
               predictable.
             </p>
             <p className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.65] max-w-[65ch]">

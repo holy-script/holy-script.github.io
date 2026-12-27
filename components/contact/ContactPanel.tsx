@@ -60,19 +60,19 @@ export function ContactPanel() {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setPingStatus("sent");
-      setFeedback("Ping delivered to Palash's Telegram.");
+      setFeedback("Message delivered live. I'll get back to you shortly.");
       setName("");
       setContact("");
       setMessage("");
     } catch {
       setPingStatus("fallback");
-      setFeedback("Live relay offline right now — use Send Email below for instant delivery.");
+      setFeedback("Live relay is offline right now. Use Send Email below for instant delivery.");
     }
   };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y lg:divide-y-0 lg:divide-x divide-[var(--glass-border)]">
-      {/* Left: Direct Contact + Telegram Live Ping (7 cols) */}
+      {/* Left: Direct Contact + Live Message Form (7 cols) */}
       <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
         <div className="space-y-4">
           <AvailabilityBadge />
@@ -164,18 +164,18 @@ export function ContactPanel() {
           </MagneticButton>
         </div>
 
-        {/* Ping Palash Live (Telegram) Form */}
+        {/* Direct Live Message Form */}
         <form
           onSubmit={handlePingSubmit}
-          data-telegram-form="true"
-          className="border border-[var(--grid)] bg-[var(--inset)] p-5 space-y-3.5"
+          data-live-contact-form="true"
+          className="border border-[var(--grid)] bg-[var(--inset)] p-5 space-y-3.5 min-w-0"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--amber)]">
-              Ping Palash Live (Telegram)
+              Contact Live
             </h3>
             <span className="font-mono-tech text-[10px] text-[var(--muted)]">
-              Direct relay · No account needed
+              Direct live message · I&apos;ll get back to you shortly
             </span>
           </div>
 
@@ -199,7 +199,7 @@ export function ContactPanel() {
               aria-label="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="px-3 py-2 min-h-[40px] border border-[var(--grid)] bg-[var(--surface)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
+              className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
             />
             <input
               type="text"
@@ -208,28 +208,29 @@ export function ContactPanel() {
               aria-label="Email or LinkedIn handle"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              className="px-3 py-2 min-h-[40px] border border-[var(--grid)] bg-[var(--surface)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
+              className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
             />
             <select
               aria-label="Topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="px-3 py-2 min-h-[40px] border border-[var(--grid)] bg-[var(--surface)] text-sm text-[var(--ink)]"
+              className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)]"
             >
               <option value="Hiring">Hiring</option>
               <option value="Consulting">Consulting</option>
               <option value="Collaboration">Collaboration</option>
+              <option value="General">General</option>
             </select>
           </div>
 
           <textarea
             required
-            rows={3}
+            rows={4}
             placeholder="Quick note about the role, project, or timeline..."
             aria-label="Message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full px-3 py-2 border border-[var(--grid)] bg-[var(--surface)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"
+            className="w-full min-w-0 box-border min-h-[116px] px-3.5 py-2.5 rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -237,10 +238,10 @@ export function ContactPanel() {
               <button
                 type="submit"
                 disabled={pingStatus === "sending"}
-                className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] border border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--teal)] inline-flex items-center gap-1.5 disabled:opacity-60"
+                className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 min-h-[42px] border border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--teal)] inline-flex items-center gap-1.5 disabled:opacity-60"
               >
                 <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>{pingStatus === "sending" ? "Sending..." : "Send Telegram Ping"}</span>
+                <span>{pingStatus === "sending" ? "Sending..." : "Send Live Message"}</span>
               </button>
             </MagneticButton>
 

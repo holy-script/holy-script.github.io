@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES, type CaseStudy, type ProjectCategory } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
 import { WorkCardVisual } from "@/components/work/WorkCardVisual";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
+import { useSite } from "@/components/providers/SiteProviders";
 
 const FILTERS: Array<"All" | ProjectCategory> = [
   "All",
@@ -18,6 +19,8 @@ const FILTERS: Array<"All" | ProjectCategory> = [
 ];
 
 function ProjectGrid({ items }: { items: CaseStudy[] }) {
+  const { readerLens } = useSite();
+  const shouldReduce = useReducedMotion();
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {items.map((sys, idx) => {
@@ -42,7 +45,20 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
 
                   <div>
                     <h3 className="font-display text-2xl sm:text-3xl text-[var(--ink)]">{sys.title}</h3>
-                    <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed line-clamp-2">{sys.tagline}</p>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.p
+                        key={readerLens}
+                        initial={shouldReduce ? false : { opacity: 0, y: 3 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={shouldReduce ? undefined : { opacity: 0, y: -3 }}
+                        transition={{ duration: shouldReduce ? 0 : 0.16 }}
+                        className="text-sm text-[var(--muted)] mt-2 leading-relaxed line-clamp-2"
+                      >
+                        {readerLens === "technical"
+                          ? (sys.technicalTagline ?? sys.tagline)
+                          : (sys.overviewTagline ?? sys.tagline)}
+                      </motion.p>
+                    </AnimatePresence>
                   </div>
                 </div>
               </div>
@@ -151,45 +167,57 @@ export function WorkGallery() {
         })}
       </div>
 
-      {/* Section 1: Core Work */}
-      {coreItems.length > 0 && (
-        <section aria-labelledby="core-work-heading" className="space-y-4">
-          <div className="pb-3 border-b border-[var(--grid)] flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <h2 id="core-work-heading" className="font-display text-2xl sm:text-3xl text-[var(--ink)]">
-                Core Work
-              </h2>
-              <p className="text-sm text-[var(--muted)] mt-0.5">
-                Client delivery, agentic AI systems, and full-stack software.
-              </p>
-            </div>
-            <span className="font-mono-tech text-[11px] text-[var(--teal)]">
-              {coreItems.length} {coreItems.length === 1 ? "system" : "systems"}
-            </span>
-          </div>
-          <ProjectGrid items={coreItems} />
-        </section>
-      )}
+      {/* Filtered Grids with Smooth Transition */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={filter}
+          initial={shouldReduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={shouldReduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: shouldReduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-10"
+        >
+          {/* Section 1: Core Work */}
+          {coreItems.length > 0 && (
+            <section aria-labelledby="core-work-heading" className="space-y-4">
+              <div className="pb-3 border-b border-[var(--grid)] flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 id="core-work-heading" className="font-display text-2xl sm:text-3xl text-[var(--ink)]">
+                    Core Work
+                  </h2>
+                  <p className="text-sm text-[var(--muted)] mt-0.5">
+                    Client delivery, agentic AI systems, and full-stack software.
+                  </p>
+                </div>
+                <span className="font-mono-tech text-[11px] text-[var(--teal)]">
+                  {coreItems.length} {coreItems.length === 1 ? "system" : "systems"}
+                </span>
+              </div>
+              <ProjectGrid items={coreItems} />
+            </section>
+          )}
 
-      {/* Section 2: Side Quests & Hardware R&D */}
-      {sideQuestItems.length > 0 && (
-        <section aria-labelledby="side-quests-heading" className="space-y-4">
-          <div className="pb-3 border-b border-[var(--grid)] flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <h2 id="side-quests-heading" className="font-display text-2xl sm:text-3xl text-[var(--ink)]">
-                Side Quests &amp; Hardware R&amp;D
-              </h2>
-              <p className="text-sm text-[var(--muted)] mt-0.5">
-                Independent open-source reverse-engineering and mobile biofeedback builds.
-              </p>
-            </div>
-            <span className="font-mono-tech text-[11px] text-[var(--muted)]">
-              {sideQuestItems.length} {sideQuestItems.length === 1 ? "project" : "projects"}
-            </span>
-          </div>
-          <ProjectGrid items={sideQuestItems} />
-        </section>
-      )}
+          {/* Section 2: Side Quests & Hardware R&D */}
+          {sideQuestItems.length > 0 && (
+            <section aria-labelledby="side-quests-heading" className="space-y-4">
+              <div className="pb-3 border-b border-[var(--grid)] flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 id="side-quests-heading" className="font-display text-2xl sm:text-3xl text-[var(--ink)]">
+                    Side Quests &amp; Hardware R&amp;D
+                  </h2>
+                  <p className="text-sm text-[var(--muted)] mt-0.5">
+                    Independent open-source reverse-engineering and mobile biofeedback builds.
+                  </p>
+                </div>
+                <span className="font-mono-tech text-[11px] text-[var(--muted)]">
+                  {sideQuestItems.length} {sideQuestItems.length === 1 ? "project" : "projects"}
+                </span>
+              </div>
+              <ProjectGrid items={sideQuestItems} />
+            </section>
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

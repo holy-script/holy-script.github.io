@@ -6,6 +6,7 @@ import { LabEmbedCard } from "@/components/lab/LabEmbedCard";
 import { JevFsmExplorer } from "@/components/lab/JevFsmExplorer";
 import { QAgentPipelineCard } from "@/components/lab/QAgentPipelineCard";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
+import { useSite } from "@/components/providers/SiteProviders";
 
 const CLIENT_AND_FULLSTACK_BUILDS = [
   {
@@ -32,6 +33,7 @@ const CLIENT_AND_FULLSTACK_BUILDS = [
 ];
 
 export function LabShowcase() {
+  const { readerLens } = useSite();
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
@@ -40,8 +42,12 @@ export function LabShowcase() {
             code="LAB-01"
             subtitle="MCP Server & Dashboard"
             badge="Embeddable · Live"
-            title="The Fabric — 13-Tool MCP Hub"
-            description="What this does: Brings notes, calendar, Notion, and Telegram into one workspace so AI assistants always have real context. Below is the live dashboard."
+            title="The Fabric: 13-Tool MCP Hub"
+            description={
+              readerLens === "technical"
+                ? "Bun/TypeScript event bus bridging Firestore working memory, Notion, Calendar, and Telegram into a typed 13-tool MCP server with 419+ passing tests."
+                : "What this does: Brings notes, calendar, Notion, and Telegram into one workspace so AI assistants always have real context. Below is the live dashboard."
+            }
             previewSrc="/assets/lab/fabric-cockpit.webp"
             previewAlt="Live screenshot of The Fabric HUD dashboard"
             embedUrl="https://fabric-one-sage.vercel.app"

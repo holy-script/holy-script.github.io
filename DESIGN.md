@@ -58,6 +58,17 @@ Every public route renders **exactly 1** crisp burnt-orange Palash cutout (`[dat
 ### Canonical Primitives (`components/ui/`) & Specimen Workbench (`/styleguide`)
 - `Container.tsx`: `w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14`
 - `MediaFrame.tsx`: Enforces `aspect-video` (`16:9`) + `object-contain` on `#140f0d` so `1280×720` demo videos and diagrams are never cropped.
+
+---
+
+## 3. Wave 11 Additions (Micro-Animations, Glowing Mobile Flowers, Bento CTA, Reader Lens & Contact Live)
+
+- **Smooth Micro-Interactions:** `AnimatePresence` + `motion.div` transitions across mobile navigation drawer (`SiteHeader.tsx`), `ThinkingNotes.tsx`, `CommandPalette.tsx`, `QAgentPipelineCard.tsx`, `JevFsmExplorer.tsx`, `ProjectInfographic.tsx`, `WorkGallery.tsx`, and `FloatingContactWidget.tsx` (all respecting `prefers-reduced-motion`).
+- **Larger Glowing Mobile Flowers:** `BloomAccent.tsx` scales cutouts to `w-24` (hero) and `w-20` (inner pages & footer) on mobile with `pr-24 sm:pr-32` masthead clearance and a two-layer breathing warm glow (`--palash-glow-core`, `--palash-glow-halo`, `@keyframes bloom-breathe`).
+- **Infinite Continuous Marquee:** `KineticKeywordBand.tsx` runs pure GPU `translate3d` dual-row loops with edge fade masks and hover pause.
+- **Scroll-Triggered Principles:** `ThinkingNotes.tsx` uses GSAP `ScrollTrigger` (`top 64%` to `bottom 36%`) with a `900ms` manual-click override cooldown.
+- **Zero Em Dashes & Reader Lens (`Overview | Technical`):** Eliminated all `\u2014` / `&mdash;` and `"plain English"` copy across code, resume, and infographics. `ReaderLensToggle.tsx` persists `"hs-reader-lens"` in `localStorage` and crossfades dual-lens copy on `/`, `/work`, `/work/[slug]`, and `/lab`.
+- **Bento Contact & Floating Contact Live:** `ClosingCta.tsx` uses a full-width 12-column Bento layout (`lg:col-span-7` main tile + `lg:col-span-5` 2x2 utility grid). `FloatingContactWidget.tsx` replaces the bottom-right Vibe Studio pill (Vibe Studio stays reachable via `⌘K`) with a single platform-agnostic `Contact Live` trigger and roomy mobile textarea.
 - `SectionHeader.tsx`: Standardized `12px` eyebrow + `SplitHeadline` H2 + optional subtitle & action link.
 - `Pill.tsx`: Standardized `12px` mono pill (`default`, `flame`, `teal`, `amber`).
 - `SurfaceCard.tsx`: Consistent border, padding (`p-5 sm:p-6`), and optional spotlight rim.

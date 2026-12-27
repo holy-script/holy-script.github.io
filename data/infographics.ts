@@ -125,7 +125,7 @@ export const PROJECT_INFOGRAPHICS: Record<CoreInfographicSlug, ProjectInfographi
         id: "markdown-vault",
         step: "01",
         title: "Markdown Plan + Vault",
-        subtitle: "Plain-English specs",
+        subtitle: "Structured specs",
         detail: "Human-readable test steps paired with encrypted credential injection at runtime.",
         accent: "amber",
       },
@@ -264,7 +264,7 @@ export const PROJECT_INFOGRAPHICS: Record<CoreInfographicSlug, ProjectInfographi
 export const PORTFOLIO_OVERVIEW_INFOGRAPHIC: PortfolioOverviewSpec = {
   slug: "portfolio-overview",
   eyebrow: "SYSTEMS ARCHITECTURE PORTFOLIO",
-  headline: "Palash Johri — Full-Stack & Agentic AI Engineer",
+  headline: "Palash Johri | Full-Stack & Agentic AI Engineer",
   subline: "Four production systems spanning governed cloud AI, self-healing QA, commercial SaaS, and MCP tooling.",
   pillars: [
     {

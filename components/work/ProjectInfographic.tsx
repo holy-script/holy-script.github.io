@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, Clock, Download, FileImage, Sparkles } from "lucide-react";
 import {
   PROJECT_INFOGRAPHICS,
@@ -28,6 +29,7 @@ function isCoreSlug(slug: string): slug is CoreInfographicSlug {
 
 export function ProjectInfographic({ slug }: { slug: string }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const shouldReduce = useReducedMotion();
 
   if (!isCoreSlug(slug)) return null;
 
@@ -321,14 +323,23 @@ export function ProjectInfographic({ slug }: { slug: string }) {
           </div>
 
           {/* Active Stage Caption Bar */}
-          <div className="border border-[var(--grid)] bg-[var(--inset)] px-4 py-3 flex flex-wrap items-center gap-2 text-sm">
-            <span
-              className={`font-mono-tech text-xs font-bold uppercase tracking-wider shrink-0 ${ACCENT_TEXT[activeNode.accent]}`}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeNode.id}
+              initial={shouldReduce ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduce ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: shouldReduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="border border-[var(--grid)] bg-[var(--inset)] px-4 py-3 flex flex-wrap items-center gap-2 text-sm"
             >
-              [{activeNode.step}] {activeNode.title}:
-            </span>
-            <span className="text-[var(--ink)] leading-snug">{activeNode.detail}</span>
-          </div>
+              <span
+                className={`font-mono-tech text-xs font-bold uppercase tracking-wider shrink-0 ${ACCENT_TEXT[activeNode.accent]}`}
+              >
+                [{activeNode.step}] {activeNode.title}:
+              </span>
+              <span className="text-[var(--ink)] leading-snug">{activeNode.detail}</span>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Layer 3: Outcome Highlights + Direct Asset Export Row */}

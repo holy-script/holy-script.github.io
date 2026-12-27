@@ -53,7 +53,7 @@ const PROJECTS = [
     before: "Brittle CSS selectors & slow vision loops",
     after: "Self-healing tests with ~300ms fast path",
     nodes: [
-      { step: "01", title: "Markdown Plan + Vault", subtitle: "Plain-English specs", accent: "amber" },
+      { step: "01", title: "Markdown Plan + Vault", subtitle: "Structured specs", accent: "amber" },
       { step: "02", title: "Jev Fast Path (~300ms)", subtitle: "Cached target matching", accent: "teal" },
       { step: "03", title: "Claude Sonnet 4 Heal", subtitle: "Adaptive UI recovery", accent: "flame" },
       { step: "04", title: "CI Tape + Axe Audit", subtitle: "Replay & a11y gates", accent: "teal" },
@@ -112,7 +112,7 @@ const PROJECTS = [
 const OVERVIEW = {
   slug: "portfolio-overview",
   eyebrow: "SYSTEMS ARCHITECTURE PORTFOLIO",
-  headline: "Palash Johri — Full-Stack & Agentic AI Engineer",
+  headline: "Palash Johri | Full-Stack & Agentic AI Engineer",
   subline:
     "Four production systems spanning governed cloud AI, self-healing QA, commercial SaaS, and MCP tooling.",
   pillars: [
@@ -302,7 +302,7 @@ function renderProjectSvg(spec) {
     .join("");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="${esc(spec.title)} — ${esc(spec.subtitle)}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="${esc(spec.title)}: ${esc(spec.subtitle)}">
   ${sharedDefs()}
   ${chromeFrame(spec.code, spec.footerNote)}
 

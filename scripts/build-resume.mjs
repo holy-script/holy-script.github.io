@@ -116,7 +116,7 @@ function buildLlmsTxt(data) {
   lines.push("");
   lines.push("## Experience (Verified Chronology)");
   for (const job of experience) {
-    lines.push(`### ${job.role} — ${job.company} (${job.employmentType} | ${job.dateRange})`);
+    lines.push(`### ${job.role} · ${job.company} (${job.employmentType} | ${job.dateRange})`);
     lines.push(`Location: ${job.location}`);
     for (const h of job.highlights) {
       lines.push(`- ${h}`);
@@ -142,7 +142,7 @@ function buildLlmsTxt(data) {
   lines.push("");
   lines.push("## Education & Honors");
   for (const edu of education) {
-    lines.push(`- **${edu.institution}** — ${edu.degree} (${edu.dateRange}, ${edu.status}). ${edu.details}`);
+    lines.push(`- **${edu.institution}**: ${edu.degree} (${edu.dateRange}, ${edu.status}). ${edu.details}`);
   }
   for (const h of honors) {
     lines.push(`- **${h.title}** (${h.issuer}, ${h.year})`);
@@ -152,7 +152,7 @@ function buildLlmsTxt(data) {
 }
 
 function buildResumeTs(data) {
-  return `// AUTO-GENERATED FROM resume/resume.yaml BY scripts/build-resume.mjs — DO NOT EDIT MANUALLY.
+  return `// AUTO-GENERATED FROM resume/resume.yaml BY scripts/build-resume.mjs. DO NOT EDIT MANUALLY.
 
 export interface ResumeProfile {
   network: string;
@@ -270,7 +270,7 @@ function buildPrintHtml(data) {
       <article class="entry compact">
         <div class="entry-head">
           <div class="entry-title">
-            <strong>${escHtml(proj.name)}</strong>${" "}<span class="sep">—</span>${" "}<span class="tagline">${escHtml(proj.tagline)}</span>
+            <strong>${escHtml(proj.name)}</strong>${" "}<span class="sep">·</span>${" "}<span class="tagline">${escHtml(proj.tagline)}</span>
           </div>${" "}
           ${
             linkHref
@@ -301,7 +301,7 @@ function buildPrintHtml(data) {
       <div class="entry compact">
         <div class="entry-head">
           <div class="entry-title">
-            <strong>${escHtml(edu.institution)}</strong>${" "}<span class="sep">—</span>${" "}<span>${escHtml(edu.degree)}</span>${" "}<span class="meta-pill">${escHtml(edu.status)}</span>
+            <strong>${escHtml(edu.institution)}</strong>${" "}<span class="sep">·</span>${" "}<span>${escHtml(edu.degree)}</span>${" "}<span class="meta-pill">${escHtml(edu.status)}</span>
           </div>${" "}
           <span class="date">${escHtml(edu.dateRange)}</span>
         </div>
@@ -314,7 +314,7 @@ function buildPrintHtml(data) {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>${escHtml(basics.name)} — Resume</title>
+  <title>${escHtml(basics.name)} | Resume</title>
   <style>
     @page {
       size: A4;
