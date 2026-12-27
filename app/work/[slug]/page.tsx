@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/portfolio";
-import { ArchitectureDiagram } from "@/components/interactive/ArchitectureDiagram";
+import { CaseStudyStoryFlow } from "@/components/work/CaseStudyStoryFlow";
 import { JuicyMeter } from "@/components/interactive/JuicyMeter";
 import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
 import { DEMO_MEDIA } from "@/data/demo-media";
@@ -159,34 +159,16 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Problem -> Architecture -> Impact */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
-        <div className="bg-[var(--surface)] p-5 sm:p-6">
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--amber)]">
-            01 · Problem
-          </span>
-          <p className="text-sm text-[var(--muted)] mt-2.5 leading-relaxed">{study.problem}</p>
-        </div>
-        <div className="bg-[var(--surface)] p-5 sm:p-6">
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-            02 · Architecture
-          </span>
-          <p className="text-sm text-[var(--muted)] mt-2.5 leading-relaxed">
-            {study.architectureSummary}
-          </p>
-        </div>
-        <div className="bg-[var(--surface)] p-5 sm:p-6">
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--teal)]">
-            03 · Verified Impact
-          </span>
-          <p className="text-sm text-[var(--muted)] mt-2.5 leading-relaxed">
-            {study.impactSummary}
-          </p>
-        </div>
-      </section>
-
-      {/* Interactive SVG Architecture Flow Diagram */}
-      <ArchitectureDiagram nodes={study.nodes} edges={study.edges} title={study.title} />
+      {/* Scroll-Linked Case-Study Story & Sticky Interactive Architecture Diagram */}
+      <CaseStudyStoryFlow
+        title={study.title}
+        problem={study.problem}
+        architectureSummary={study.architectureSummary}
+        impactSummary={study.impactSummary}
+        tradeoffs={study.tradeoffs}
+        nodes={study.nodes}
+        edges={study.edges}
+      />
 
       {/* Game-Juice KPI Telemetry */}
       <section aria-labelledby="case-kpi-heading" className="space-y-3">
@@ -205,24 +187,6 @@ export default async function CaseStudyPage({
               percent={kpi.percent}
               detail={kpi.detail}
             />
-          ))}
-        </div>
-      </section>
-
-      {/* Engineering Tradeoffs */}
-      <section aria-labelledby="case-tradeoffs-heading" className="border border-[var(--grid)] bg-[var(--surface)] p-6 space-y-4">
-        <h2
-          id="case-tradeoffs-heading"
-          className="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[var(--amber)]"
-        >
-          ENGINEERING TRADEOFFS &amp; DECISIONS
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {study.tradeoffs.map((t) => (
-            <div key={t.decision} className="border border-[var(--grid)] bg-[var(--inset)] p-4">
-              <h3 className="font-display text-lg text-[var(--ink)]">{t.decision}</h3>
-              <p className="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">{t.rationale}</p>
-            </div>
           ))}
         </div>
       </section>

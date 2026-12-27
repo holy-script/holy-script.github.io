@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import { DEMO_MEDIA } from "@/data/demo-media";
@@ -12,13 +12,24 @@ import { WorkCardVisual } from "@/components/work/WorkCardVisual";
 interface ProjectDemoMediaProps {
   slug: CaseStudy["slug"];
   tall?: boolean;
+  active?: boolean;
 }
 
-export function ProjectDemoMedia({ slug, tall = false }: ProjectDemoMediaProps) {
+export function ProjectDemoMedia({ slug, tall = false, active = true }: ProjectDemoMediaProps) {
   const entry = DEMO_MEDIA[slug];
   const shouldReduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [playing, setPlaying] = useState(true);
+  const [userPaused, setUserPaused] = useState(false);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || shouldReduce) return;
+    if (active && !userPaused) {
+      v.play().catch(() => undefined);
+    } else {
+      v.pause();
+    }
+  }, [active, userPaused, shouldReduce]);
 
   if (!entry) {
     return (
@@ -45,21 +56,24 @@ export function ProjectDemoMedia({ slug, tall = false }: ProjectDemoMediaProps) 
     );
   }
 
+  const isPlaying = active && !userPaused;
+
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
+      setUserPaused(false);
       v.play().catch(() => undefined);
-      setPlaying(true);
     } else {
+      setUserPaused(true);
       v.pause();
-      setPlaying(false);
     }
   };
 
   return (
     <div
       data-demo-media={slug}
+      data-active={active ? "true" : "false"}
       className={`relative w-full border-b border-[var(--grid)] bg-[var(--bg)] overflow-hidden ${heightClass}`}
     >
       <video
@@ -69,17 +83,17 @@ export function ProjectDemoMedia({ slug, tall = false }: ProjectDemoMediaProps) 
         playsInline
         muted
         loop
-        autoPlay
+        autoPlay={active}
         preload="metadata"
         className="w-full h-full object-cover"
       />
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? "Pause demo video" : "Play demo video"}
+        aria-label={isPlaying ? "Pause demo video" : "Play demo video"}
         className="absolute bottom-2.5 right-2.5 p-2 min-w-[32px] min-h-[32px] border border-[var(--border-strong)] bg-[rgba(20,15,13,0.82)] text-[#f8f2ec] flex items-center justify-center hover:border-[var(--flame)] transition-colors"
       >
-        {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+        {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
       </button>
     </div>
   );

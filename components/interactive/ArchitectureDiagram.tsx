@@ -9,6 +9,8 @@ interface ArchitectureDiagramProps {
   nodes: ArchNode[];
   edges: ArchEdge[];
   title: string;
+  activeNodeId?: string;
+  onSelectNode?: (id: string) => void;
 }
 
 function getToneColor(tone?: ArchNode["tone"]): string {
@@ -17,12 +19,23 @@ function getToneColor(tone?: ArchNode["tone"]): string {
   return "var(--flame)";
 }
 
-export function ArchitectureDiagram({ nodes, edges, title }: ArchitectureDiagramProps) {
+export function ArchitectureDiagram({
+  nodes,
+  edges,
+  title,
+  activeNodeId,
+  onSelectNode,
+}: ArchitectureDiagramProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const shouldReduce = useReducedMotion();
-  const [selectedId, setSelectedId] = useState<string>(nodes[0]?.id ?? "");
+  const [internalSelectedId, setInternalSelectedId] = useState<string>(nodes[0]?.id ?? "");
   const [exploded, setExploded] = useState(false);
   const [depth, setDepth] = useState(70);
+  const selectedId = activeNodeId ?? internalSelectedId;
+  const setSelectedId = (id: string) => {
+    setInternalSelectedId(id);
+    onSelectNode?.(id);
+  };
   const activeNode = nodes.find((n) => n.id === selectedId) ?? nodes[0];
 
   const { scrollYProgress } = useScroll({

@@ -4,8 +4,10 @@ import type { Metadata } from "next";
 import { assetPath } from "@/lib/assets";
 import { SITE_URL } from "@/lib/site";
 import { SiteProviders } from "@/components/providers/SiteProviders";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SignaturePreloader } from "@/components/layout/SignaturePreloader";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { BloomCurator } from "@/components/bloom/BloomCurator";
@@ -165,18 +167,21 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-[var(--flame)] selection:text-[var(--on-flame)]">
         <SiteProviders>
-          <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[var(--bg)] text-[var(--ink)]">
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-            <SiteHeader />
-            <main id="main-content" className="flex-1 w-full">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <SiteFooter />
-            <CommandPalette />
-            <BloomCurator />
-          </div>
+          <SmoothScrollProvider>
+            <SignaturePreloader />
+            <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+              <a href="#main-content" className="skip-link">
+                Skip to main content
+              </a>
+              <SiteHeader />
+              <main id="main-content" className="flex-1 w-full">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <SiteFooter />
+              <CommandPalette />
+              <BloomCurator />
+            </div>
+          </SmoothScrollProvider>
         </SiteProviders>
       </body>
     </html>

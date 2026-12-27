@@ -190,6 +190,12 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       if (overflow) errors.push(`[Desktop] horizontal overflow on ${route}`);
 
       if (route === "/") {
+        // Wait for SignaturePreloader curtain (if shown on first session visit) to unmount cleanly
+        const preloader = page.locator("[data-signature-preloader='true']");
+        if ((await preloader.count()) > 0) {
+          await preloader.waitFor({ state: "detached", timeout: 3000 }).catch(() => undefined);
+        }
+
         const metaSha = await page.locator('meta[name="build-sha"]').getAttribute("content");
         if (!shaMatches(metaSha, expectedSha)) {
           errors.push(`[Desktop] meta build-sha mismatch: got "${metaSha}", expected "${expectedSha}"`);
@@ -200,7 +206,8 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         if (gridBtnCount !== 0) {
           errors.push(`[Desktop] Blueprint/X-Ray button should be removed from SiteHeader`);
         }
-        const spotlightOk = await page.locator("[data-core-spotlight='true']").count();
+        const spotlight = page.locator("[data-core-spotlight='true']");
+        const spotlightOk = await spotlight.count();
         if (spotlightOk !== 1) {
           errors.push(`[Desktop] missing CoreWorkSpotlight on /`);
         }
@@ -208,8 +215,57 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         if (homeVideoOk < 1) {
           errors.push(`[Desktop] expected looping <video> inside CoreWorkSpotlight on /`);
         } else {
-          console.log(`[verify-live] desktop / CoreWorkSpotlight <video> present`);
+          console.log(`[verify-live] desktop / CoreWorkSpotlight <video> present (count=${homeVideoOk})`);
         }
+
+        // Anti-Hover-Hijack & ScrollTrigger Pinned Showcase Verification
+        if (spotlightOk === 1) {
+          const initialSlug = await spotlight.getAttribute("data-active-slug");
+          const chapterRows = page.locator("[data-core-spotlight='true'] [data-spotlight-slug]");
+          const rowCount = await chapterRows.count();
+          if (rowCount >= 4) {
+            await spotlight.scrollIntoViewIfNeeded();
+            await page.waitForTimeout(250);
+            const beforeHoverSlug = await spotlight.getAttribute("data-active-slug");
+            for (let i = 0; i < rowCount; i++) {
+              await chapterRows.nth(i).hover();
+              await page.waitForTimeout(90);
+              const afterHoverSlug = await spotlight.getAttribute("data-active-slug");
+              if (afterHoverSlug !== beforeHoverSlug) {
+                errors.push(
+                  `[Desktop] hover hijack detected on chapter ${i + 1}: slug changed from "${beforeHoverSlug}" to "${afterHoverSlug}"`
+                );
+                break;
+              }
+            }
+            console.log(`[verify-live] desktop anti-hover-hijack PASSED (initial=${initialSlug}, rows=${rowCount})`);
+
+            // Verify clicking chapter 03 activates it cleanly without remounting videos
+            const videosBefore = await page.locator("[data-core-spotlight='true'] video").count();
+            const targetSlug = await chapterRows.nth(2).getAttribute("data-spotlight-slug");
+            await chapterRows.nth(2).click();
+            await page.waitForTimeout(1050);
+            const afterClickSlug = await spotlight.getAttribute("data-active-slug");
+            const videosAfter = await page.locator("[data-core-spotlight='true'] video").count();
+            if (afterClickSlug !== targetSlug) {
+              errors.push(
+                `[Desktop] chapter 03 click did not activate "${targetSlug}" (got "${afterClickSlug}")`
+              );
+            } else {
+              console.log(`[verify-live] desktop chapter 03 click PASSED (${afterClickSlug})`);
+            }
+            if (videosAfter !== videosBefore) {
+              errors.push(`[Desktop] video count changed after chapter switch: ${videosBefore} -> ${videosAfter}`);
+            }
+
+            // Return to top for consistent hero width measurement
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(200);
+          } else {
+            errors.push(`[Desktop] expected 4 CoreWorkSpotlight chapters, got ${rowCount}`);
+          }
+        }
+
         const heroWidth = await page.evaluate(() => {
           const el = document.querySelector("main section");
           return el ? el.getBoundingClientRect().width : 0;

@@ -51,22 +51,23 @@ export function SiteHeader() {
       : "var(--flame)";
 
   return (
-    <header className="no-print sticky top-0 z-30 w-full border-b border-[var(--grid)] bg-[var(--header-bg)] backdrop-blur-md overflow-hidden">
+    <header className="no-print sticky top-0 z-30 w-full border-b border-[var(--grid)] bg-[var(--header-bg)] backdrop-blur-md">
       {/* Glance-style Top-Edge Radial Light Burst (GPU-composited transform + opacity only) */}
-      {pulse.key > 0 && !shouldReduce && (
-        <motion.span
-          key={pulse.key}
-          initial={{ opacity: 0.9, scaleX: 0.18 }}
-          animate={{ opacity: 0, scaleX: 1.15 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 right-0 h-[3px] origin-center z-40"
-          style={{
-            background: `radial-gradient(ellipse at center, ${pulseColor} 0%, transparent 72%)`,
-            boxShadow: `0 0 22px 2px ${pulseColor}`,
-          }}
-        />
-      )}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {pulse.key > 0 && !shouldReduce && (
+          <motion.span
+            key={pulse.key}
+            initial={{ opacity: 0.9, scaleX: 0.18 }}
+            animate={{ opacity: 0, scaleX: 1.15 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute top-0 left-0 right-0 h-[3px] origin-center z-40"
+            style={{
+              background: `radial-gradient(ellipse at center, ${pulseColor} 0%, transparent 72%)`,
+              boxShadow: `0 0 22px 2px ${pulseColor}`,
+            }}
+          />
+        )}
+      </div>
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 h-16 flex items-center justify-between gap-3">
         {/* Monogram & Domain */}
         <div className="flex items-center gap-2.5 min-w-0">
@@ -208,6 +209,15 @@ export function SiteHeader() {
           className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[var(--flame)] via-[var(--amber)] to-[var(--teal)]"
         />
       )}
+
+      {/* Soft non-blocking bottom gradient fade strip so scrolled cards melt beneath header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-full left-0 right-0 h-5"
+        style={{
+          background: "linear-gradient(to bottom, color-mix(in srgb, var(--bg) 62%, transparent), transparent)",
+        }}
+      />
     </header>
   );
 }

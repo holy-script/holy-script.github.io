@@ -15,8 +15,12 @@ import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { DeliveryPillarsCard } from "@/components/home/DeliveryPillarsCard";
 import { CoreWorkSpotlight } from "@/components/home/CoreWorkSpotlight";
 import { GithubActivityStrip } from "@/components/home/GithubActivityStrip";
+import { KineticKeywordBand } from "@/components/home/KineticKeywordBand";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
 import { MathCurveGlyph } from "@/components/MathCurveGlyph";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { CountUpMetric } from "@/components/motion/CountUpMetric";
 
 const FEATURED_SYSTEMS = CASE_STUDIES.filter((cs) => cs.featured);
 
@@ -90,10 +94,13 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="font-display text-5xl sm:text-6xl xl:text-[68px] leading-[0.98] tracking-[-0.04em] text-[var(--ink)]">
+              <SplitHeadline
+                as="h1"
+                className="font-display text-5xl sm:text-6xl xl:text-[68px] leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
+              >
                 <span className="text-[var(--flame)] block">Agentic AI.</span>
                 <span className="block">Production Systems.</span>
-              </h1>
+              </SplitHeadline>
 
               <p className="text-base sm:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
                 {IDENTITY.heroSubline}
@@ -119,21 +126,25 @@ export default function HomePage() {
 
             {/* Hero CTAs */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <Link
-                href="/work"
-                className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-5 py-3 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
-              >
-                <span>View Selected Work</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              </Link>
-              <a
-                href={assetPath("/Palash_Johri_Resume.pdf")}
-                download="Palash_Johri_Resume.pdf"
-                className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-3 min-h-[44px] bg-[var(--inset)] hover:bg-[var(--elevated)] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] inline-flex items-center gap-2"
-              >
-                <Download className="w-4 h-4 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
-                <span>Resume PDF</span>
-              </a>
+              <MagneticButton strength={4}>
+                <Link
+                  href="/work"
+                  className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-5 py-3 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
+                >
+                  <span>View Selected Work</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </MagneticButton>
+              <MagneticButton strength={3}>
+                <a
+                  href={assetPath("/Palash_Johri_Resume.pdf")}
+                  download="Palash_Johri_Resume.pdf"
+                  className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-3 min-h-[44px] bg-[var(--inset)] hover:bg-[var(--elevated)] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] inline-flex items-center gap-2"
+                >
+                  <Download className="w-4 h-4 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Resume PDF</span>
+                </a>
+              </MagneticButton>
               <a
                 href={IDENTITY.githubUrl}
                 target="_blank"
@@ -179,17 +190,24 @@ export default function HomePage() {
         <GithubActivityStrip />
       </section>
 
-      {/* CORE WORK STICKY SPLIT-SCREEN SPOTLIGHT */}
-      <section className="w-full border-t border-[var(--grid)] bg-[var(--inset)] py-12 md:py-14">
+      {/* Scroll-Scrubbed Low-Contrast Editorial Keyword Band */}
+      <KineticKeywordBand />
+
+      {/* CORE WORK GSAP SCROLLTRIGGER PINNED & SCRUBBED SHOWCASE */}
+      <section className="w-full bg-[var(--inset)] py-12 md:py-16">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[var(--grid)]">
             <div>
               <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
                 Selected Work
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl text-[var(--ink)] mt-1">
+              <SplitHeadline
+                as="h2"
+                scrollTriggered
+                className="font-display text-3xl sm:text-4xl text-[var(--ink)] mt-1"
+              >
                 Core Systems &amp; Client Delivery
-              </h2>
+              </SplitHeadline>
             </div>
             <Link
               href="/work"
@@ -201,6 +219,44 @@ export default function HomePage() {
           </div>
 
           <CoreWorkSpotlight systems={FEATURED_SYSTEMS} />
+        </div>
+      </section>
+
+      {/* Verified Engineering Numbers Strip */}
+      <section className="w-full border-t border-[var(--grid)] bg-[var(--bg)]">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="space-y-1">
+            <div className="font-display text-3xl sm:text-4xl text-[var(--flame)]">
+              <CountUpMetric value={419} suffix="+" />
+            </div>
+            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              Automated Tests Passing
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="font-display text-3xl sm:text-4xl text-[var(--amber)]">
+              <CountUpMetric value={13} />
+            </div>
+            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              Production MCP Tools
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="font-display text-3xl sm:text-4xl text-[var(--teal)]">
+              <CountUpMetric value={300} prefix="~" suffix="ms" />
+            </div>
+            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              QAgent Fast-Path Latency
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="font-display text-3xl sm:text-4xl text-[var(--ink)]">
+              <CountUpMetric value={5} />
+            </div>
+            <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              Shipped SaaS Locales
+            </div>
+          </div>
         </div>
       </section>
 
