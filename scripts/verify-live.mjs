@@ -801,7 +801,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           } else {
             console.log(`[verify-live] mobile floating Contact Live textarea fit PASSED (${Math.round(taBox.w)}x${Math.round(taBox.h)}, right=${Math.round(taBox.right)}px)`);
           }
-          await mp.locator("button[aria-label='Close Contact Live']").click();
+          await mp.locator("[data-floating-contact-sheet='true'] button[aria-label='Close Contact Live']").click();
           await mp.waitForTimeout(260);
         }
 
