@@ -360,6 +360,47 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     }
     await dCtx.close();
 
+    // --- TALL DESKTOP CENTERING CHECK (1512x960) ---
+    const tallCtx = await browser.newContext({ viewport: { width: 1512, height: 960 } });
+    const tallPage = await tallCtx.newPage();
+    tallPage.on("pageerror", (e) => errors.push(`[TallDesktop pageerror] ${e.message}`));
+    await tallPage.goto(`${joinUrl(baseUrl, "/")}?no-intro=1&v=${Date.now()}`, { waitUntil: "networkidle" });
+    await tallPage.waitForTimeout(300);
+
+    const tallCenter = await tallPage.evaluate(async () => {
+      const pin = document.querySelector("[data-spotlight-pin='true']");
+      if (!pin) return { ok: false, reason: "missing [data-spotlight-pin]" };
+      const pinSpacer = pin.closest(".pin-spacer") || pin;
+      const spacerRect = pinSpacer.getBoundingClientRect();
+      const targetCenterY = (64 + window.innerHeight) / 2;
+      const startScroll = spacerRect.top + window.scrollY + pin.getBoundingClientRect().height / 2 - targetCenterY;
+      window.scrollTo(0, startScroll + 180);
+      await new Promise((r) => setTimeout(r, 450));
+
+      const rect = pin.getBoundingClientRect();
+      const actualCenterY = (rect.top + rect.bottom) / 2;
+      const delta = Math.abs(actualCenterY - targetCenterY);
+      return {
+        ok: delta <= 40 && rect.height >= 680 && rect.top >= 64 && rect.bottom <= window.innerHeight,
+        top: rect.top,
+        bottom: rect.bottom,
+        height: rect.height,
+        actualCenterY,
+        targetCenterY,
+        delta,
+      };
+    });
+    if (!tallCenter.ok) {
+      errors.push(
+        `[Desktop 1512x960] pinned CoreWorkSpotlight centering failed: ${JSON.stringify(tallCenter)}`
+      );
+    } else {
+      console.log(
+        `[verify-live] desktop 1512x960 centering PASSED: height=${tallCenter.height.toFixed(0)}px, center=${tallCenter.actualCenterY.toFixed(1)}px (target=${tallCenter.targetCenterY.toFixed(1)}px, delta=${tallCenter.delta.toFixed(1)}px)`
+      );
+    }
+    await tallCtx.close();
+
     // --- DESKTOP VIEWPORT FIT & NON-HALFWAY CHECK (1440x820 realistic MacBook viewport) ---
     const macCtx = await browser.newContext({ viewport: { width: 1440, height: 820 } });
     const macPage = await macCtx.newPage();
@@ -371,14 +412,16 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       const pin = document.querySelector("[data-spotlight-pin='true']");
       if (!pin) return { ok: false, reason: "missing [data-spotlight-pin]" };
 
-      // Scroll slightly into the pinned showcase runway
-      const pinStart = pin.getBoundingClientRect().top + window.scrollY - 76;
-      window.scrollTo(0, pinStart + 220);
+      const pinSpacer = pin.closest(".pin-spacer") || pin;
+      const spacerRect = pinSpacer.getBoundingClientRect();
+      const targetCenterY = (64 + window.innerHeight) / 2;
+      const startScroll = spacerRect.top + window.scrollY + pin.getBoundingClientRect().height / 2 - targetCenterY;
+      window.scrollTo(0, startScroll + 180);
       await new Promise((r) => setTimeout(r, 450));
 
       const rect = pin.getBoundingClientRect();
       return {
-        ok: rect.top >= 60 && rect.bottom <= window.innerHeight,
+        ok: rect.top >= 64 && rect.bottom <= window.innerHeight && document.documentElement.scrollWidth <= window.innerWidth + 1,
         top: rect.top,
         bottom: rect.bottom,
         vh: window.innerHeight,
@@ -401,7 +444,8 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         const stages = Array.from(document.querySelectorAll("[data-core-spotlight='true'] [data-stage-slug]"));
         if (!pin || stages.length < 4) return { ok: false, reason: "missing stages" };
         const pinSpacer = pin.closest(".pin-spacer") || pin;
-        const startY = pinSpacer.getBoundingClientRect().top + window.scrollY - 76;
+        const targetCenterY = (64 + window.innerHeight) / 2;
+        const startY = pinSpacer.getBoundingClientRect().top + window.scrollY + pin.getBoundingClientRect().height / 2 - targetCenterY;
         const runway = Math.round(window.innerHeight * 0.68 * (stages.length - 1));
         window.scrollTo(0, startY + runway * p);
         await new Promise((r) => setTimeout(r, 520));

@@ -210,13 +210,10 @@ export function SiteHeader() {
         />
       )}
 
-      {/* Soft non-blocking bottom gradient fade strip so scrolled cards melt beneath header */}
+      {/* Layered Progressive Backdrop-Blur Veil beneath SiteHeader */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-full left-0 right-0 h-5"
-        style={{
-          background: "linear-gradient(to bottom, color-mix(in srgb, var(--bg) 62%, transparent), transparent)",
-        }}
+        className="header-progressive-blur pointer-events-none absolute top-full left-0 right-0 h-9"
       />
     </header>
   );

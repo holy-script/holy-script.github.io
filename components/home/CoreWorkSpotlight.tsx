@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -27,6 +28,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
   const activeIdxRef = useRef(0);
   const hasMountedRef = useRef(false);
   const { scrollTo } = useSmoothScroll();
+  const shouldReduce = useReducedMotion();
 
   const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(systems.length - 1, 0));
   const activeSystem = systems[safeIndex] ?? systems[0];
@@ -63,7 +65,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
 
         const st = ScrollTrigger.create({
           trigger: pinRef.current,
-          start: "top top+=76",
+          start: "center center+=32",
           end: () => `+=${Math.round(window.innerHeight * 0.68 * (count - 1))}`,
           pin: true,
           anticipatePin: 1,
@@ -210,11 +212,11 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
       data-core-spotlight="true"
       data-active-slug={activeSystem.slug}
     >
-      {/* Desktop Viewport-Constrained Pinned Showcase (zero cutoff, zero mid-wipe half-states) */}
+      {/* Desktop Vertically Centered Pinned Showcase (balanced top/bottom, zero cutoff, zero mid-wipe half-states) */}
       <div
         ref={pinRef}
         data-spotlight-pin="true"
-        className="hidden lg:grid lg:grid-cols-12 gap-4 xl:gap-5 items-stretch lg:h-[min(calc(100svh-96px),640px)]"
+        className="hidden lg:grid lg:grid-cols-12 gap-4 xl:gap-6 items-stretch lg:h-[min(calc(100svh-112px),760px)]"
       >
         {/* Left: Pre-mounted Stacked Stages (zero remounting, pure one-shot state transitions) */}
         <div className="lg:col-span-6 xl:col-span-7 relative border border-[var(--grid)] bg-[var(--surface)] overflow-hidden h-full min-h-0">
@@ -239,7 +241,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                   <ProjectDemoMedia
                     slug={sys.slug}
                     active={isActive}
-                    heightClassName="h-[195px] xl:h-[235px] 2xl:h-[260px] shrink-0"
+                    heightClassName="h-[205px] xl:h-[275px] 2xl:h-[330px] shrink-0"
                   />
                   <div className="p-4 xl:p-5 space-y-3 flex-1 min-h-0 overflow-hidden">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
@@ -294,10 +296,10 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
 
                   <Link
                     href={`/work/${sys.slug}`}
-                    className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5 shrink-0"
+                    className="group tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-1.5 shrink-0"
                   >
                     <span>Case Study</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -325,7 +327,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
           </div>
 
           <div className="flex-1 min-w-0 flex flex-col gap-2.5 h-full min-h-0">
-            {/* Numbered Chapter Tabs */}
+            {/* Numbered Chapter Tabs with Sliding Spring Pill */}
             <div
               className="shrink-0 w-full min-w-0 grid grid-cols-4 gap-1 border border-[var(--grid)] bg-[var(--surface)] p-1"
               role="tablist"
@@ -340,13 +342,21 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectChapter(idx)}
-                    className={`font-mono-tech text-[11px] py-1 min-h-[30px] border transition-colors ${
+                    className={`relative font-mono-tech text-[11px] py-1 min-h-[30px] border border-transparent transition-colors ${
                       active
-                        ? "border-[var(--flame)] bg-[var(--elevated)] text-[var(--flame)] font-bold"
-                        : "border-transparent text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--inset)]"
+                        ? "text-[var(--flame)] font-bold"
+                        : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--inset)]"
                     }`}
                   >
-                    {String(idx + 1).padStart(2, "0")}
+                    {active && (
+                      <motion.span
+                        layoutId={shouldReduce ? undefined : "spotlight-chapter-pill"}
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-[var(--elevated)] border border-[var(--flame)]"
+                      />
+                    )}
+                    <span className="relative z-10">{String(idx + 1).padStart(2, "0")}</span>
                   </button>
                 );
               })}
@@ -400,10 +410,10 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                       <Link
                         href={`/work/${sys.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="font-mono-tech text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)] hover:text-[var(--flame)] inline-flex items-center gap-1 shrink-0"
+                        className="group font-mono-tech text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)] hover:text-[var(--flame)] inline-flex items-center gap-1 shrink-0"
                       >
                         <span>Open</span>
-                        <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowUpRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
                       </Link>
                     </div>
                   </div>

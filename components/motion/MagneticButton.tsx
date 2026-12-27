@@ -10,12 +10,12 @@ interface MagneticButtonProps {
 }
 
 /**
- * Subtle, low-displacement magnetic pull (<= 4px max offset).
+ * Crisp desktop magnetic pull (default 9px, clamped 2-12px) with elastic settle.
  * Active strictly on desktop fine-pointer devices when reduced motion is off.
  */
 export function MagneticButton({
   children,
-  strength = 4,
+  strength = 9,
   className = "",
 }: MagneticButtonProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -29,9 +29,9 @@ export function MagneticButton({
     );
     if (!mq.matches) return;
 
-    const maxShift = Math.min(Math.max(strength, 1), 4);
-    const xTo = gsap.quickTo(el, "x", { duration: 0.32, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.32, ease: "power3.out" });
+    const maxShift = Math.min(Math.max(strength, 2), 12);
+    const xTo = gsap.quickTo(el, "x", { duration: 0.28, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.28, ease: "power3.out" });
 
     const onMove = (e: PointerEvent) => {
       const rect = el.getBoundingClientRect();
@@ -42,8 +42,13 @@ export function MagneticButton({
     };
 
     const onLeave = () => {
-      xTo(0);
-      yTo(0);
+      gsap.to(el, {
+        x: 0,
+        y: 0,
+        duration: 0.55,
+        ease: "elastic.out(1, 0.45)",
+        overwrite: "auto",
+      });
     };
 
     el.addEventListener("pointermove", onMove);

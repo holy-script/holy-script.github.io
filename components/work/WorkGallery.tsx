@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES, type CaseStudy, type ProjectCategory } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/interactive/SpotlightCard";
@@ -84,10 +85,10 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
 
                   <Link
                     href={`/work/${sys.slug}`}
-                    className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
+                    className="group/cta tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-1.5"
                   >
                     <span>Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -101,6 +102,7 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
 
 export function WorkGallery() {
   const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
+  const shouldReduce = useReducedMotion();
 
   const visible =
     filter === "All"
@@ -112,7 +114,7 @@ export function WorkGallery() {
 
   return (
     <div className="space-y-10">
-      {/* Category Filter Strip */}
+      {/* Category Filter Strip with Sliding Spring Pill */}
       <div
         role="group"
         aria-label="Filter projects by engineering domain"
@@ -126,13 +128,21 @@ export function WorkGallery() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(cat)}
-              className={`tactile-btn font-mono-tech text-xs uppercase tracking-wider px-3.5 py-2 min-h-[38px] border transition-colors ${
+              className={`relative font-mono-tech text-xs uppercase tracking-wider px-3.5 py-2 min-h-[38px] border transition-colors ${
                 active
-                  ? "border-[var(--flame)] bg-[var(--flame)] text-[var(--on-flame)] font-bold"
+                  ? "border-[var(--flame)] text-[var(--on-flame)] font-bold"
                   : "border-[var(--grid)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--border-strong)]"
               }`}
             >
-              {cat}
+              {active && (
+                <motion.span
+                  layoutId={shouldReduce ? undefined : "work-filter-pill"}
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[var(--flame)]"
+                />
+              )}
+              <span className="relative z-10">{cat}</span>
             </button>
           );
         })}

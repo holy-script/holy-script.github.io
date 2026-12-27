@@ -126,16 +126,16 @@ export default function HomePage() {
 
             {/* Hero CTAs */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <MagneticButton strength={4}>
+              <MagneticButton strength={9}>
                 <Link
                   href="/work"
-                  className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-5 py-3 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
+                  className="group tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-5 py-3 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-2"
                 >
                   <span>View Selected Work</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </MagneticButton>
-              <MagneticButton strength={3}>
+              <MagneticButton strength={7}>
                 <a
                   href={assetPath("/Palash_Johri_Resume.pdf")}
                   download="Palash_Johri_Resume.pdf"

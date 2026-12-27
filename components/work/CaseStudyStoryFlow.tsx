@@ -156,7 +156,7 @@ export function CaseStudyStoryFlow({
       </div>
 
       {/* Right: Sticky Scroll-Linked Interactive Architecture Diagram */}
-      <div className="lg:col-span-7 lg:sticky lg:top-20 max-h-[calc(100svh-96px)] overflow-y-auto no-scrollbar">
+      <div className="lg:col-span-7 lg:sticky lg:top-24 max-h-[calc(100svh-112px)] overflow-y-auto no-scrollbar">
         <ArchitectureDiagram
           nodes={nodes}
           edges={edges}
