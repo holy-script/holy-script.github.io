@@ -8,7 +8,7 @@ import { BloomAccent } from "@/components/bloom/BloomAccent";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print relative w-full border-t border-[var(--grid)] bg-[var(--inset)] mt-12">
+    <footer className="no-print relative overflow-hidden w-full border-t border-[var(--grid)] bg-[var(--inset)] mt-12">
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 relative">
         <BloomAccent slot="footer" />
 
@@ -50,7 +50,7 @@ export function SiteFooter() {
             </Link>
           </div>
 
-          <div className="md:col-span-3 flex flex-wrap md:justify-end gap-2 font-mono-tech text-[10px] uppercase tracking-wider">
+          <div className="md:col-span-3 flex flex-wrap md:justify-end gap-2 font-mono-tech text-xs uppercase tracking-wider">
             <a
               href={assetPath("/llms.txt")}
               target="_blank"
@@ -72,7 +72,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)]">
+        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--muted)]">
           <span>© 2026 PALASH JOHRI // HOLYSCRIPT.TECH</span>
           <span className="text-[var(--teal)]">{IDENTITY.location}</span>
           <span>EMBER WOOD &amp; WARM SAND</span>

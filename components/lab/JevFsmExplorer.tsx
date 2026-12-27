@@ -222,10 +222,10 @@ export function JevFsmExplorer() {
             <h2 className="font-display text-2xl text-[var(--ink)]">
               Jev FSM Boss State Gate
             </h2>
-            <p className="text-sm text-[var(--muted)] mt-1 leading-relaxed">
-              In <strong className="text-[var(--ink)]">Jev vs Human</strong> (Next.js + Phaser),
-              TypeSafe Jev only <em>picks</em> the next FSM state ID from this exact table—the
-              deterministic engine runs animations, hitboxes, and cooldowns with a rules fallback.
+            <p className="text-[15px] text-[var(--muted)] mt-1 leading-[1.6]">
+              <strong className="text-[var(--ink)]">What this does:</strong> Lets you test how a
+              fast AI decision engine picks a game boss&apos;s next move based on distance and HP,
+              while keeping all combat physics predictable and safe.
             </p>
           </div>
 

@@ -68,15 +68,18 @@ export default function AboutPage() {
               Background
             </span>
             <h2 className="font-display text-3xl text-[var(--ink)]">
-              Client delivery, full-stack architecture &amp; team leadership.
+              Working with people, leading teams calmly &amp; building out of curiosity.
             </h2>
-            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              At Chryselys, I work with global pharma teams to ship segmentation, forecasting, and
-              document-interactive AI dashboards on Next.js, FastAPI, LangGraph, and AWS Bedrock.
+            <p className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.65] max-w-[65ch]">
+              At Chryselys, I partner directly with global pharma teams to turn messy research,
+              forecasting tables, and slide decks into reliable AI dashboards on Next.js, FastAPI,
+              LangGraph, and AWS Bedrock — while mentoring engineers and keeping delivery calm and
+              predictable.
             </p>
-            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              Independently, I build agent tooling (QAgent, The Fabric MCP), shipped SaaS
-              (SmartURLink), and side-quest game &amp; hardware projects.
+            <p className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.65] max-w-[65ch]">
+              Outside client work, curiosity drives most of what I build: self-healing QA agents
+              (QAgent), personal AI workspaces (The Fabric), multi-language SaaS (SmartURLink), and
+              weekend game &amp; hardware side quests.
             </p>
           </div>
 

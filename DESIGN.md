@@ -29,11 +29,30 @@ Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh
 
 ---
 
-## 2. Locked Typography
+## 2. Locked Typography & Wave 7 Design System Primitives
 
 - **Display (`--font-display`)**: `Space Grotesk` (`600, 700`, `letter-spacing: -0.035em`)
 - **Body (`--font-body`)**: `Inter` (`400–600`)
 - **Telemetry & Metrics (`--font-mono`)**: `JetBrains Mono` (`font-variant-numeric: tabular-nums`)
+
+### 5-Step Typography Scale (minimum `12px` for readable UI labels)
+- `Display`: `text-4xl sm:text-5xl xl:text-[64px]` (`leading-[1.02]`, `tracking-[-0.035em]`)
+- `Section H2`: `text-2xl sm:text-3xl xl:text-[36px]` (`leading-[1.12]`)
+- `Card H3`: `text-lg sm:text-xl xl:text-2xl` (`leading-[1.2]`)
+- `Body`: `text-[15px] sm:text-base` (`leading-[1.6]`, `max-w-[60ch]`)
+- `Meta / Pill`: `text-xs` (`12px`, `JetBrains Mono`, `tabular-nums`)
+
+### Canonical Primitives (`components/ui/`) & Specimen Workbench (`/styleguide`)
+- `Container.tsx`: `w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14`
+- `MediaFrame.tsx`: Enforces `aspect-video` (`16:9`) + `object-contain` on `#140f0d` so `1280×720` demo videos and diagrams are never cropped.
+- `SectionHeader.tsx`: Standardized `12px` eyebrow + `SplitHeadline` H2 + optional subtitle & action link.
+- `Pill.tsx`: Standardized `12px` mono pill (`default`, `flame`, `teal`, `amber`).
+- `SurfaceCard.tsx`: Consistent border, padding (`p-5 sm:p-6`), and optional spotlight rim.
+- `/styleguide` (`app/styleguide/page.tsx`): Isolated specimen workbench (`robots: { index: false, follow: false }`, excluded from `SiteHeader` and `sitemap.xml`, reachable via direct URL or `⌘K`).
+
+### Approachable Copy Strategy
+- Plain-English problem and outcome first (founders, VPs, recruiters, curious visitors), with deep technical proof cleanly layered right underneath in case studies and interactive lab inspectors.
+- Home replaces the redundant `DIRECTORY` grid with `ThinkingNotes` (*"How I Think"* — 3 expandable 30-second notes) and `ClosingCta` (portrait, live `AvailabilityBadge`, warm invitation, and CTAs).
 
 ---
 

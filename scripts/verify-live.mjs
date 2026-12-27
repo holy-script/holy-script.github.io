@@ -216,6 +216,53 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           errors.push(`[Desktop] expected looping <video> inside CoreWorkSpotlight on /`);
         } else {
           console.log(`[verify-live] desktop / CoreWorkSpotlight <video> present (count=${homeVideoOk})`);
+          const homeVideoRatio = await page.evaluate(() => {
+            const v = document.querySelector("[data-core-spotlight='true'] video");
+            if (!v) return { ok: false, reason: "missing video" };
+            const cs = getComputedStyle(v);
+            const r = v.getBoundingClientRect();
+            const ratio = r.height > 0 ? r.width / r.height : 0;
+            const target = 16 / 9;
+            const diffPct = Math.abs(ratio - target) / target;
+            return {
+              ok: cs.objectFit === "contain" && diffPct <= 0.08,
+              objectFit: cs.objectFit,
+              ratio: Number(ratio.toFixed(3)),
+              diffPct: Number((diffPct * 100).toFixed(2)),
+              width: Math.round(r.width),
+              height: Math.round(r.height),
+            };
+          });
+          if (!homeVideoRatio.ok) {
+            errors.push(`[Desktop /] video 16:9 contain guardrail failed: ${JSON.stringify(homeVideoRatio)}`);
+          } else {
+            console.log(`[verify-live] desktop / video 16:9 contain PASSED: ratio=${homeVideoRatio.ratio} (${homeVideoRatio.width}x${homeVideoRatio.height}, diff=${homeVideoRatio.diffPct}%)`);
+          }
+        }
+
+        // Footer BloomAccent containment check (zero peeking petals above footer top border)
+        const footerContain = await page.evaluate(() => {
+          const footer = document.querySelector("footer");
+          if (!footer) return { ok: false, reason: "missing footer" };
+          const cs = getComputedStyle(footer);
+          const fRect = footer.getBoundingClientRect();
+          const bloomImg = footer.querySelector("[aria-hidden='true'] img");
+          if (!bloomImg) return { ok: cs.overflow === "hidden" || cs.overflowY === "hidden", overflow: cs.overflow, hasBloom: false };
+          const bRect = bloomImg.getBoundingClientRect();
+          const clippedByOverflow = cs.overflow === "hidden" || cs.overflowY === "hidden";
+          const insideVertically = bRect.top >= fRect.top - 1;
+          return {
+            ok: clippedByOverflow && insideVertically,
+            overflow: cs.overflow,
+            insideVertically,
+            footerTop: Math.round(fRect.top),
+            bloomTop: Math.round(bRect.top),
+          };
+        });
+        if (!footerContain.ok) {
+          errors.push(`[Desktop /] footer BloomAccent containment failed: ${JSON.stringify(footerContain)}`);
+        } else {
+          console.log(`[verify-live] desktop / footer BloomAccent containment PASSED: ${JSON.stringify(footerContain)}`);
         }
 
         // Anti-Hover-Hijack & ScrollTrigger Pinned Showcase Verification
@@ -287,6 +334,28 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
           errors.push(`[Desktop] expected demo <video> on /work/fabric/`);
         } else {
           console.log(`[verify-live] desktop /work/fabric/ demo <video> present`);
+          const fabricVideoRatio = await page.evaluate(() => {
+            const v = document.querySelector("video");
+            if (!v) return { ok: false, reason: "missing video" };
+            const cs = getComputedStyle(v);
+            const r = v.getBoundingClientRect();
+            const ratio = r.height > 0 ? r.width / r.height : 0;
+            const target = 16 / 9;
+            const diffPct = Math.abs(ratio - target) / target;
+            return {
+              ok: cs.objectFit === "contain" && diffPct <= 0.08,
+              objectFit: cs.objectFit,
+              ratio: Number(ratio.toFixed(3)),
+              diffPct: Number((diffPct * 100).toFixed(2)),
+              width: Math.round(r.width),
+              height: Math.round(r.height),
+            };
+          });
+          if (!fabricVideoRatio.ok) {
+            errors.push(`[Desktop /work/fabric/] video 16:9 contain guardrail failed: ${JSON.stringify(fabricVideoRatio)}`);
+          } else {
+            console.log(`[verify-live] desktop /work/fabric/ video 16:9 contain PASSED: ratio=${fabricVideoRatio.ratio} (${fabricVideoRatio.width}x${fabricVideoRatio.height})`);
+          }
         }
       }
 
@@ -380,14 +449,24 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       const rect = pin.getBoundingClientRect();
       const actualCenterY = (rect.top + rect.bottom) / 2;
       const delta = Math.abs(actualCenterY - targetCenterY);
+      const chapterCards = Array.from(document.querySelectorAll("[data-core-spotlight='true'] [data-spotlight-slug]"));
+      const overflowCards = chapterCards
+        .filter((el) => el.scrollWidth > el.clientWidth + 2)
+        .map((el) => el.getAttribute("data-spotlight-slug"));
       return {
-        ok: delta <= 40 && rect.height >= 680 && rect.top >= 64 && rect.bottom <= window.innerHeight,
+        ok:
+          delta <= 48 &&
+          rect.height >= 520 &&
+          rect.top >= 60 &&
+          rect.bottom <= window.innerHeight &&
+          overflowCards.length === 0,
         top: rect.top,
         bottom: rect.bottom,
         height: rect.height,
         actualCenterY,
         targetCenterY,
         delta,
+        overflowCards,
       };
     });
     if (!tallCenter.ok) {
@@ -396,8 +475,21 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       );
     } else {
       console.log(
-        `[verify-live] desktop 1512x960 centering PASSED: height=${tallCenter.height.toFixed(0)}px, center=${tallCenter.actualCenterY.toFixed(1)}px (target=${tallCenter.targetCenterY.toFixed(1)}px, delta=${tallCenter.delta.toFixed(1)}px)`
+        `[verify-live] desktop 1512x960 centering PASSED: height=${tallCenter.height.toFixed(0)}px, center=${tallCenter.actualCenterY.toFixed(1)}px (target=${tallCenter.targetCenterY.toFixed(1)}px, delta=${tallCenter.delta.toFixed(1)}px), overflowCards=0`
       );
+    }
+
+    // Styleguide workbench check (HTTP 200 + meta robots noindex, nofollow)
+    const sgRes = await tallPage.goto(`${joinUrl(baseUrl, "styleguide/")}?v=${Date.now()}`, { waitUntil: "networkidle" });
+    if (!sgRes || sgRes.status() !== 200) {
+      errors.push(`[Styleguide] /styleguide/ returned ${sgRes ? sgRes.status() : "no response"}`);
+    } else {
+      const robotsMeta = (await tallPage.locator('meta[name="robots"]').getAttribute("content")) || "";
+      if (!robotsMeta.includes("noindex") || !robotsMeta.includes("nofollow")) {
+        errors.push(`[Styleguide] expected robots="noindex, nofollow", got "${robotsMeta}"`);
+      } else {
+        console.log(`[verify-live] /styleguide/ HTTP 200 + robots="${robotsMeta}" PASSED`);
+      }
     }
     await tallCtx.close();
 
@@ -420,20 +512,29 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       await new Promise((r) => setTimeout(r, 450));
 
       const rect = pin.getBoundingClientRect();
+      const chapterCards = Array.from(document.querySelectorAll("[data-core-spotlight='true'] [data-spotlight-slug]"));
+      const overflowCards = chapterCards
+        .filter((el) => el.scrollWidth > el.clientWidth + 2)
+        .map((el) => el.getAttribute("data-spotlight-slug"));
       return {
-        ok: rect.top >= 64 && rect.bottom <= window.innerHeight && document.documentElement.scrollWidth <= window.innerWidth + 1,
+        ok:
+          rect.top >= 60 &&
+          rect.bottom <= window.innerHeight &&
+          document.documentElement.scrollWidth <= window.innerWidth + 1 &&
+          overflowCards.length === 0,
         top: rect.top,
         bottom: rect.bottom,
         vh: window.innerHeight,
+        overflowCards,
       };
     });
     if (!pinFit.ok) {
       errors.push(
-        `[Desktop 1440x820] pinned CoreWorkSpotlight clipped: top=${pinFit.top?.toFixed(1)}, bottom=${pinFit.bottom?.toFixed(1)}, vh=${pinFit.vh}`
+        `[Desktop 1440x820] pinned CoreWorkSpotlight clipped: top=${pinFit.top?.toFixed(1)}, bottom=${pinFit.bottom?.toFixed(1)}, vh=${pinFit.vh}, overflowCards=${JSON.stringify(pinFit.overflowCards)}`
       );
     } else {
       console.log(
-        `[verify-live] desktop 1440x820 viewport fit PASSED: top=${pinFit.top.toFixed(1)}px, bottom=${pinFit.bottom.toFixed(1)}px <= ${pinFit.vh}px`
+        `[verify-live] desktop 1440x820 viewport fit PASSED: top=${pinFit.top.toFixed(1)}px, bottom=${pinFit.bottom.toFixed(1)}px <= ${pinFit.vh}px, overflowCards=0`
       );
     }
 

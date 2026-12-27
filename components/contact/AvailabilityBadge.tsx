@@ -89,7 +89,7 @@ export function AvailabilityBadge() {
       className="inline-flex items-center gap-2 px-2.5 py-1 border border-[var(--grid)] bg-[var(--inset)] self-start"
     >
       <span className={`w-2 h-2 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
-      <span className={`font-mono-tech text-[10px] sm:text-[11px] font-semibold tracking-wide ${textClass}`}>
+      <span className={`font-mono-tech text-xs font-semibold tracking-wide ${textClass}`}>
         {state.label}
       </span>
     </div>

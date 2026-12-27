@@ -57,7 +57,7 @@ export const IDENTITY = {
   devpostUrl: "https://devpost.com/holy-script",
   roleTitle: "Full-Stack & Agentic AI Engineer",
   heroSubline:
-    "Client delivery, full-stack engineering, and team leadership — from scoping to production.",
+    "I partner with enterprise and startup teams to design, build, and ship reliable AI products — from first conversation to production.",
 };
 
 export const CORE_STACK = [
@@ -241,16 +241,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: "Enterprise AI Delivery",
     title: "Enterprise Pharma AI Platforms",
     tagline:
-      "Production segmentation, trend forecasting, and document-interactive AI chat dashboards on AWS Bedrock.",
+      "Turning complex pharma research and forecasts into cited answers.",
     badge: "Chryselys · Enterprise",
     timeframe: "Aug 2025 – Present",
     featured: true,
     contextClient: "Global pharmaceutical clients (anonymized), Chryselys",
     myRole: "Associate — Technical Lead & Client-Facing Engineer",
     coreConstraint: "Enterprise security, auditability & stakeholder trust across regulated data",
-    verifiedOutcome: "Shipped multi-module AI analytics & chat dashboards; mentoring & interviewing engineers",
+    verifiedOutcome: "3 core AI modules shipped in production",
     summary:
-      "Leading cross-functional teams delivering enterprise pharmaceutical AI platforms — covering customer segmentation, trend forecasting, and document-interactive AI chat dashboards using Next.js, TypeScript, FastAPI, LangGraph, AWS S3, and AWS Bedrock.",
+      "Helped commercial and analytics teams move from static slide decks to a secure, citation-backed AI workspace covering segmentation, trend forecasting, and document Q&A.",
     problem:
       "Enterprise analytics teams relied on static slide decks and slow manual queries across fragmented documents, forecasting tables, and segmentation reports.",
     architectureSummary:
@@ -354,16 +354,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: "Self-Healing QA Agent",
     title: "QAgent",
     tagline:
-      "Self-healing E2E browser QA agent pairing ~300ms DOM targeting with AWS Bedrock Claude Sonnet 4 recovery.",
+      "Automated web testing that repairs itself when UI changes.",
     badge: "~300ms Fast Path · Replayable",
     timeframe: "2025 – Present",
     featured: true,
     contextClient: "Open-source & internal QA automation engineering",
     myRole: "Creator & Lead Architect",
     coreConstraint: "Brittle selectors & slow, expensive pure-vision browser agent loops",
-    verifiedOutcome: "~300ms step targeting, Fernet credential isolation & deterministic CI tape replay",
+    verifiedOutcome: "Fast ~300ms actions with zero leaked secrets",
     summary:
-      "Self-healing E2E browser QA agent pairing ~300ms DOM targeting (TypeSafe AI Jev) with AWS Bedrock Claude Sonnet 4 recovery, encrypted credential masking (Fernet), Axe accessibility audits, and deterministic CI tape replay.",
+      "Traditional browser tests break on routine edits. QAgent pairs a fast local decision engine (~300ms) with Claude Sonnet 4 recovery so tests self-heal and replay reliably.",
     problem:
       "Brittle CSS selectors break on routine UI edits, while pure multimodal LLM browser loops are slow, costly, and risk leaking credentials into traces.",
     architectureSummary:
@@ -467,16 +467,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: "Production Client SaaS",
     title: "SmartURLink",
     tagline:
-      "Commercial 5-language link-management SaaS built and shipped end-to-end with Stripe and Supabase RLS.",
+      "A 5-language link analytics SaaS built from idea to paying users.",
     badge: "5 Locales · Stripe + RLS",
     timeframe: "May 2025 – Aug 2025",
     featured: true,
     contextClient: "International commercial client (URLINK)",
     myRole: "Full-Stack Developer (End-to-End Ownership)",
     coreConstraint: "European multi-locale launch, strict tenant isolation & 3DS subscription billing",
-    verifiedOutcome: "Live in production at smarturlink.com across 5 languages with recurring Stripe billing",
+    verifiedOutcome: "Live at smarturlink.com across 5 locales",
     summary:
-      "Commercial 5-language link-management and analytics SaaS built and shipped end-to-end for an international client using Next.js, TypeScript, Supabase Row-Level Security, and idempotent Stripe webhook billing.",
+      "End-to-end commercial SaaS delivery featuring multi-language UX, recurring Stripe subscription billing, and strict database-enforced workspace isolation.",
     problem:
       "The client needed a commercial, multi-locale platform ready for European recurring billing, workspace isolation, and fast redirects.",
     architectureSummary:
@@ -581,16 +581,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     tag: "MCP Server & Workflow Hub",
     title: "The Fabric",
     tagline:
-      "13-tool MCP server and AI workflow hub unifying Firestore memory, Notion, Calendar, Telegram, and 3,843+ docs.",
+      "A personal AI workspace uniting notes, calendar, and 13 live tools.",
     badge: "419+ Tests · 13 MCP Tools",
     timeframe: "2024 – Present",
     featured: true,
     contextClient: "Personal production agent infrastructure",
     myRole: "Creator & Full-Stack Engineer",
     coreConstraint: "Fragmented personal knowledge, calendars, and agent tools with no shared memory",
-    verifiedOutcome: "419+ passing tests, 13 callable MCP tools & 3,843+ indexed knowledge nodes",
+    verifiedOutcome: "419+ automated tests · 3,843+ indexed notes",
     summary:
-      "A 13-tool Model Context Protocol (MCP) server and AI workflow hub unifying Firestore working memory, Notion, Calendar, Telegram, and a 3,843+ node knowledge base — backed by 419+ passing automated tests.",
+      "Gives AI assistants reliable context across daily tools — notes, calendar, Notion, and Telegram — instead of living in disconnected silos.",
     problem:
       "Notes, calendars, tasks, and coding agents lived in disconnected silos with no shared context or typed tool interface.",
     architectureSummary:

@@ -8,21 +8,20 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger);
 
 const ROW_ONE = [
-  "AGENTIC AI",
-  "LANGGRAPH",
-  "AWS BEDROCK",
-  "MCP TOOLS",
-  "NEXT.JS",
-  "FASTAPI",
+  "SHIPPING AI PRODUCTS",
+  "CLIENT DELIVERY",
+  "LEADING TEAMS",
+  "FULL-STACK SYSTEMS",
+  "ZERO-TO-ONE BUILDS",
 ];
 
 const ROW_TWO = [
-  "CLIENT DELIVERY",
-  "PLAYWRIGHT",
+  "NEXT.JS",
   "TYPESCRIPT",
-  "POSTGRESQL",
-  "SYSTEM DESIGN",
-  "SHIPPED SAAS",
+  "FASTAPI",
+  "LANGGRAPH",
+  "AWS BEDROCK",
+  "MCP",
 ];
 
 const REPEAT_ONE = [...ROW_ONE, ...ROW_ONE, ...ROW_ONE];
@@ -80,7 +79,7 @@ export function KineticKeywordBand() {
       ref={wrapRef}
       data-kinetic-band="true"
       aria-hidden="true"
-      className="w-full border-y border-[var(--grid)] bg-[var(--bg)] py-5 space-y-2 overflow-hidden select-none"
+      className="w-full border-y border-[var(--grid)] bg-[var(--bg)] py-6 space-y-2.5 overflow-hidden select-none"
     >
       {/* Row 1: drifts left */}
       <div
@@ -92,10 +91,10 @@ export function KineticKeywordBand() {
             key={`r1-${word}-${idx}`}
             className="inline-flex items-center gap-7 font-display font-bold text-2xl sm:text-3xl xl:text-4xl uppercase tracking-[-0.02em]"
           >
-            <span className={idx % 2 === 0 ? "text-[var(--ink)]/22" : "kinetic-stroke"}>
+            <span className={idx % 2 === 0 ? "text-[var(--ink)]/20" : "kinetic-stroke"}>
               {word}
             </span>
-            <span className="w-2 h-2 bg-[var(--flame)]/60 inline-block rotate-45" />
+            <span className="w-2 h-2 bg-[var(--flame)]/50 inline-block rotate-45" />
           </span>
         ))}
       </div>
@@ -110,10 +109,10 @@ export function KineticKeywordBand() {
             key={`r2-${word}-${idx}`}
             className="inline-flex items-center gap-7 font-display font-bold text-2xl sm:text-3xl xl:text-4xl uppercase tracking-[-0.02em]"
           >
-            <span className={idx % 2 === 1 ? "text-[var(--ink)]/20" : "kinetic-stroke"}>
+            <span className={idx % 2 === 1 ? "text-[var(--ink)]/18" : "kinetic-stroke"}>
               {word}
             </span>
-            <span className="w-2 h-2 bg-[var(--amber)]/55 inline-block rotate-45" />
+            <span className="w-2 h-2 bg-[var(--amber)]/45 inline-block rotate-45" />
           </span>
         ))}
       </div>

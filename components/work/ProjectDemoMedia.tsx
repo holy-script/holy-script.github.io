@@ -8,19 +8,20 @@ import { DEMO_MEDIA } from "@/data/demo-media";
 import { assetPath } from "@/lib/assets";
 import type { CaseStudy } from "@/data/portfolio";
 import { WorkCardVisual } from "@/components/work/WorkCardVisual";
+import { MediaFrame } from "@/components/ui/MediaFrame";
 
 interface ProjectDemoMediaProps {
   slug: CaseStudy["slug"];
   tall?: boolean;
   active?: boolean;
-  heightClassName?: string;
+  className?: string;
 }
 
 export function ProjectDemoMedia({
   slug,
   tall = false,
   active = true,
-  heightClassName,
+  className = "",
 }: ProjectDemoMediaProps) {
   const entry = DEMO_MEDIA[slug];
   const shouldReduce = useReducedMotion();
@@ -45,20 +46,16 @@ export function ProjectDemoMedia({
     );
   }
 
-  const heightClass = heightClassName ?? (tall ? "aspect-[16/9] max-h-[420px]" : "h-36");
-
   if (shouldReduce) {
     return (
-      <div
-        className={`relative w-full border-b border-[var(--grid)] bg-[var(--bg)] overflow-hidden ${heightClass}`}
-      >
+      <MediaFrame className={className}>
         <img
           src={assetPath(entry.posterSrc)}
           alt={`${slug} demo preview`}
           loading="lazy"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-[#140f0d]"
         />
-      </div>
+      </MediaFrame>
     );
   }
 
@@ -77,30 +74,32 @@ export function ProjectDemoMedia({
   };
 
   return (
-    <div
-      data-demo-media={slug}
-      data-active={active ? "true" : "false"}
-      className={`relative w-full border-b border-[var(--grid)] bg-[var(--bg)] overflow-hidden ${heightClass}`}
-    >
-      <video
-        ref={videoRef}
-        src={assetPath(entry.videoSrc)}
-        poster={assetPath(entry.posterSrc)}
-        playsInline
-        muted
-        loop
-        autoPlay={active}
-        preload="metadata"
-        className="w-full h-full object-cover"
-      />
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={isPlaying ? "Pause demo video" : "Play demo video"}
-        className="absolute bottom-2.5 right-2.5 p-2 min-w-[32px] min-h-[32px] border border-[var(--border-strong)] bg-[rgba(20,15,13,0.82)] text-[#f8f2ec] flex items-center justify-center hover:border-[var(--flame)] transition-colors"
+    <MediaFrame className={className}>
+      <div
+        data-demo-media={slug}
+        data-active={active ? "true" : "false"}
+        className="relative w-full h-full bg-[#140f0d]"
       >
-        {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-      </button>
-    </div>
+        <video
+          ref={videoRef}
+          src={assetPath(entry.videoSrc)}
+          poster={assetPath(entry.posterSrc)}
+          playsInline
+          muted
+          loop
+          autoPlay={active}
+          preload="metadata"
+          className="w-full h-full object-contain bg-[#140f0d]"
+        />
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={isPlaying ? "Pause demo video" : "Play demo video"}
+          className="absolute bottom-2.5 right-2.5 p-2 min-w-[34px] min-h-[34px] border border-[var(--border-strong)] bg-[rgba(20,15,13,0.86)] text-[#f8f2ec] flex items-center justify-center hover:border-[var(--flame)] transition-colors"
+        >
+          {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+        </button>
+      </div>
+    </MediaFrame>
   );
 }

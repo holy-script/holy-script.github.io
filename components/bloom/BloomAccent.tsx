@@ -15,7 +15,7 @@ const SLOT_DEFAULT_POS: Record<BloomSlotId, string> = {
   hero: "w-16 sm:w-28 md:w-36 lg:w-40 -top-5 -right-1 sm:-top-8 sm:-right-4 md:-top-9 md:-right-6",
   work: "w-16 sm:w-24 md:w-32 -top-4 -right-1 sm:-top-6 sm:-right-4",
   about: "w-16 sm:w-24 md:w-32 -top-4 -right-1 sm:-top-6 sm:-right-5",
-  footer: "hidden sm:block w-24 md:w-32 -top-8 -right-2 md:-right-5",
+  footer: "hidden sm:block w-24 md:w-28 top-3 right-0 md:right-2",
 };
 
 /**

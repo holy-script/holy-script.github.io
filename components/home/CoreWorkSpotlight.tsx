@@ -212,14 +212,32 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
       data-core-spotlight="true"
       data-active-slug={activeSystem.slug}
     >
-      {/* Desktop Vertically Centered Pinned Showcase (balanced top/bottom, zero cutoff, zero mid-wipe half-states) */}
+      {/* Desktop Vertically Centered Pinned Showcase (balanced top/bottom, zero cutoff, zero truncation, 16:9 uncropped video) */}
       <div
         ref={pinRef}
         data-spotlight-pin="true"
-        className="hidden lg:grid lg:grid-cols-12 gap-4 xl:gap-6 items-stretch lg:h-[min(calc(100svh-112px),760px)]"
+        className="hidden lg:grid lg:grid-cols-12 gap-4 xl:gap-6 items-stretch lg:h-auto lg:max-h-[calc(100svh-96px)]"
       >
         {/* Left: Pre-mounted Stacked Stages (zero remounting, pure one-shot state transitions) */}
-        <div className="lg:col-span-6 xl:col-span-7 relative border border-[var(--grid)] bg-[var(--surface)] overflow-hidden h-full min-h-0">
+        <div className="lg:col-span-6 xl:col-span-7 relative border border-[var(--grid)] bg-[var(--surface)] overflow-hidden min-h-0">
+          {/* Invisible sizing spacer matching the active 16:9 stage so grid height is natural with zero vertical void */}
+          <div aria-hidden="true" className="invisible pointer-events-none flex flex-col">
+            <div className="w-full aspect-video" />
+            <div className="p-5 xl:p-6 space-y-3">
+              <div className="h-6 pb-2.5 border-b border-[var(--grid)]" />
+              <div className="space-y-1.5">
+                <div className="h-8" />
+                <div className="h-12" />
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="h-14" />
+                <div className="h-14" />
+                <div className="h-14" />
+              </div>
+            </div>
+            <div className="px-5 xl:px-6 py-3.5 border-t border-[var(--grid)] h-[60px]" />
+          </div>
+
           {systems.map((sys, idx) => {
             const isActive = idx === safeIndex;
             return (
@@ -230,64 +248,59 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                 }}
                 data-stage-slug={sys.slug}
                 aria-hidden={!isActive}
-                className="absolute inset-0 bg-[var(--surface)] flex flex-col justify-between overflow-hidden will-change-transform"
+                className="absolute inset-0 bg-[var(--surface)] flex flex-col overflow-hidden will-change-transform"
                 style={{
                   zIndex: isActive ? 10 : 1,
                   opacity: isActive ? 1 : 0,
                   pointerEvents: isActive ? "auto" : "none",
                 }}
               >
-                <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
-                  <ProjectDemoMedia
-                    slug={sys.slug}
-                    active={isActive}
-                    heightClassName="h-[205px] xl:h-[275px] 2xl:h-[330px] shrink-0"
-                  />
-                  <div className="p-4 xl:p-5 space-y-3 flex-1 min-h-0 overflow-hidden">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
-                      <span className="font-mono-tech text-[11px] font-semibold text-[var(--flame)]">
-                        {sys.code}{" "}
-                        <span className="text-[var(--muted)] font-normal">· {sys.category}</span>
-                      </span>
-                      <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
-                        {sys.badge}
-                      </span>
-                    </div>
+                <ProjectDemoMedia slug={sys.slug} active={isActive} />
 
-                    <div className="space-y-1">
-                      <h3 className="font-display text-2xl xl:text-[26px] leading-tight text-[var(--ink)]">
-                        {sys.title}
-                      </h3>
-                      <p className="text-xs xl:text-sm text-[var(--muted)] leading-relaxed line-clamp-2">
-                        {sys.summary}
-                      </p>
-                    </div>
+                <div className="p-5 xl:p-6 space-y-3 flex-1 min-h-0 overflow-hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--grid)]">
+                    <span className="font-mono-tech text-xs font-semibold text-[var(--flame)]">
+                      {sys.code}{" "}
+                      <span className="text-[var(--muted)] font-normal">· {sys.category}</span>
+                    </span>
+                    <span className="font-mono-tech text-xs tracking-wide px-2.5 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
+                      {sys.badge}
+                    </span>
+                  </div>
 
-                    <div className="grid grid-cols-3 gap-2 pt-0.5">
-                      {sys.kpis.slice(0, 3).map((kpi) => (
-                        <div
-                          key={kpi.id}
-                          className="border border-[var(--grid)] bg-[var(--inset)] p-2"
-                        >
-                          <div className="font-mono-tech text-[9px] uppercase tracking-wider text-[var(--muted)] truncate">
-                            {kpi.label}
-                          </div>
-                          <div className="font-mono-tech text-xs font-bold text-[var(--teal)] mt-0.5 truncate">
-                            {kpi.valueText}
-                          </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl xl:text-2xl leading-[1.2] text-[var(--ink)]">
+                      {sys.title}
+                    </h3>
+                    <p className="text-[15px] text-[var(--muted)] leading-[1.55]">
+                      {sys.summary}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 pt-0.5">
+                    {sys.kpis.slice(0, 3).map((kpi) => (
+                      <div
+                        key={kpi.id}
+                        className="border border-[var(--grid)] bg-[var(--inset)] px-2.5 py-2"
+                      >
+                        <div className="font-mono-tech text-xs text-[var(--muted)] leading-tight">
+                          {kpi.label}
                         </div>
-                      ))}
-                    </div>
+                        <div className="font-mono-tech text-xs font-bold text-[var(--teal)] mt-0.5 leading-tight">
+                          {kpi.valueText}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Pinned Bottom Stack + CTA Bar (always 100% visible) */}
-                <div className="shrink-0 px-4 xl:px-5 py-3 border-t border-[var(--grid)] flex flex-wrap items-center justify-between gap-2.5 bg-[var(--surface)]">
+                {/* Natural Bottom Stack + CTA Bar */}
+                <div className="shrink-0 px-5 xl:px-6 py-3 border-t border-[var(--grid)] flex flex-wrap items-center justify-between gap-2.5 bg-[var(--surface)]">
                   <div className="flex flex-wrap gap-1.5">
-                    {sys.stack.slice(0, 5).map((tech) => (
+                    {sys.stack.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono-tech text-[10px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
+                        className="font-mono-tech text-xs px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
                       >
                         {tech}
                       </span>
@@ -296,7 +309,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
 
                   <Link
                     href={`/work/${sys.slug}`}
-                    className="group tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-4 py-2 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-1.5 shrink-0"
+                    className="group tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-1.5 shrink-0"
                   >
                     <span>Case Study</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
@@ -307,11 +320,11 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
           })}
         </div>
 
-        {/* Right: Progress Rail + Clickable Chapter Tabs & Compact Rows */}
-        <div className="lg:col-span-6 xl:col-span-5 flex gap-3.5 h-full min-h-0 min-w-0 overflow-hidden">
+        {/* Right: Progress Rail + Clickable Chapter Tabs & Breathable Zero-Truncation Rows */}
+        <div className="lg:col-span-6 xl:col-span-5 flex gap-3.5 min-h-0 min-w-0">
           {/* Vertical Scrubbed Progress Rail (01 / 04) */}
           <div className="hidden xl:flex flex-col items-center justify-between py-1 shrink-0 w-8">
-            <span className="font-mono-tech text-[10px] font-bold text-[var(--flame)]">
+            <span className="font-mono-tech text-xs font-bold text-[var(--flame)]">
               {String(safeIndex + 1).padStart(2, "0")}
             </span>
             <div className="relative flex-1 w-[2px] my-3 bg-[var(--grid)] overflow-hidden">
@@ -321,12 +334,12 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                 style={{ transform: `scaleY(${progressRatio})` }}
               />
             </div>
-            <span className="font-mono-tech text-[10px] text-[var(--muted)]">
+            <span className="font-mono-tech text-xs text-[var(--muted)]">
               {String(systems.length).padStart(2, "0")}
             </span>
           </div>
 
-          <div className="flex-1 min-w-0 flex flex-col gap-2.5 h-full min-h-0">
+          <div className="flex-1 min-w-0 flex flex-col gap-2.5 min-h-0">
             {/* Numbered Chapter Tabs with Sliding Spring Pill */}
             <div
               className="shrink-0 w-full min-w-0 grid grid-cols-4 gap-1 border border-[var(--grid)] bg-[var(--surface)] p-1"
@@ -342,7 +355,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectChapter(idx)}
-                    className={`relative font-mono-tech text-[11px] py-1 min-h-[30px] border border-transparent transition-colors ${
+                    className={`relative font-mono-tech text-xs py-1.5 min-h-[34px] border border-transparent transition-colors ${
                       active
                         ? "text-[var(--flame)] font-bold"
                         : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--inset)]"
@@ -362,8 +375,8 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
               })}
             </div>
 
-            {/* Compact Chapter Rows (Click-only — hover NEVER hijacks!) */}
-            <div className="flex-1 min-h-0 min-w-0 flex flex-col gap-2">
+            {/* Breathable Chapter Rows (Click-only — hover NEVER hijacks, ZERO truncation!) */}
+            <div className="flex-1 min-h-0 min-w-0 flex flex-col gap-2.5">
               {systems.map((sys, idx) => {
                 const active = idx === safeIndex;
                 return (
@@ -380,40 +393,40 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                         handleSelectChapter(idx);
                       }
                     }}
-                    className={`cursor-pointer border px-4 py-2.5 xl:py-3 min-h-0 min-w-0 flex-1 flex flex-col justify-between gap-1.5 transition-colors duration-200 overflow-hidden ${
+                    className={`cursor-pointer border p-4 xl:p-4.5 min-w-0 flex-1 flex flex-col justify-between gap-2 transition-colors duration-200 ${
                       active
                         ? "border-[var(--flame)] bg-[var(--elevated)]"
                         : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--border-strong)]"
                     }`}
                   >
-                    <div className="space-y-0.5 min-h-0 min-w-0">
-                      <div className="flex items-center justify-between gap-2 min-w-0">
-                        <span className="font-mono-tech text-[10px] font-bold text-[var(--flame)] truncate">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+                        <span className="font-mono-tech text-xs font-bold text-[var(--flame)]">
                           {sys.code} · {sys.category}
                         </span>
-                        <span className="font-mono-tech text-[10px] text-[var(--muted)] shrink-0">
+                        <span className="font-mono-tech text-xs text-[var(--muted)] shrink-0">
                           {sys.timeframe}
                         </span>
                       </div>
-                      <h3 className="font-display text-lg xl:text-xl leading-snug text-[var(--ink)] truncate">
+                      <h3 className="font-display text-lg xl:text-xl leading-[1.2] text-[var(--ink)]">
                         {sys.title}
                       </h3>
-                      <p className="text-xs text-[var(--muted)] leading-snug line-clamp-1">
+                      <p className="text-[14px] text-[var(--muted)] leading-[1.45]">
                         {sys.tagline}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--grid)] min-w-0">
-                      <span className="font-mono-tech text-[10px] xl:text-[11px] text-[var(--teal)] truncate min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--grid)] min-w-0">
+                      <span className="font-mono-tech text-xs text-[var(--teal)]">
                         {sys.verifiedOutcome}
                       </span>
                       <Link
                         href={`/work/${sys.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="group font-mono-tech text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)] hover:text-[var(--flame)] inline-flex items-center gap-1 shrink-0"
+                        className="group font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--ink)] hover:text-[var(--flame)] inline-flex items-center gap-1 shrink-0"
                       >
                         <span>Open</span>
-                        <ArrowUpRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -432,15 +445,15 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
               <ProjectDemoMedia slug={sys.slug} />
               <div className="p-5 flex flex-col gap-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--grid)]">
-                  <span className="font-mono-tech text-[11px] font-semibold text-[var(--flame)]">
+                  <span className="font-mono-tech text-xs font-semibold text-[var(--flame)]">
                     {sys.code} · {sys.category}
                   </span>
-                  <span className="font-mono-tech text-[10px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
+                  <span className="font-mono-tech text-xs px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
                     {sys.badge}
                   </span>
                 </div>
                 <h3 className="font-display text-2xl text-[var(--ink)]">{sys.title}</h3>
-                <p className="text-sm text-[var(--muted)] leading-relaxed">{sys.tagline}</p>
+                <p className="text-[15px] text-[var(--muted)] leading-[1.55]">{sys.tagline}</p>
               </div>
             </div>
 
@@ -449,7 +462,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                 {sys.stack.slice(0, 3).map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono-tech text-[10px] px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
+                    className="font-mono-tech text-xs px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--ink)]"
                   >
                     {tech}
                   </span>
@@ -457,7 +470,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
               </div>
               <Link
                 href={`/work/${sys.slug}`}
-                className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--border-strong)] bg-[var(--inset)] text-[var(--ink)] inline-flex items-center gap-1 shrink-0"
+                className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-3 py-1.5 min-h-[36px] border border-[var(--border-strong)] bg-[var(--inset)] text-[var(--ink)] inline-flex items-center gap-1 shrink-0"
               >
                 <span>Case Study</span>
                 <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />

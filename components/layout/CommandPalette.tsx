@@ -89,6 +89,7 @@ export function CommandPalette() {
       { id: "nav-about", group: "Navigate", label: "About — Profile & Principles", hint: "/about", keywords: "about bio portrait now", run: () => { router.push("/about"); closePalette(); } },
       { id: "nav-resume", group: "Navigate", label: "Resume — Single-Source Dossier", hint: "/resume", keywords: "resume cv ats pdf", run: () => { router.push("/resume"); closePalette(); } },
       { id: "nav-contact", group: "Navigate", label: "Contact — Direct Transmission & QR", hint: "/contact", keywords: "contact email qr barcode", run: () => { router.push("/contact"); closePalette(); } },
+      { id: "nav-styleguide", group: "Navigate", label: "Styleguide — Design System Workbench", hint: "/styleguide", keywords: "styleguide design system ui primitives specimens dev", run: () => { router.push("/styleguide"); closePalette(); } },
     ];
 
     const caseItems: CommandItem[] = CASE_STUDIES.map((cs) => ({

@@ -103,10 +103,10 @@ export function QAgentPipelineCard() {
             <h3 className="font-display text-2xl text-[var(--ink)]">
               Self-Healing Browser QA State Machine
             </h3>
-            <p className="text-sm text-[var(--muted)] mt-1 max-w-2xl leading-relaxed">
-              Click any stage in the real <strong className="text-[var(--ink)]">QAgent</strong> LangGraph
-              loop to inspect how fast-path targeting (~300ms Jev), Bedrock Claude Sonnet 4 recovery,
-              Fernet masking, and deterministic tape replay fit together.
+            <p className="text-[15px] text-[var(--muted)] mt-1 max-w-2xl leading-[1.6]">
+              <strong className="text-[var(--ink)]">What this does:</strong> Instead of breaking on
+              tiny UI changes, QAgent watches a web app step by step and recovers automatically.
+              Click any of the 7 stages below to inspect the loop.
             </p>
           </div>
           <a
