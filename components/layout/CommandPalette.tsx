@@ -149,7 +149,7 @@ export function CommandPalette() {
       {
         id: "act-pdf",
         group: "Action",
-        label: "Download 1-Page ATS Resume PDF",
+        label: "Download Resume PDF",
         hint: "PDF",
         keywords: "download pdf resume ats",
         run: () => {

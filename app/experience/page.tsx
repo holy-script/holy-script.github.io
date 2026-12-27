@@ -44,7 +44,7 @@ export default function ExperiencePage() {
             className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2.5 min-h-[40px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>1-Page PDF</span>
+            <span>Resume PDF</span>
           </a>
         </div>
       </header>

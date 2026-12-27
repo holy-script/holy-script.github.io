@@ -42,9 +42,9 @@ export function ThinkingNotes() {
   return (
     <div data-thinking-notes="true" className="space-y-6">
       <SectionHeader
-        eyebrow="How I Think"
-        title="Three 30-Second Notes"
-        subtitle="A quick look at how I approach product engineering, clients, and craft."
+        eyebrow="How I Work"
+        title="Engineering Principles"
+        subtitle="A few ideas that shape how I work with clients, teams, and products."
         tone="amber"
         scrollTriggered
       />
@@ -87,8 +87,8 @@ export function ThinkingNotes() {
                   <p className="text-[15px] sm:text-base text-[var(--ink)]/90 leading-[1.65] max-w-[68ch] pt-3">
                     {note.body}
                   </p>
-                  <p className="font-mono-tech text-xs text-[var(--teal)]">
-                    Takeaway: {note.takeaway}
+                  <p className="border-l-2 border-[var(--teal)]/60 pl-3 text-sm font-medium text-[var(--teal)]">
+                    {note.takeaway}
                   </p>
                 </div>
               )}

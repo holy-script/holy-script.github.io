@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const TILES = [
   {
     href: assetPath("/Palash_Johri_Resume.pdf"),
-    label: "1-Page Resume PDF",
+    label: "Resume PDF",
     sub: "Direct ATS download",
     icon: Download,
     external: false,

@@ -87,7 +87,7 @@ export function ResumeView() {
               className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span>Download 1-Page PDF</span>
+              <span>Download Resume</span>
             </a>
           </MagneticButton>
 

@@ -136,7 +136,7 @@ export function HolyScriptBarcode({
           className="tactile-btn font-mono-tech text-[10px] font-bold uppercase tracking-wider px-3 py-2 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
         >
           <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-          <span>1P PDF</span>
+          <span>Resume PDF</span>
         </a>
       </div>
     </div>

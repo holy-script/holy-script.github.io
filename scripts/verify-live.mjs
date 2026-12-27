@@ -364,8 +364,8 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         if (text.includes("print / save pdf")) {
           errors.push(`[Desktop] /resume still shows removed Print / Save PDF button`);
         }
-        if (!text.includes("download 1-page pdf") || !text.includes("copy markdown")) {
-          errors.push(`[Desktop] /resume missing Download 1-Page PDF or Copy Markdown button`);
+        if (!text.includes("download resume") || !text.includes("copy markdown")) {
+          errors.push(`[Desktop] /resume missing Download Resume or Copy Markdown button`);
         } else {
           console.log(`[verify-live] /resume buttons verified (Print removed)`);
         }

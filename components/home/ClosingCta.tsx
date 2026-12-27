@@ -59,7 +59,7 @@ export function ClosingCta() {
             className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-3 min-h-[44px] bg-[var(--inset)] hover:bg-[var(--elevated)] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] inline-flex items-center gap-2"
           >
             <Download className="w-4 h-4 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />
-            <span>Download 1-Page Resume</span>
+            <span>Download Resume</span>
           </a>
         </MagneticButton>
       </div>
