@@ -28,7 +28,9 @@ export function ReaderLensToggle({ className = "" }: { className?: string }) {
             aria-pressed={active}
             onClick={() => setReaderLens(opt.id)}
             className={`relative font-mono-tech text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 min-h-[32px] rounded-[var(--pill-radius)] transition-colors ${
-              active ? "text-[var(--on-flame)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
+              active
+                ? "bg-[var(--flame)] text-[var(--on-flame)]"
+                : "text-[var(--muted)] hover:text-[var(--ink)]"
             }`}
           >
             {active && (
