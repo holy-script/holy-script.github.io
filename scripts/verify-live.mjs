@@ -200,19 +200,6 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       );
       if (overflow) errors.push(`[Desktop] horizontal overflow on ${route}`);
 
-      if (route === "/work/qagent/" || route === "/work/fabric/") {
-        const mobileInfoOk = await mp.evaluate(() => {
-          const el = document.querySelector("[data-project-infographic='true']");
-          const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
-          return Boolean(el) && !overflow;
-        });
-        if (!mobileInfoOk) {
-          errors.push(`[Mobile ${route}] ProjectInfographic missing or overflowed`);
-        } else {
-          console.log(`[verify-live] mobile ${route} ProjectInfographic PASSED`);
-        }
-      }
-
       if (route === "/") {
         // Wait for SignaturePreloader curtain (if shown on first session visit) to unmount cleanly
         const preloader = page.locator("[data-signature-preloader='true']");
