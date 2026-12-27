@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Copy,
   Download,
-  Flower2,
   Moon,
   Search,
   Sun,
@@ -37,7 +36,6 @@ export function CommandPalette() {
     theme,
     toggleTheme,
     triggerPulse,
-    setCuratorOpen,
     setContactOpen,
   } = useSite();
 
@@ -74,8 +72,6 @@ export function CommandPalette() {
       { id: "nav-about", group: "Navigate", label: "About: Profile & Principles", hint: "/about", keywords: "about bio portrait now", run: () => { router.push("/about"); closePalette(); } },
       { id: "nav-resume", group: "Navigate", label: "Resume: Single-Source Dossier", hint: "/resume", keywords: "resume cv ats pdf", run: () => { router.push("/resume"); closePalette(); } },
       { id: "nav-contact", group: "Navigate", label: "Contact: Direct Message & QR", hint: "/contact", keywords: "contact email qr barcode live", run: () => { router.push("/contact"); closePalette(); } },
-      { id: "nav-explore", group: "Navigate", label: "Explore: 5-Vibe Design & Element Comparison", hint: "/explore", keywords: "explore vibe theme coastal deep tide sea mist twilight cove driftwood linen ember wood", run: () => { router.push("/explore"); closePalette(); } },
-      { id: "nav-styleguide", group: "Navigate", label: "Styleguide: Design System Workbench", hint: "/styleguide", keywords: "styleguide design system ui primitives specimens dev", run: () => { router.push("/styleguide"); closePalette(); } },
     ];
 
     const caseItems: CommandItem[] = CASE_STUDIES.map((cs) => ({
@@ -107,21 +103,9 @@ export function CommandPalette() {
         group: "Action",
         label: "Toggle Theme (Twilight Cove / Sea Mist)",
         hint: "Vibe",
-        keywords: "theme vibe dark light ember sand coastal tide mist cove linen mode",
+        keywords: "theme vibe dark light coastal sea mist twilight cove mode",
         run: () => {
           toggleTheme();
-          closePalette();
-        },
-      },
-      {
-        id: "act-bloom",
-        group: "Action",
-        label: "Open Vibe Studio (Presets, Surfaces & Elements)",
-        hint: "Studio",
-        keywords: "bloom flower palash coastal aura curator vibe studio",
-        run: () => {
-          setCuratorOpen(true);
-          triggerPulse("amber");
           closePalette();
         },
       },
@@ -161,7 +145,7 @@ export function CommandPalette() {
     ];
 
     return [...navItems, ...caseItems, ...actions];
-  }, [router, toggleTheme, triggerPulse, setCuratorOpen, setContactOpen, copiedEmail, closePalette]);
+  }, [router, toggleTheme, triggerPulse, setContactOpen, copiedEmail, closePalette]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -282,8 +266,6 @@ export function CommandPalette() {
                           ) : (
                             <Moon className="w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
                           )
-                        ) : item.id === "act-bloom" ? (
-                          <Flower2 className="w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
                         ) : item.id === "act-email" ? (
                           <Copy className="w-3.5 h-3.5 text-[var(--teal)]" strokeWidth={1.75} aria-hidden="true" />
                         ) : item.id === "act-pdf" ? (

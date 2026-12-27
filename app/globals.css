@@ -12,7 +12,7 @@
   --display-tracking: -0.035em;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Surface Style Defaults (overridden by [data-surface]) */
+  /* Locked Surface Style: Soft Coastal Glass */
   --card-radius: 1rem;
   --pill-radius: 9999px;
   --btn-radius: 0.625rem;
@@ -44,34 +44,7 @@
   --glass-border: rgba(148, 197, 248, 0.18);
 }
 
-/* 1. DEEP TIDE: Cool Coastal Dark */
-:root[data-vibe="deep-tide"] {
-  color-scheme: dark;
-  --bg: #08131a;
-  --surface: #0f202b;
-  --inset: #152a38;
-  --elevated: #1c3647;
-  --grid: #223e50;
-  --border: rgba(125, 211, 252, 0.14);
-  --border-strong: rgba(56, 217, 196, 0.30);
-  --ink: #edf6f9;
-  --muted: #98b5c4;
-  --flame: #ff5b24;
-  --flame-hover: #e84b16;
-  --on-flame: #08131a;
-  --amber: #f6b26b;
-  --teal: #38d9c4;
-  --ocean: #38bdf8;
-  --header-bg: rgba(8, 19, 26, 0.78);
-  --aura-glow: rgba(56, 189, 248, 0.20);
-  --aura-secondary: rgba(255, 91, 36, 0.14);
-  --spotlight: rgba(56, 217, 196, 0.13);
-  --petal-shadow: drop-shadow(0 14px 28px rgba(2, 10, 16, 0.62));
-  --glass-bg: rgba(15, 32, 43, 0.74);
-  --glass-border: rgba(125, 211, 252, 0.18);
-}
-
-/* 2. SEA MIST: Cool Coastal Light (Airy Salt-Air Linen, Final Light Default) */
+/* 1. SEA MIST: Cool Coastal Light (Airy Salt-Air Linen, Final Light Default) */
 :root[data-vibe="sea-mist"],
 :root[data-theme="light"]:not([data-vibe]) {
   color-scheme: light;
@@ -101,7 +74,7 @@
   --glass-border: rgba(15, 36, 48, 0.14);
 }
 
-/* 3. TWILIGHT COVE: Blue-Hour Indigo Dark + Soft Coral Sunset (Final Dark Default) */
+/* 2. TWILIGHT COVE: Blue-Hour Indigo Dark + Soft Coral Sunset (Final Dark Default) */
 :root[data-vibe="twilight-cove"],
 :root[data-theme="dark"]:not([data-vibe]) {
   color-scheme: dark;
@@ -131,77 +104,11 @@
   --glass-border: rgba(148, 197, 248, 0.18);
 }
 
-/* 4. DRIFTWOOD LINEN: Sun-Bleached Cool-Warm Beach Neutral Light */
-:root[data-vibe="driftwood-linen"] {
-  color-scheme: light;
-  --bg: #e7eceb;
-  --surface: #f2f5f4;
-  --inset: #dbe2e1;
-  --elevated: #cdd7d5;
-  --grid: #b7c4c2;
-  --border: rgba(26, 38, 43, 0.13);
-  --border-strong: rgba(43, 122, 148, 0.28);
-  --ink: #1a262b;
-  --muted: #56676e;
-  --flame: #cc3e12;
-  --flame-hover: #b0330d;
-  --on-flame: #f4f7f6;
-  --amber: #a35714;
-  --teal: #1d756f;
-  --ocean: #2b7a94;
-  --header-bg: rgba(231, 236, 235, 0.84);
-  --aura-glow: rgba(43, 122, 148, 0.13);
-  --aura-secondary: rgba(204, 62, 18, 0.09);
-  --spotlight: rgba(29, 117, 111, 0.09);
-  --petal-shadow: drop-shadow(0 12px 22px rgba(26, 38, 43, 0.20));
-  --glass-bg: rgba(242, 245, 244, 0.78);
-  --glass-border: rgba(26, 38, 43, 0.12);
-}
-
-/* 5. EMBER WOOD: Preserved Wave 8 Warm Dark Instrument Baseline */
-:root[data-vibe="ember-wood"] {
-  color-scheme: dark;
-  --bg: #140f0d;
-  --surface: #1d1512;
-  --inset: #261c17;
-  --elevated: #31241e;
-  --grid: #3a2a22;
-  --border: rgba(255, 196, 152, 0.12);
-  --border-strong: rgba(255, 179, 120, 0.26);
-  --ink: #f8f2ec;
-  --muted: #b8a498;
-  --flame: #ff531a;
-  --flame-hover: #e5440f;
-  --on-flame: #140f0d;
-  --amber: #ffb347;
-  --teal: #2dd4bf;
-  --ocean: #2dd4bf;
-  --header-bg: rgba(20, 15, 13, 0.84);
-  --aura-glow: rgba(255, 83, 26, 0.22);
-  --aura-secondary: rgba(255, 179, 71, 0.12);
-  --spotlight: rgba(255, 140, 82, 0.14);
-  --petal-shadow: drop-shadow(0 14px 28px rgba(8, 3, 1, 0.68));
-  --glass-bg: #1d1512;
-  --glass-border: rgba(255, 196, 152, 0.12);
-}
-
-/* Surface Style Modifiers */
+/* Locked Surface Style: Soft Coastal Glass */
 :root[data-surface="glass"] {
   --card-radius: 1rem;
   --pill-radius: 9999px;
   --btn-radius: 0.625rem;
-}
-
-:root[data-surface="soft"] {
-  --card-radius: 0.75rem;
-  --pill-radius: 0.5rem;
-  --btn-radius: 0.5rem;
-}
-
-:root[data-surface="crisp"] {
-  --card-radius: 0px;
-  --pill-radius: 0px;
-  --btn-radius: 0px;
 }
 
 html,
@@ -263,15 +170,6 @@ html.lenis body {
 }
 
 /* Ambient Horizon Washes per Vibe */
-:root[data-vibe="deep-tide"] body {
-  background-image:
-    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 64%),
-    radial-gradient(ellipse 65% 35% at 88% 12%, rgba(56, 217, 196, 0.08), transparent 60%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.30) 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
 :root[data-vibe="sea-mist"] body,
 :root[data-theme="light"]:not([data-vibe]) body {
   background-image:
@@ -288,23 +186,6 @@ html.lenis body {
     radial-gradient(ellipse 90% 42% at 50% 0%, rgba(125, 211, 252, 0.10), transparent 64%),
     radial-gradient(ellipse 60% 36% at 82% 8%, rgba(255, 107, 61, 0.075), transparent 62%),
     radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2, 6, 18, 0.34) 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
-:root[data-vibe="driftwood-linen"] body {
-  background-image:
-    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(43, 122, 148, 0.07), transparent 64%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(26, 38, 43, 0.05) 100%),
-    radial-gradient(color-mix(in srgb, var(--ink) 4.2%, transparent) 0.65px, transparent 0.65px);
-  background-size: 100% 100%, 100% 100%, 16px 16px;
-  background-repeat: no-repeat, no-repeat, repeat;
-}
-
-:root[data-vibe="ember-wood"] body {
-  background-image:
-    radial-gradient(ellipse 85% 38% at 50% 0%, rgba(255, 83, 26, 0.075), transparent 64%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
@@ -339,7 +220,7 @@ body::before {
   mix-blend-mode: multiply;
 }
 
-/* Surface Style Card Utilities */
+/* Surface Style Card Utilities (Locked Soft Coastal Glass) */
 .surface-card {
   border-radius: var(--card-radius);
   transition: border-color 180ms ease, background-color 180ms ease, border-radius 220ms var(--ease-out-expo);
@@ -353,10 +234,6 @@ body::before {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
-:root[data-surface="soft"] .surface-card {
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
-}
-
 :root[data-surface="glass"] .spotlight-card {
   border-radius: var(--card-radius);
   background-color: var(--glass-bg);
@@ -366,14 +243,6 @@ body::before {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
-:root[data-surface="soft"] .spotlight-card {
-  border-radius: var(--card-radius);
-}
-
-:root[data-surface="crisp"] .spotlight-card {
-  border-radius: 0px;
-}
-
 :root[data-surface="glass"] .hero-shell {
   border-radius: var(--card-radius);
   overflow: hidden;
@@ -381,13 +250,7 @@ body::before {
   box-shadow: 0 24px 60px -36px rgba(2, 10, 18, 0.55);
 }
 
-:root[data-surface="soft"] .hero-shell {
-  border-radius: var(--card-radius);
-  overflow: hidden;
-}
-
-:root[data-surface="glass"] .tactile-btn,
-:root[data-surface="soft"] .tactile-btn {
+:root[data-surface="glass"] .tactile-btn {
   border-radius: var(--btn-radius);
 }
 

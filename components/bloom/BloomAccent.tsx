@@ -2,7 +2,7 @@
 "use client";
 
 import type { BloomSlotId } from "@/data/portfolio";
-import { findDecorativeAsset } from "@/data/vibes";
+import { VIBES, findDecorativeAsset } from "@/data/vibes";
 import { assetPath } from "@/lib/assets";
 import { useSite } from "@/components/providers/SiteProviders";
 
@@ -21,8 +21,8 @@ const SLOT_DEFAULT_POS: Record<BloomSlotId, string> = {
 };
 
 /**
- * Renders the user-selected transparent decorative cutout (either a Palash flower
- * or a coastal UI accent element) over a warm two-layer radial ambient glow.
+ * Renders the page's assigned curated decorative cutout (Palash flower or
+ * coastal accent) over a warm breathing two-layer radial ambient glow.
  * Never placed behind the portrait; pointer-events-none and safe on mobile.
  */
 export function BloomAccent({
@@ -31,15 +31,12 @@ export function BloomAccent({
   className,
   priority = false,
 }: BloomAccentProps) {
-  const { slots, elementsMode, auraLevel } = useSite();
-  if (elementsMode === "minimal") return null;
-
-  const assetId = assetIdOverride ?? slots[slot];
+  const { vibe } = useSite();
+  const assetId = assetIdOverride ?? VIBES[vibe].defaultSlots[slot];
   const asset = findDecorativeAsset(assetId);
   if (!asset) return null;
 
   const posClasses = className ?? SLOT_DEFAULT_POS[slot];
-  const isWash = asset.id === "tide-mist-wash";
   const isPalash = asset.id.startsWith("palash-");
 
   return (
@@ -48,20 +45,14 @@ export function BloomAccent({
       data-palash-flower={isPalash ? "true" : undefined}
       className={`pointer-events-none select-none absolute z-20 ${posClasses}`}
     >
-      {auraLevel !== "off" && !isWash && (
-        <div
-          data-palash-glow="true"
-          className={`bloom-breathe absolute inset-0 -m-4 sm:-m-6 rounded-full transition-opacity duration-300 ${
-            auraLevel === "rich"
-              ? "blur-2xl sm:blur-3xl opacity-100 scale-125"
-              : "blur-xl sm:blur-2xl opacity-95 scale-110"
-          }`}
-          style={{
-            background:
-              "radial-gradient(circle at 52% 48%, var(--palash-glow-core, var(--aura-glow)) 0%, var(--palash-glow-halo, var(--aura-secondary)) 46%, transparent 74%)",
-          }}
-        />
-      )}
+      <div
+        data-palash-glow="true"
+        className="bloom-breathe absolute inset-0 -m-4 sm:-m-6 rounded-full blur-xl sm:blur-2xl opacity-95 scale-110 transition-opacity duration-300"
+        style={{
+          background:
+            "radial-gradient(circle at 52% 48%, var(--palash-glow-core, var(--aura-glow)) 0%, var(--palash-glow-halo, var(--aura-secondary)) 46%, transparent 74%)",
+        }}
+      />
       <img
         src={assetPath(asset.src)}
         alt=""
@@ -70,9 +61,7 @@ export function BloomAccent({
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? undefined : "lazy"}
         decoding="async"
-        className={`petal-cutout relative z-10 w-full h-auto object-contain transition-transform duration-300 ${
-          isWash ? "opacity-55 scale-125" : ""
-        }`}
+        className="petal-cutout relative z-10 w-full h-auto object-contain transition-transform duration-300"
       />
     </div>
   );

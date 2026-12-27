@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'holy-script/holy-script.github.io'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -36,13 +37,9 @@ jobs:
       - name: Build static export for GitHub Pages
         env:
           NEXT_PUBLIC_BUILD_SHA: ${{ github.sha }}
+          NEXT_PUBLIC_BASE_PATH: ""
         run: |
-          if [ "${{ github.repository }}" = "holy-script/holy-script.github.io" ]; then
-            export NEXT_PUBLIC_BASE_PATH=""
-          else
-            export NEXT_PUBLIC_BASE_PATH="/holyscript"
-          fi
-          echo "Building with NEXT_PUBLIC_BASE_PATH='${NEXT_PUBLIC_BASE_PATH}'"
+          echo "Building canonical root export with NEXT_PUBLIC_BASE_PATH=''"
           npm run build
 
       - name: Upload Pages artifact
@@ -51,6 +48,7 @@ jobs:
           path: ./out
 
   deploy:
+    if: github.repository == 'holy-script/holy-script.github.io'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -64,6 +62,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   verify-live:
+    if: github.repository == 'holy-script/holy-script.github.io'
     runs-on: ubuntu-latest
     needs: deploy
     steps:

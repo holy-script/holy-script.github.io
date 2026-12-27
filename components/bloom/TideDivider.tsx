@@ -10,15 +10,11 @@ interface TideDividerProps {
 
 /**
  * Subtle organic ocean water-caustic ribbon divider placed gracefully between
- * major sections in coastal modes to break up rectangular grids without clutter.
+ * major sections to break up rectangular grids without clutter.
  */
 export function TideDivider({ className = "" }: TideDividerProps) {
-  const { showDivider, elementsMode, vibe } = useSite();
-  if (!showDivider || elementsMode === "minimal" || elementsMode === "palash-only") {
-    return null;
-  }
-
-  const isLight = vibe === "sea-mist" || vibe === "driftwood-linen";
+  const { vibe } = useSite();
+  const isLight = vibe === "sea-mist";
 
   return (
     <div

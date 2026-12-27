@@ -11,14 +11,12 @@ export interface FlowerAsset {
 }
 
 export const FLOWERS: FlowerAsset[] = [
-  { id: 1, src: "/assets/flowers/01.webp", width: 960, height: 751, label: "Palash Canopy" },
   { id: 2, src: "/assets/flowers/02.webp", width: 960, height: 914, label: "Palash Cluster" },
   { id: 3, src: "/assets/flowers/03.webp", width: 960, height: 627, label: "Palash Branch" },
   { id: 4, src: "/assets/flowers/04.webp", width: 864, height: 960, label: "Palash Crown" },
   { id: 5, src: "/assets/flowers/05.webp", width: 592, height: 960, label: "Single Flame" },
   { id: 6, src: "/assets/flowers/06.webp", width: 548, height: 960, label: "Backlit Raceme" },
   { id: 7, src: "/assets/flowers/07.webp", width: 468, height: 960, label: "Butea Spire" },
-  { id: 8, src: "/assets/flowers/08.webp", width: 960, height: 953, label: "Palash Wreath" },
   { id: 9, src: "/assets/flowers/09.webp", width: 792, height: 960, label: "Spring Bloom" },
   { id: 10, src: "/assets/flowers/10.webp", width: 565, height: 960, label: "Sacred Flame" },
 ];

@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Palash Johri (`holy-script.github.io`)
 
-## Getting Started
+Production engineering portfolio and single-source-of-truth resume system for **Palash Johri**, Full-Stack & Agentic AI Engineer.
 
-First, run the development server:
+**Live Site:** [https://holy-script.github.io/](https://holy-script.github.io/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Framework:** Next.js App Router (static export to `./out`)
+- **Styling:** Tailwind CSS v4 with locked **Twilight Cove** (dark) and **Sea Mist** (light) Soft Coastal Glass tokens
+- **Motion & Scroll:** GSAP ScrollTrigger, Lenis (desktop fine-pointer only), Motion (`motion/react`)
+- **Language:** TypeScript (strict)
+- **Hosting:** Canonical root GitHub Pages deployment on `holy-script/holy-script.github.io`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Automated Pipelines
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start local development server |
+| `npm run build` | Stamp build metadata, fetch GitHub activity, and export static site to `./out` |
+| `npm run resume:build` | Compile `resume/resume.yaml` into `data/resume.ts`, `public/resume.json`, `public/llms.txt`, and `public/Palash_Johri_Resume.pdf` |
+| `npm run infographics:build` | Regenerate standalone animated SVG/PNG/WebP infographics from `data/infographics.ts` |
+| `npm run test:live` | Run Playwright desktop, mobile, QR pixel-decode, video aspect-ratio, and ScrollTrigger checks against live Pages |
+| `npm run test:a11y` | Run 52-pass `axe-core` WCAG 2.1 A/AA, composited glass contrast, and Palash-per-page audits |
 
-## Learn More
+## Architecture Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Single canonical root deployment gated to `holy-script/holy-script.github.io` via `.github/workflows/deploy-pages.yml` (`NEXT_PUBLIC_BASE_PATH=""`).
+- Every public route carries one focal burnt-orange Palash accent paired with soft coastal cutouts and caustic section dividers.
+- `Overview | Technical` reader lens persists in `localStorage` across `/`, `/work`, `/work/[slug]`, and `/lab`.
+- Source backup mirror lives on `holy-script/holyscript` with rollback snapshot tag `v11.0-stable`.

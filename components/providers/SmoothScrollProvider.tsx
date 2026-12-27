@@ -35,7 +35,7 @@ export function useSmoothScroll(): SmoothScrollContextValue {
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { paletteOpen, curatorOpen, contactOpen } = useSite();
+  const { paletteOpen, contactOpen } = useSite();
   const lenisRef = useRef<Lenis | null>(null);
   const lastPathnameRef = useRef<string | null>(null);
 
@@ -105,12 +105,12 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (paletteOpen || curatorOpen || contactOpen) {
+    if (paletteOpen || contactOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [paletteOpen, curatorOpen, contactOpen]);
+  }, [paletteOpen, contactOpen]);
 
   // Reset scroll cleanly on route navigation (preserve hash anchors) & refresh ScrollTrigger
   useEffect(() => {

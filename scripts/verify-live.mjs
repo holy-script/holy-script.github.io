@@ -45,13 +45,8 @@ const ARTIFACTS = [
   "assets/infographics/portfolio-overview-infographic.svg",
   "assets/infographics/portfolio-overview-infographic.webp",
   "assets/coastal/sea-glass-stack.webp",
-  "assets/coastal/eucalyptus-oats.webp",
   "assets/coastal/nautilus-porcelain.webp",
-  "assets/coastal/palm-frond.webp",
-  "assets/coastal/driftwood-arc.webp",
   "assets/coastal/palash-coastal-bouquet.webp",
-  "assets/coastal/scallop-pearl.webp",
-  "assets/coastal/tide-mist-wash.webp",
   "assets/coastal/caustic-ribbon.webp",
 ];
 
@@ -534,56 +529,8 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       );
     }
 
-    // Styleguide workbench check (HTTP 200 + meta robots noindex, nofollow)
-    const sgRes = await tallPage.goto(`${joinUrl(baseUrl, "styleguide/")}?v=${Date.now()}`, { waitUntil: "networkidle" });
-    if (!sgRes || sgRes.status() !== 200) {
-      errors.push(`[Styleguide] /styleguide/ returned ${sgRes ? sgRes.status() : "no response"}`);
-    } else {
-      const robotsMeta = (await tallPage.locator('meta[name="robots"]').getAttribute("content")) || "";
-      if (!robotsMeta.includes("noindex") || !robotsMeta.includes("nofollow")) {
-        errors.push(`[Styleguide] expected robots="noindex, nofollow", got "${robotsMeta}"`);
-      } else {
-        console.log(`[verify-live] /styleguide/ HTTP 200 + robots="${robotsMeta}" PASSED`);
-      }
-    }
-
-    // Explore 5-Vibe studio check (HTTP 200 + robots noindex + coastal assets naturalWidth > 0 + zero overflow)
-    const exRes = await tallPage.goto(`${joinUrl(baseUrl, "explore/")}?v=${Date.now()}`, { waitUntil: "networkidle" });
-    if (!exRes || exRes.status() !== 200) {
-      errors.push(`[Explore] /explore/ returned ${exRes ? exRes.status() : "no response"}`);
-    } else {
-      const exCheck = await tallPage.evaluate(async () => {
-        const robots = document.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
-        const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
-        const coastalImgs = Array.from(document.querySelectorAll('img[src*="/assets/coastal/"]'));
-        await Promise.all(
-          coastalImgs.map((img) =>
-            img.complete
-              ? Promise.resolve()
-              : new Promise((res) => {
-                  img.addEventListener("load", res, { once: true });
-                  img.addEventListener("error", res, { once: true });
-                })
-          )
-        );
-        const broken = coastalImgs.filter((img) => img.naturalWidth === 0).map((img) => img.getAttribute("src"));
-        return { robots, overflow, count: coastalImgs.length, broken };
-      });
-      if (!exCheck.robots.includes("noindex")) {
-        errors.push(`[Explore] expected robots noindex, got "${exCheck.robots}"`);
-      }
-      if (exCheck.overflow) {
-        errors.push(`[Explore] horizontal overflow detected on /explore/`);
-      }
-      if (exCheck.count < 9 || exCheck.broken.length > 0) {
-        errors.push(`[Explore] coastal images check failed: count=${exCheck.count}, broken=${JSON.stringify(exCheck.broken)}`);
-      } else {
-        console.log(`[verify-live] /explore/ HTTP 200 + robots="${exCheck.robots}" + ${exCheck.count} coastal WebPs PASSED`);
-      }
-    }
-
-    // Verify all 5 ?vibe=... URL parameters set document.documentElement.dataset.vibe cleanly
-    const VIBE_IDS = ["deep-tide", "sea-mist", "twilight-cove", "driftwood-linen", "ember-wood"];
+    // Verify production ?vibe=... URL parameters set document.documentElement.dataset.vibe cleanly
+    const VIBE_IDS = ["twilight-cove", "sea-mist"];
     for (const vid of VIBE_IDS) {
       await tallPage.goto(`${joinUrl(baseUrl, "/")}?vibe=${vid}&no-intro=1&v=${Date.now()}`, { waitUntil: "networkidle" });
       await tallPage.waitForTimeout(150);

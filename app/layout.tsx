@@ -10,7 +10,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SignaturePreloader } from "@/components/layout/SignaturePreloader";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { CommandPalette } from "@/components/layout/CommandPalette";
-import { BloomCurator } from "@/components/bloom/BloomCurator";
 import { FloatingContactWidget } from "@/components/contact/FloatingContactWidget";
 import "./globals.css";
 
@@ -119,39 +118,18 @@ const PERSON_JSON_LD = {
 const PREPAINT_SCRIPT = `
 (function() {
   try {
-    var vibes = ['deep-tide', 'sea-mist', 'twilight-cove', 'driftwood-linen', 'ember-wood'];
-    var lightVibes = { 'sea-mist': true, 'driftwood-linen': true };
-    var defaults = {
-      'deep-tide': ['glass', 'coastal-mix'],
-      'sea-mist': ['glass', 'coastal-mix'],
-      'twilight-cove': ['glass', 'coastal-mix'],
-      'driftwood-linen': ['soft', 'coastal-mix'],
-      'ember-wood': ['crisp', 'palash-only']
-    };
     var params = new URLSearchParams(window.location.search);
     var urlVibe = params.get('vibe');
     var urlTheme = params.get('theme');
     var storedVibe = localStorage.getItem('hs-vibe');
-    var vibe = vibes.indexOf(urlVibe) !== -1
+    var vibe = (urlVibe === 'twilight-cove' || urlVibe === 'sea-mist')
       ? urlVibe
-      : (urlTheme === 'light' ? 'sea-mist' : (urlTheme === 'dark' ? 'twilight-cove' : (vibes.indexOf(storedVibe) !== -1 ? storedVibe : 'twilight-cove')));
-    var theme = lightVibes[vibe] ? 'light' : 'dark';
-    var urlSurface = params.get('surface');
-    var storedSurface = localStorage.getItem('hs-surface');
-    var surface = (urlSurface === 'glass' || urlSurface === 'soft' || urlSurface === 'crisp')
-      ? urlSurface
-      : ((!urlVibe && (storedSurface === 'glass' || storedSurface === 'soft' || storedSurface === 'crisp')) ? storedSurface : defaults[vibe][0]);
-    var urlElements = params.get('elements');
-    var storedElements = localStorage.getItem('hs-elements');
-    var validEl = ['coastal-mix', 'coastal-only', 'palash-only', 'minimal'];
-    var elements = validEl.indexOf(urlElements) !== -1
-      ? urlElements
-      : ((!urlVibe && validEl.indexOf(storedElements) !== -1) ? storedElements : defaults[vibe][1]);
+      : (urlTheme === 'light' ? 'sea-mist' : (urlTheme === 'dark' ? 'twilight-cove' : ((storedVibe === 'twilight-cove' || storedVibe === 'sea-mist') ? storedVibe : 'twilight-cove')));
+    var theme = vibe === 'sea-mist' ? 'light' : 'dark';
     var root = document.documentElement;
     root.dataset.vibe = vibe;
     root.dataset.theme = theme;
-    root.dataset.surface = surface;
-    root.dataset.elements = elements;
+    root.dataset.surface = 'glass';
     var meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) meta.setAttribute('content', theme);
   } catch (e) {}
@@ -169,7 +147,6 @@ export default function RootLayout({
       data-vibe="twilight-cove"
       data-theme="dark"
       data-surface="glass"
-      data-elements="coastal-mix"
       suppressHydrationWarning
     >
       <head>
@@ -209,7 +186,6 @@ export default function RootLayout({
               </main>
               <SiteFooter />
               <CommandPalette />
-              <BloomCurator />
               <FloatingContactWidget />
             </div>
           </SmoothScrollProvider>
