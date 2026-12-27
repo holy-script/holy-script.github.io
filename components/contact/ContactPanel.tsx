@@ -71,9 +71,9 @@ export function ContactPanel() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+    <div className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y lg:divide-y-0 lg:divide-x divide-[var(--glass-border)]">
       {/* Left: Direct Contact + Telegram Live Ping (7 cols) */}
-      <div className="lg:col-span-7 bg-[var(--surface)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
+      <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
         <div className="space-y-4">
           <AvailabilityBadge />
 
@@ -267,7 +267,7 @@ export function ContactPanel() {
       </div>
 
       {/* Right: High-Contrast QR + Machine-Readable Endpoints (5 cols) */}
-      <div className="lg:col-span-5 bg-[var(--inset)] p-6 sm:p-8 flex flex-col justify-between gap-6">
+      <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
         <HolyScriptBarcode url={LINKS_URL} showSvgExport />
 
         <div className="border border-[var(--grid)] bg-[var(--surface)] p-5 space-y-3">

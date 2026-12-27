@@ -23,9 +23,9 @@ export default function AboutPage() {
   return (
     <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
       {/* Header with optional outer-corner BloomAccent strictly away from portrait */}
-      <header className="relative border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8">
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8">
         <BloomAccent slot="about" />
-        <div className="pr-14 sm:pr-24">
+        <div className="pr-16 sm:pr-24">
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             About
           </span>
@@ -39,8 +39,8 @@ export default function AboutPage() {
       </header>
 
       {/* Studio Portrait (STRICTLY FLOWER-FREE) + Narrative */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
-        <div className="lg:col-span-4 bg-[var(--inset)] p-6 sm:p-8 flex flex-col items-center justify-center gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y lg:divide-y-0 lg:divide-x divide-[var(--glass-border)]">
+        <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col items-center justify-center gap-4">
           {/* Clean flower-free architectural studio frame */}
           <div
             className="relative w-56 h-56 sm:w-64 sm:h-64 border border-[var(--border-strong)] bg-[var(--surface)] overflow-hidden flex items-end justify-center"
@@ -62,7 +62,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-8 bg-[var(--surface)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--amber)]">
               Background
@@ -109,9 +109,9 @@ export default function AboutPage() {
         >
           ENGINEERING PRINCIPLES
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {ENGINEERING_PRINCIPLES.map((p) => (
-            <SpotlightCard key={p.code} className="p-6 flex flex-col gap-3">
+            <SpotlightCard key={p.code} className="border border-[var(--glass-border)] rounded-[var(--card-radius)] p-6 flex flex-col gap-3">
               <span className="font-mono-tech text-xs font-bold text-[var(--flame)]">
                 {p.code}
               </span>
@@ -123,8 +123,8 @@ export default function AboutPage() {
       </section>
 
       {/* Technical /now + Modular Off-Screen Notes */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
-        <div className="lg:col-span-7 bg-[var(--surface)] p-6 sm:p-8 space-y-4">
+      <section className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y lg:divide-y-0 lg:divide-x divide-[var(--glass-border)]">
+        <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--grid)]">
             <h2 className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--teal)]">
               Current Focus
@@ -143,7 +143,7 @@ export default function AboutPage() {
           </ul>
         </div>
 
-        <aside className="lg:col-span-5 bg-[var(--inset)] p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <aside className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
           <div className="space-y-3">
             <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--amber)]">
               {OFF_SCREEN_NOTES.eyebrow}

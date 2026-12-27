@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { LabEmbedCard } from "@/components/lab/LabEmbedCard";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
@@ -14,8 +15,9 @@ export const metadata: Metadata = {
 export default function CreativePage() {
   return (
     <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
-      <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <BloomAccent slot="work" assetIdOverride="palash-02" />
+        <div className="pr-16 sm:pr-24">
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--amber)]">
             Creative Studio
           </span>
@@ -29,7 +31,7 @@ export default function CreativePage() {
 
         <Link
           href="/lab"
-          className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-2.5 min-h-[40px] border border-[var(--border-strong)] bg-[var(--inset)] hover:border-[var(--teal)] text-[var(--ink)] inline-flex items-center gap-1.5 shrink-0"
+          className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-2.5 min-h-[40px] border border-[var(--border-strong)] bg-[var(--inset)] hover:border-[var(--teal)] text-[var(--ink)] inline-flex items-center gap-1.5 shrink-0 sm:mr-20"
         >
           <span>AI &amp; Engineering Lab</span>
           <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />

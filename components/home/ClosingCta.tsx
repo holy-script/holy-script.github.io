@@ -11,7 +11,7 @@ export function ClosingCta() {
   return (
     <div
       data-closing-cta="true"
-      className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      className="surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 min-w-0">
         <div className="w-16 h-16 sm:w-20 sm:h-20 border border-[var(--border-strong)] bg-[var(--inset)] overflow-hidden shrink-0 flex items-end justify-center">

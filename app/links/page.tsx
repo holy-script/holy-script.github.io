@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { assetPath } from "@/lib/assets";
+import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 
 export const metadata: Metadata = {
@@ -100,8 +101,9 @@ export default function LinksPage() {
   return (
     <div className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-6">
       {/* Header Identity Card */}
-      <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col items-center text-center gap-4">
-        <div className="w-24 h-24 border border-[var(--border-strong)] bg-[var(--inset)] overflow-hidden flex items-end justify-center">
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 flex flex-col items-center text-center gap-4">
+        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-14 sm:w-20 md:w-24 -top-3 -right-1 sm:-top-5 sm:-right-4" />
+        <div className="w-24 h-24 rounded-xl border border-[var(--border-strong)] bg-[var(--inset)] overflow-hidden flex items-end justify-center">
           <img
             src={assetPath("/assets/portrait.webp")}
             alt="Palash Johri portrait"
@@ -125,16 +127,16 @@ export default function LinksPage() {
       </header>
 
       {/* Bento Link Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {TILES.map((tile) => {
           const Icon = tile.icon;
           const isPrimary = tile.accent === "flame";
           const content = (
             <div
-              className={`h-full p-5 flex items-center justify-between gap-4 transition-colors ${
+              className={`h-full p-5 rounded-[var(--card-radius)] border flex items-center justify-between gap-4 transition-colors ${
                 isPrimary
-                  ? "bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)]"
-                  : "bg-[var(--surface)] hover:bg-[var(--elevated)] text-[var(--ink)]"
+                  ? "border-[var(--flame)] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)]"
+                  : "border-[var(--glass-border)] bg-[var(--glass-bg)] backdrop-blur-md hover:border-[var(--border-strong)] hover:bg-[var(--elevated)]/70 text-[var(--ink)]"
               }`}
             >
               <div className="min-w-0">

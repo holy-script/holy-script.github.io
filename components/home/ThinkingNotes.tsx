@@ -49,11 +49,11 @@ export function ThinkingNotes() {
         scrollTriggered
       />
 
-      <div className="border border-[var(--grid)] bg-[var(--grid)] grid grid-cols-1 gap-[1px]">
+      <div className="border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y divide-[var(--glass-border)]">
         {THINKING_NOTES.map((note) => {
           const isOpen = openCode === note.code;
           return (
-            <div key={note.code} className="bg-[var(--surface)]">
+            <div key={note.code}>
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -84,7 +84,7 @@ export function ThinkingNotes() {
 
               {isOpen && (
                 <div className="px-5 sm:px-6 pb-6 pt-1 sm:pl-[52px] space-y-3 border-t border-[var(--grid)]/60 bg-[var(--inset)]/40">
-                  <p className="text-[15px] sm:text-base text-[var(--ink)]/90 leading-[1.65] max-w-[68ch] pt-3">
+                  <p className="text-[15px] sm:text-base text-[var(--ink)] leading-[1.65] max-w-[68ch] pt-3">
                     {note.body}
                   </p>
                   <p className="text-sm font-medium text-[var(--teal)] pt-0.5">

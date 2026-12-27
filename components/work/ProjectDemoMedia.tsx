@@ -94,6 +94,7 @@ export function ProjectDemoMedia({
         <button
           type="button"
           onClick={toggle}
+          tabIndex={active ? undefined : -1}
           aria-label={isPlaying ? "Pause demo video" : "Play demo video"}
           className="absolute bottom-2.5 right-2.5 p-2 min-w-[34px] min-h-[34px] border border-[var(--border-strong)] bg-[rgba(20,15,13,0.86)] text-[#f8f2ec] flex items-center justify-center hover:border-[var(--flame)] transition-colors"
         >

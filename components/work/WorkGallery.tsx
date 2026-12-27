@@ -19,11 +19,14 @@ const FILTERS: Array<"All" | ProjectCategory> = [
 
 function ProjectGrid({ items }: { items: CaseStudy[] }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {items.map((sys, idx) => {
         return (
           <StaggerReveal key={sys.slug} index={idx} className="h-full">
-            <SpotlightCard portal className="group h-full flex flex-col justify-between">
+            <SpotlightCard
+              portal
+              className="group h-full flex flex-col justify-between border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden"
+            >
               <div>
                 <WorkCardVisual slug={sys.slug} />
                 <div className="p-5 sm:p-6 flex flex-col gap-3">
@@ -128,10 +131,10 @@ export function WorkGallery() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(cat)}
-              className={`relative font-mono-tech text-xs uppercase tracking-wider px-3.5 py-2 min-h-[38px] border transition-colors ${
+              className={`relative font-mono-tech text-xs uppercase tracking-wider px-3.5 py-2 min-h-[38px] rounded-[var(--btn-radius)] overflow-hidden border transition-colors ${
                 active
-                  ? "border-[var(--flame)] text-[var(--on-flame)] font-bold"
-                  : "border-[var(--grid)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--border-strong)]"
+                  ? "border-[var(--flame)] bg-[var(--flame)] text-[var(--on-flame)] font-bold"
+                  : "border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--border-strong)]"
               }`}
             >
               {active && (

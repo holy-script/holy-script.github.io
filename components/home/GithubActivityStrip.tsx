@@ -4,7 +4,7 @@ import activity from "@/data/github-activity.json";
 export function GithubActivityStrip() {
   const repos = (activity.recentRepos ?? []).slice(0, 4);
   return (
-    <div className="border border-[var(--grid)] bg-[var(--surface)] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div className="surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-3 min-w-0">
         <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--teal)] shrink-0">
           <GitCommitHorizontal className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />

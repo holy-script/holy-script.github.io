@@ -75,11 +75,15 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Playwright, Chromium & QR decoder deps
+      - name: Install Playwright, Chromium, axe-core & QR decoder deps
         run: |
-          npm install --no-save playwright jsqr pngjs
+          npm install --no-save playwright jsqr pngjs axe-core
           npx playwright install --with-deps chromium
 
       - name: Verify live GitHub Pages deployment (Desktop & Mobile)
         run: |
           node scripts/verify-live.mjs --url "${{ needs.deploy.outputs.page_url }}" --expected-sha "${{ github.sha }}" --timeout 120
+
+      - name: Verify WCAG 2.1 AA, Composited Glass Contrast & Palash-per-Page
+        run: |
+          node scripts/verify-a11y.mjs --url "${{ needs.deploy.outputs.page_url }}"

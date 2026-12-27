@@ -280,14 +280,14 @@ export function SiteProviders({ children }: { children: ReactNode }) {
 
   const setTheme = useCallback(
     (next: ThemeMode) => {
-      setVibe(next === "light" ? "sea-mist" : "deep-tide", true);
+      setVibe(next === "light" ? "sea-mist" : "twilight-cove", true);
     },
     [setVibe]
   );
 
   const toggleTheme = useCallback(() => {
-    cycleVibe();
-  }, [cycleVibe]);
+    setVibe(theme === "dark" ? "sea-mist" : "twilight-cove", true);
+  }, [theme, setVibe]);
 
   const setSlot = useCallback(
     (slot: BloomSlotId, assetId: string | null) => {

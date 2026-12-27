@@ -309,6 +309,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
 
                   <Link
                     href={`/work/${sys.slug}`}
+                    tabIndex={isActive ? undefined : -1}
                     className="group tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-1.5 shrink-0"
                   >
                     <span>Case Study</span>
@@ -383,23 +384,22 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                   <div
                     key={sys.slug}
                     data-spotlight-slug={sys.slug}
-                    role="button"
-                    tabIndex={0}
                     aria-current={active ? "step" : undefined}
                     onClick={() => handleSelectChapter(idx)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleSelectChapter(idx);
-                      }
-                    }}
                     className={`cursor-pointer border p-4 xl:p-4.5 min-w-0 flex-1 flex flex-col justify-between gap-2 transition-colors duration-200 ${
                       active
                         ? "border-[var(--flame)] bg-[var(--elevated)]"
                         : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--border-strong)]"
                     }`}
                   >
-                    <div className="space-y-1 min-w-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelectChapter(idx);
+                      }}
+                      className="text-left space-y-1 min-w-0 w-full"
+                    >
                       <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
                         <span className="font-mono-tech text-xs font-bold text-[var(--flame)]">
                           {sys.code} · {sys.category}
@@ -414,7 +414,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                       <p className="text-[14px] text-[var(--muted)] leading-[1.45]">
                         {sys.tagline}
                       </p>
-                    </div>
+                    </button>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--grid)] min-w-0">
                       <span className="font-mono-tech text-xs text-[var(--teal)]">
@@ -438,9 +438,12 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
       </div>
 
       {/* Mobile & Tablet Clean Stacked Cards (zero GSAP pinning / zero ScrollTrigger overhead) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)] lg:hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:hidden">
         {systems.map((sys) => (
-          <div key={sys.slug} className="bg-[var(--surface)] flex flex-col justify-between">
+          <div
+            key={sys.slug}
+            className="surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md flex flex-col justify-between"
+          >
             <div>
               <ProjectDemoMedia slug={sys.slug} />
               <div className="p-5 flex flex-col gap-2.5">

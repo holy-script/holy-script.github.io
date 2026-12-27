@@ -154,9 +154,9 @@ export interface VibePreset {
 }
 
 export const VIBE_ORDER: VibeId[] = [
-  "deep-tide",
-  "sea-mist",
   "twilight-cove",
+  "sea-mist",
+  "deep-tide",
   "driftwood-linen",
   "ember-wood",
 ];
@@ -197,19 +197,19 @@ export const VIBES: Record<VibeId, VibePreset> = {
     defaultElements: "coastal-mix",
     defaultSlots: {
       hero: "palash-coastal-bouquet",
-      work: "scallop-pearl",
-      about: "eucalyptus-oats",
-      footer: "tide-mist-wash",
+      work: "palash-04",
+      about: "palash-07",
+      footer: "sea-glass-stack",
     },
     showDivider: true,
     swatches: {
       bg: "#ebf3f5",
       surface: "#f5fafb",
       ink: "#0f2430",
-      flame: "#d44214",
-      teal: "#0e7c74",
-      ocean: "#0284c7",
-      amber: "#b35a14",
+      flame: "#ad310a",
+      teal: "#0a6660",
+      ocean: "#0369a1",
+      amber: "#8f4408",
     },
   },
   "twilight-cove": {
@@ -218,23 +218,23 @@ export const VIBES: Record<VibeId, VibePreset> = {
     shortLabel: "Cove",
     tagline: "Blue-hour indigo dark with soft coral sunset warmth.",
     scheme: "dark",
-    defaultSurface: "soft",
+    defaultSurface: "glass",
     defaultElements: "coastal-mix",
     defaultSlots: {
-      hero: "palash-01",
-      work: "nautilus-porcelain",
-      about: "palm-frond",
-      footer: "tide-mist-wash",
+      hero: "palash-coastal-bouquet",
+      work: "palash-04",
+      about: "palash-07",
+      footer: "nautilus-porcelain",
     },
     showDivider: true,
     swatches: {
       bg: "#0c1322",
       surface: "#141e33",
       ink: "#eef3fb",
-      flame: "#ff6638",
+      flame: "#ff7a4f",
       teal: "#5eead4",
       ocean: "#7dd3fc",
-      amber: "#ffb870",
+      amber: "#ffc078",
     },
   },
   "driftwood-linen": {
@@ -302,7 +302,7 @@ export const ELEMENTS_MODE_OPTIONS: { id: ElementsMode; label: string; desc: str
   { id: "minimal", label: "Minimal", desc: "Hide decorative cutouts & dividers for pure typography." },
 ];
 
-export const DEFAULT_VIBE: VibeId = "deep-tide";
+export const DEFAULT_VIBE: VibeId = "twilight-cove";
 
 export const DEFAULT_COASTAL_ONLY_SLOTS: DecorativeSlotMap = {
   hero: "palm-frond",
@@ -341,7 +341,7 @@ export function resolveVibeFromParams(
 ): VibeId | null {
   if (isVibeId(vibeParam)) return vibeParam;
   if (themeParam === "light") return "sea-mist";
-  if (themeParam === "dark") return "deep-tide";
+  if (themeParam === "dark") return "twilight-cove";
   return null;
 }
 

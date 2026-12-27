@@ -38,11 +38,12 @@ export default function HomePage() {
 
       {/* HERO SECTION: Punchy 4-Word Headline + 3-Pillar Delivery Card */}
       <section className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 pt-8 pb-12 md:pt-12 md:pb-16 space-y-6">
-        <div className="hero-shell relative border border-[var(--grid)] bg-[var(--grid)] grid grid-cols-1 lg:grid-cols-12 gap-[1px]">
+        <div className="relative">
           <BloomAccent slot="hero" priority />
+          <div className="hero-shell relative border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--glass-border)]">
 
-          {/* Left: High-Contrast Display Hook (7 cols) */}
-          <div className="lg:col-span-7 bg-[var(--surface)] p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-7">
+            {/* Left: High-Contrast Display Hook (7 cols) */}
+            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-7">
             <div className="flex flex-col gap-5 pr-16 sm:pr-24">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-[var(--grid)] bg-[var(--inset)] self-start max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[var(--teal)] shrink-0" aria-hidden="true" />
@@ -114,18 +115,19 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right: 3-Pillar Delivery Card (5 cols) */}
-          <div className="lg:col-span-5 bg-[var(--surface)]">
-            <DeliveryPillarsCard />
+            {/* Right: 3-Pillar Delivery Card (5 cols) */}
+            <div className="lg:col-span-5">
+              <DeliveryPillarsCard />
+            </div>
           </div>
         </div>
 
         {/* Clean 3-Column Verified Proof Bar */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y md:divide-y-0 md:divide-x divide-[var(--glass-border)]">
           {PROOF_BAR_ITEMS.map((item) => (
             <div
               key={item.title}
-              className="bg-[var(--inset)] px-6 py-4 flex flex-col gap-1"
+              className="px-6 py-4 flex flex-col gap-1"
             >
               <span
                 className={`font-display text-lg ${

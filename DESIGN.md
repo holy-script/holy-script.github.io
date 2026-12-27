@@ -4,28 +4,41 @@
 
 ---
 
-## 1. Two-Mode Color System (Ember Wood + Warm Sand Paperman Matte)
+## 1. Finalized Two-Mode Coastal Glass System (Wave 10: Twilight Cove + Sea Mist)
 
-Color follows a **60-30-10** hierarchy across two cohesive themes toggled via `SiteHeader` and `⌘K`:
+Color follows a **60-30-10** hierarchy across two WCAG 2.1 AA calibrated modes toggled directly via `SiteHeader` and `⌘K`, using **Soft Coastal Glass (`data-surface="glass"`)** as the locked surface style (with `?vibe=` overrides and `/explore/` preserved quietly for comparison):
 
-| Token | `dark` (Ember Wood Instrument — Default) | `light` (Warm Sand / Paperman Matte) |
+| Token | `twilight-cove` (Blue-Hour Dark — Default) | `sea-mist` (Salt-Air Linen Light) |
 |---|---|---|
-| `--bg` | `#140f0d` (charred espresso) | `#ebe2d4` (warm sandstone / oatmeal) |
-| `--surface` | `#1d1512` (warm timber) | `#f4ece0` (unbleached linen — zero `#FFFFFF` glare) |
-| `--inset` | `#261c17` (recessed terminal well) | `#e0d4c2` (recessed clay well) |
-| `--elevated` | `#31241e` | `#d6c7b1` |
-| `--grid` | `#3a2a22` | `#cbbba4` |
-| `--border` | `rgba(255, 196, 152, 0.12)` | `rgba(58, 42, 34, 0.14)` |
-| `--border-strong` | `rgba(255, 179, 120, 0.26)` | `rgba(58, 42, 34, 0.28)` |
-| `--ink` | `#f8f2ec` | `#241b16` |
-| `--muted` | `#b8a498` | `#645448` |
-| `--flame` | `#ff531a` (Palash Vermilion) | `#cc3d10` (burnt vermilion) |
-| `--amber` | `#ffb347` | `#a3540d` |
-| `--teal` | `#2dd4bf` | `#0e6b62` |
-| `--aura-glow` | `rgba(255, 83, 26, 0.22)` | `rgba(204, 61, 16, 0.15)` |
-| `--spotlight` | `rgba(255, 140, 82, 0.14)` | `rgba(204, 61, 16, 0.09)` |
+| `--bg` | `#0c1322` (deep blue-hour indigo) | `#ebf3f5` (airy salt-air mist) |
+| `--surface` | `#141e33` | `#f5fafb` (soft mist — zero `#FFFFFF` glare) |
+| `--inset` | `#1b2842` | `#dfecee` |
+| `--elevated` | `#233354` | `#d1e3e6` |
+| `--grid` | `#2a3c61` | `#b8cfd4` |
+| `--glass-bg` | `rgba(20, 30, 51, 0.76)` | `rgba(245, 250, 251, 0.80)` |
+| `--glass-border` | `rgba(148, 197, 248, 0.18)` | `rgba(15, 36, 48, 0.14)` |
+| `--ink` | `#eef3fb` | `#0f2430` |
+| `--muted` | `#a6b7d4` | `#3d5767` |
+| `--flame` | `#ff7a4f` (Palash coral flame) | `#ad310a` (deep Palash vermilion) |
+| `--on-flame` | `#0b1120` | `#ffffff` |
+| `--amber` | `#ffc078` | `#8f4408` |
+| `--teal` | `#5eead4` | `#0a6660` |
+| `--ocean` | `#7dd3fc` | `#0369a1` |
 
-Light mode applies `.paper-matte` fiber grain across surfaces to eliminate harsh pure-white glare.
+Every semantic foreground/background pair (including composited `--glass-bg` layers) clears **>= 4.5:1** contrast (verified automatically via `scripts/verify-a11y.mjs` across all 13 routes × 2 modes × 2 viewports using `axe-core` WCAG 2.1 A/AA + composited luminance auditing).
+
+### Signature Palash Per Page (1 Focal Accent Rule)
+Every public route renders **exactly 1** crisp burnt-orange Palash cutout (`[data-palash-flower="true"]`) anchored in its top-right header/masthead corner with `pr-16 sm:pr-24` clearance (never overlapping `<h1>` or sitting behind `/assets/portrait.webp`), while the global footer uses subtle cool coastal cutouts (`nautilus-porcelain` / `sea-glass-stack`):
+- `/` → `palash-coastal-bouquet`
+- `/work` → `palash-04`
+- `/work/[slug]` → `palash-05`
+- `/experience` → `palash-06`
+- `/lab` → `palash-09`
+- `/creative` → `palash-02`
+- `/about` → `palash-07`
+- `/resume` → `palash-10` (`no-print`)
+- `/contact` → `palash-03`
+- `/links` → `palash-05`
 
 ---
 

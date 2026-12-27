@@ -131,8 +131,8 @@ export function ProjectInfographic({ slug }: { slug: string }) {
             <svg
               viewBox="0 0 1120 176"
               className="w-full h-auto block"
-              role="img"
-              aria-label={`${spec.title} 4-stage animated architecture flow`}
+              role="group"
+              aria-label={`${spec.title} 4-stage interactive architecture flow`}
             >
               <defs>
                 <marker
@@ -202,7 +202,6 @@ export function ProjectInfographic({ slug }: { slug: string }) {
                     <g
                       role="button"
                       tabIndex={0}
-                      aria-label={`Stage ${node.step}: ${node.title}`}
                       aria-pressed={isSelected}
                       onClick={() => setSelectedIndex(i)}
                       onKeyDown={(e) => {

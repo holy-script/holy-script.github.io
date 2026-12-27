@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { LabShowcase } from "@/components/lab/LabShowcase";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
@@ -11,17 +12,20 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
-      <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8">
-        <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--flame)]">
-          Engineering Lab
-        </span>
-        <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
-          AI, Agents &amp; Engineering
-        </SplitHeadline>
-        <p className="text-[15px] sm:text-base text-[var(--muted)] max-w-[65ch] mt-2 leading-[1.6]">
-          I learn best by building small working systems and seeing how they behave in the real
-          world. Explore the interactive demos below to see how they work under the hood.
-        </p>
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8">
+        <BloomAccent slot="work" assetIdOverride="palash-09" />
+        <div className="pr-16 sm:pr-24">
+          <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--flame)]">
+            Engineering Lab
+          </span>
+          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] mt-1">
+            AI, Agents &amp; Engineering
+          </SplitHeadline>
+          <p className="text-[15px] sm:text-base text-[var(--muted)] max-w-[65ch] mt-2 leading-[1.6]">
+            I learn best by building small working systems and seeing how they behave in the real
+            world. Explore the interactive demos below to see how they work under the hood.
+          </p>
+        </div>
       </header>
 
       <LabShowcase />

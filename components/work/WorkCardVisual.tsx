@@ -9,7 +9,7 @@ interface WorkCardVisualProps {
 export function WorkCardVisual({ slug }: WorkCardVisualProps) {
   if (slug === "fabric") {
     return (
-      <div className="relative w-full h-36 border-b border-[var(--grid)] bg-[var(--bg)] overflow-hidden">
+      <div className="relative w-full h-36 border-b border-[var(--glass-border)] bg-[var(--bg)] overflow-hidden rounded-t-[calc(var(--card-radius)-1px)]">
         <img
           src={assetPath("/assets/lab/fabric-cockpit.webp")}
           alt="The Fabric live dashboard preview"
@@ -26,7 +26,7 @@ export function WorkCardVisual({ slug }: WorkCardVisualProps) {
 
   if (slug === "openfoci") {
     return (
-      <div className="relative w-full h-36 border-b border-[var(--grid)] bg-[var(--bg)] overflow-hidden">
+      <div className="relative w-full h-36 border-b border-[var(--glass-border)] bg-[var(--bg)] overflow-hidden rounded-t-[calc(var(--card-radius)-1px)]">
         <img
           src={assetPath("/assets/lab/openfoci-cockpit.webp")}
           alt="OpenFOCI cockpit preview"
@@ -43,7 +43,7 @@ export function WorkCardVisual({ slug }: WorkCardVisualProps) {
 
   if (slug === "enterprise-pharma-ai") {
     return (
-      <div className="w-full h-36 border-b border-[var(--grid)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4">
+      <div className="w-full h-36 border-b border-[var(--glass-border)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4 rounded-t-[calc(var(--card-radius)-1px)]">
         <svg viewBox="0 0 420 110" className="w-full h-full max-w-[380px]" aria-hidden="true">
           <rect x="8" y="34" width="84" height="42" fill="var(--surface)" stroke="var(--grid)" />
           <rect x="8" y="34" width="84" height="3" fill="var(--amber)" />
@@ -72,7 +72,7 @@ export function WorkCardVisual({ slug }: WorkCardVisualProps) {
 
   if (slug === "qagent") {
     return (
-      <div className="w-full h-36 border-b border-[var(--grid)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4">
+      <div className="w-full h-36 border-b border-[var(--glass-border)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4 rounded-t-[calc(var(--card-radius)-1px)]">
         <svg viewBox="0 0 420 110" className="w-full h-full max-w-[380px]" aria-hidden="true">
           <rect x="8" y="34" width="90" height="42" fill="var(--surface)" stroke="var(--grid)" />
           <rect x="8" y="34" width="90" height="3" fill="var(--teal)" />
@@ -99,7 +99,7 @@ export function WorkCardVisual({ slug }: WorkCardVisualProps) {
 
   if (slug === "smarturlink") {
     return (
-      <div className="w-full h-36 border-b border-[var(--grid)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4">
+      <div className="w-full h-36 border-b border-[var(--glass-border)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4 rounded-t-[calc(var(--card-radius)-1px)]">
         <svg viewBox="0 0 420 110" className="w-full h-full max-w-[380px]" aria-hidden="true">
           <rect x="10" y="34" width="92" height="42" fill="var(--surface)" stroke="var(--flame)" />
           <rect x="10" y="34" width="92" height="3" fill="var(--flame)" />
@@ -125,7 +125,7 @@ export function WorkCardVisual({ slug }: WorkCardVisualProps) {
   }
 
   return (
-    <div className="w-full h-36 border-b border-[var(--grid)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4">
+    <div className="w-full h-36 border-b border-[var(--glass-border)] bg-[var(--inset)] flex items-center justify-center overflow-hidden px-4 rounded-t-[calc(var(--card-radius)-1px)]">
       <svg viewBox="0 0 420 110" className="w-full h-full max-w-[380px]" aria-hidden="true">
         <rect x="28" y="36" width="100" height="38" fill="var(--surface)" stroke="var(--amber)" />
         <text x="78" y="59" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700">BLE 10 Hz</text>

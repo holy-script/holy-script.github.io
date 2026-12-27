@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
+import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 
 function formatResumeMarkdown(): string {
@@ -138,9 +139,12 @@ export function ResumeView() {
       </div>
 
       {/* Washitsu Vertical Editorial Resume Sheet */}
-      <article className="border border-[var(--grid)] bg-[var(--surface)]">
-        <header className="p-6 sm:p-8 border-b border-[var(--grid)]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--grid)]">
+      <article className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md overflow-hidden">
+        <header className="relative p-6 sm:p-8 border-b border-[var(--glass-border)]">
+          <div className="no-print">
+            <BloomAccent slot="work" assetIdOverride="palash-10" className="w-14 sm:w-24 -top-2 right-1 sm:top-0 sm:right-2" />
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--glass-border)] pr-14 sm:pr-24">
             <div>
               <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--flame)] mb-1">
                 CURRICULUM VITAE // SINGLE-SOURCE DOSSIER
@@ -194,9 +198,9 @@ export function ResumeView() {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[1px] bg-[var(--grid)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--glass-border)]">
           {/* Left Main Column (8 cols) */}
-          <div className="lg:col-span-8 bg-[var(--surface)] p-6 sm:p-8 flex flex-col gap-8">
+          <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col gap-8">
             <section aria-labelledby="resume-exp-heading">
               <div className="flex items-center justify-between pb-2.5 mb-5 border-b border-[var(--grid)]">
                 <h2

@@ -123,7 +123,7 @@ const PREPAINT_SCRIPT = `
     var defaults = {
       'deep-tide': ['glass', 'coastal-mix'],
       'sea-mist': ['glass', 'coastal-mix'],
-      'twilight-cove': ['soft', 'coastal-mix'],
+      'twilight-cove': ['glass', 'coastal-mix'],
       'driftwood-linen': ['soft', 'coastal-mix'],
       'ember-wood': ['crisp', 'palash-only']
     };
@@ -133,7 +133,7 @@ const PREPAINT_SCRIPT = `
     var storedVibe = localStorage.getItem('hs-vibe');
     var vibe = vibes.indexOf(urlVibe) !== -1
       ? urlVibe
-      : (urlTheme === 'light' ? 'sea-mist' : (urlTheme === 'dark' ? 'deep-tide' : (vibes.indexOf(storedVibe) !== -1 ? storedVibe : 'deep-tide')));
+      : (urlTheme === 'light' ? 'sea-mist' : (urlTheme === 'dark' ? 'twilight-cove' : (vibes.indexOf(storedVibe) !== -1 ? storedVibe : 'twilight-cove')));
     var theme = lightVibes[vibe] ? 'light' : 'dark';
     var urlSurface = params.get('surface');
     var storedSurface = localStorage.getItem('hs-surface');
@@ -165,7 +165,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-vibe="deep-tide"
+      data-vibe="twilight-cove"
       data-theme="dark"
       data-surface="glass"
       data-elements="coastal-mix"
@@ -173,7 +173,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08131a" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1322" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebf3f5" />
         <meta name="build-sha" content={BUILD_SHA} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -111,6 +111,8 @@ export function ArchitectureDiagram({
       {/* Responsive SVG Topology Canvas (scroll-scrubbed GPU transform on desktop) */}
       <motion.div
         style={shouldReduce ? undefined : { scale: scrollScale, y: scrollY }}
+        tabIndex={0}
+        aria-label={`${title} scrollable architecture diagram`}
         className="p-4 sm:p-6 bg-[var(--bg)] overflow-x-auto will-change-transform"
       >
         <svg

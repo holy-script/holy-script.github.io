@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
-      <header className="relative border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8">
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8">
         <BloomAccent slot="work" />
-        <div className="pr-14 sm:pr-24">
+        <div className="pr-16 sm:pr-24">
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             Selected Work
           </span>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/portfolio";
+import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { CaseStudyStoryFlow } from "@/components/work/CaseStudyStoryFlow";
 import { JuicyMeter } from "@/components/interactive/JuicyMeter";
 import { ProjectDemoMedia } from "@/components/work/ProjectDemoMedia";
@@ -60,19 +61,22 @@ export default async function CaseStudyPage({
       </div>
 
       {/* Masthead */}
-      <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--grid)]">
-          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
-            {study.category} · {study.tag}
-          </span>
-          <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 border border-[var(--grid)] bg-[var(--inset)] text-[var(--teal)]">
-            {study.badge}
-          </span>
-        </div>
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 space-y-5">
+        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-12 sm:w-20 md:w-24 -top-2 right-1 sm:-top-3 sm:right-2" />
+        <div className="space-y-4 pr-16 sm:pr-28">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--glass-border)]">
+            <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">
+              {study.category} · {study.tag}
+            </span>
+            <span className="font-mono-tech text-[10px] tracking-wide px-2 py-0.5 rounded-[var(--pill-radius)] border border-[var(--glass-border)] bg-[var(--inset)] text-[var(--teal)]">
+              {study.badge}
+            </span>
+          </div>
 
-        <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)]">
-          {study.title}
-        </SplitHeadline>
+          <SplitHeadline as="h1" className="font-display text-4xl sm:text-5xl text-[var(--ink)] w-fit max-w-full">
+            {study.title}
+          </SplitHeadline>
+        </div>
         <p className="text-base sm:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
           {study.summary}
         </p>
@@ -122,7 +126,7 @@ export default async function CaseStudyPage({
 
       {/* Optional Rendered Demo Trailer (Core Work studies) */}
       {DEMO_MEDIA[study.slug] && (
-        <section aria-label={`${study.title} demo trailer`} className="border border-[var(--grid)] bg-[var(--surface)] overflow-hidden">
+        <section aria-label={`${study.title} demo trailer`} className="border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] overflow-hidden">
           <ProjectDemoMedia slug={study.slug} tall />
         </section>
       )}
@@ -133,9 +137,9 @@ export default async function CaseStudyPage({
       {/* Executive Readout Bar */}
       <section
         aria-label="Executive readout"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y sm:divide-y-0 sm:divide-x divide-[var(--glass-border)]"
       >
-        <div className="bg-[var(--inset)] p-4 sm:p-5">
+        <div className="p-4 sm:p-5">
           <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
             Context / Client
           </div>
@@ -143,7 +147,7 @@ export default async function CaseStudyPage({
             {study.contextClient}
           </div>
         </div>
-        <div className="bg-[var(--inset)] p-4 sm:p-5">
+        <div className="p-4 sm:p-5">
           <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
             My Role
           </div>
@@ -151,7 +155,7 @@ export default async function CaseStudyPage({
             {study.myRole}
           </div>
         </div>
-        <div className="bg-[var(--inset)] p-4 sm:p-5">
+        <div className="p-4 sm:p-5">
           <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--muted)]">
             Core Constraint
           </div>
@@ -159,7 +163,7 @@ export default async function CaseStudyPage({
             {study.coreConstraint}
           </div>
         </div>
-        <div className="bg-[var(--inset)] p-4 sm:p-5">
+        <div className="p-4 sm:p-5">
           <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--teal)]">
             Verified Outcome
           </div>
@@ -188,7 +192,7 @@ export default async function CaseStudyPage({
         >
           TELEMETRY &amp; VERIFIED BENCHMARKS
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]">
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y md:divide-y-0 md:divide-x divide-[var(--glass-border)]">
           {study.kpis.map((kpi) => (
             <JuicyMeter
               key={kpi.id}
@@ -204,11 +208,11 @@ export default async function CaseStudyPage({
       {/* Next / Prev Navigation */}
       <nav
         aria-label="Case study pagination"
-        className="grid grid-cols-1 sm:grid-cols-2 gap-[1px] bg-[var(--grid)] border border-[var(--grid)]"
+        className="grid grid-cols-1 sm:grid-cols-2 border border-[var(--glass-border)] rounded-[var(--card-radius)] overflow-hidden bg-[var(--glass-bg)] backdrop-blur-md divide-y sm:divide-y-0 sm:divide-x divide-[var(--glass-border)]"
       >
         <Link
           href={`/work/${prev.slug}`}
-          className="bg-[var(--surface)] hover:bg-[var(--elevated)] p-5 flex items-center justify-between gap-3 transition-colors"
+          className="hover:bg-[var(--elevated)]/60 p-5 flex items-center justify-between gap-3 transition-colors"
         >
           <div>
             <span className="font-mono-tech text-[10px] uppercase text-[var(--muted)] block">
@@ -221,7 +225,7 @@ export default async function CaseStudyPage({
 
         <Link
           href={`/work/${next.slug}`}
-          className="bg-[var(--surface)] hover:bg-[var(--elevated)] p-5 flex items-center justify-between gap-3 transition-colors sm:text-right"
+          className="hover:bg-[var(--elevated)]/60 p-5 flex items-center justify-between gap-3 transition-colors sm:text-right"
         >
           <ArrowRight className="w-4 h-4 text-[var(--flame)] shrink-0 sm:order-2" strokeWidth={1.75} aria-hidden="true" />
           <div className="sm:order-1 sm:ml-auto">

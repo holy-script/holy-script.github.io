@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
+import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
@@ -17,8 +18,9 @@ export default function ExperiencePage() {
 
   return (
     <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 md:py-14 space-y-8">
-      <header className="border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
+      <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <BloomAccent slot="work" assetIdOverride="palash-06" />
+        <div className="pr-16 sm:pr-24">
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--flame)]">
             Experience
           </span>
@@ -30,7 +32,7 @@ export default function ExperiencePage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 shrink-0">
+        <div className="flex flex-wrap gap-2 shrink-0 sm:pr-20">
           <Link
             href="/resume"
             className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-2.5 min-h-[40px] border border-[var(--border-strong)] bg-[var(--inset)] hover:border-[var(--flame)] text-[var(--ink)] inline-flex items-center gap-1.5"
@@ -53,7 +55,7 @@ export default function ExperiencePage() {
         {/* Left: Washitsu Vertical Timeline (8 cols) */}
         <section
           aria-labelledby="exp-timeline-heading"
-          className="lg:col-span-8 border border-[var(--grid)] bg-[var(--surface)] p-6 sm:p-8"
+          className="lg:col-span-8 surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8"
         >
           <div className="flex items-center justify-between pb-3 mb-6 border-b border-[var(--grid)]">
             <h2
@@ -141,7 +143,7 @@ export default function ExperiencePage() {
         <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
           <section
             aria-labelledby="edu-heading"
-            className="border border-[var(--grid)] bg-[var(--surface)] p-6 space-y-4"
+            className="surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 space-y-4"
           >
             <h2
               id="edu-heading"
@@ -169,7 +171,7 @@ export default function ExperiencePage() {
 
           <section
             aria-labelledby="honors-heading"
-            className="border border-[var(--grid)] bg-[var(--surface)] p-6 space-y-4"
+            className="surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 space-y-4"
           >
             <h2
               id="honors-heading"

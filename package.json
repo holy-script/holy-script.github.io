@@ -10,7 +10,8 @@
     "lint": "next lint",
     "resume:build": "node scripts/build-resume.mjs",
     "infographics:build": "node scripts/generate-infographics.mjs",
-    "test:live": "node scripts/verify-live.mjs"
+    "test:live": "node scripts/verify-live.mjs",
+    "test:a11y": "node scripts/verify-a11y.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -30,6 +31,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "15.2.1",
     "jsqr": "^1.4.0",
