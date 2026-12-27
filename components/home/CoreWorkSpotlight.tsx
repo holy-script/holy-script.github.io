@@ -306,7 +306,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
         </div>
 
         {/* Right: Progress Rail + Clickable Chapter Tabs & Compact Rows */}
-        <div className="lg:col-span-6 xl:col-span-5 flex gap-3.5 h-full min-h-0">
+        <div className="lg:col-span-6 xl:col-span-5 flex gap-3.5 h-full min-h-0 min-w-0 overflow-hidden">
           {/* Vertical Scrubbed Progress Rail (01 / 04) */}
           <div className="hidden xl:flex flex-col items-center justify-between py-1 shrink-0 w-8">
             <span className="font-mono-tech text-[10px] font-bold text-[var(--flame)]">
@@ -324,10 +324,10 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
             </span>
           </div>
 
-          <div className="flex-1 flex flex-col gap-2.5 h-full min-h-0">
+          <div className="flex-1 min-w-0 flex flex-col gap-2.5 h-full min-h-0">
             {/* Numbered Chapter Tabs */}
             <div
-              className="shrink-0 grid grid-cols-4 gap-1 border border-[var(--grid)] bg-[var(--surface)] p-1"
+              className="shrink-0 w-full min-w-0 grid grid-cols-4 gap-1 border border-[var(--grid)] bg-[var(--surface)] p-1"
               role="tablist"
               aria-label="Core work chapters"
             >
@@ -353,7 +353,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
             </div>
 
             {/* Compact Chapter Rows (Click-only — hover NEVER hijacks!) */}
-            <div className="flex-1 min-h-0 flex flex-col gap-2">
+            <div className="flex-1 min-h-0 min-w-0 flex flex-col gap-2">
               {systems.map((sys, idx) => {
                 const active = idx === safeIndex;
                 return (
@@ -370,14 +370,14 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                         handleSelectChapter(idx);
                       }
                     }}
-                    className={`cursor-pointer border px-4 py-2.5 xl:py-3 min-h-0 flex-1 flex flex-col justify-between gap-1.5 transition-colors duration-200 overflow-hidden ${
+                    className={`cursor-pointer border px-4 py-2.5 xl:py-3 min-h-0 min-w-0 flex-1 flex flex-col justify-between gap-1.5 transition-colors duration-200 overflow-hidden ${
                       active
                         ? "border-[var(--flame)] bg-[var(--elevated)]"
                         : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--border-strong)]"
                     }`}
                   >
-                    <div className="space-y-0.5 min-h-0">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="space-y-0.5 min-h-0 min-w-0">
+                      <div className="flex items-center justify-between gap-2 min-w-0">
                         <span className="font-mono-tech text-[10px] font-bold text-[var(--flame)] truncate">
                           {sys.code} · {sys.category}
                         </span>
@@ -393,8 +393,8 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--grid)]">
-                      <span className="font-mono-tech text-[10px] xl:text-[11px] text-[var(--teal)] truncate">
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--grid)] min-w-0">
+                      <span className="font-mono-tech text-[10px] xl:text-[11px] text-[var(--teal)] truncate min-w-0 flex-1">
                         {sys.verifiedOutcome}
                       </span>
                       <Link
