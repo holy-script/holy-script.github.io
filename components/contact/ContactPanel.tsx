@@ -203,6 +203,7 @@ export function ContactPanel() {
               placeholder="Your name"
               aria-label="Your name"
               data-ph-no-capture="true"
+              data-clarity-mask="true"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
@@ -213,6 +214,7 @@ export function ContactPanel() {
               placeholder="Email or LinkedIn"
               aria-label="Email or LinkedIn handle"
               data-ph-no-capture="true"
+              data-clarity-mask="true"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
@@ -220,6 +222,7 @@ export function ContactPanel() {
             <select
               aria-label="Topic"
               data-ph-no-capture="true"
+              data-clarity-mask="true"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)]"
@@ -237,6 +240,7 @@ export function ContactPanel() {
             placeholder="Quick note about the role, project, or timeline..."
             aria-label="Message"
             data-ph-no-capture="true"
+              data-clarity-mask="true"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             className="ph-no-capture w-full min-w-0 box-border min-h-[116px] px-3.5 py-2.5 rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"

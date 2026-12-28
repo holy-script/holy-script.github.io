@@ -42,6 +42,16 @@ interface PostHogLike {
   capture: (eventName: string, properties?: Record<string, unknown>) => void;
 }
 
+export type ClarityFn = ((...args: unknown[]) => void) & {
+  q?: unknown[][];
+};
+
+declare global {
+  interface Window {
+    clarity?: ClarityFn;
+  }
+}
+
 const SESSION_KEYS = {
   noTrack: "hs_no_track",
   refTag: "hs_ref_tag",
@@ -262,5 +272,13 @@ export function trackIntent(
     });
   } catch {
     // Silent failure
+  }
+
+  try {
+    if (typeof window !== "undefined") {
+      window.clarity?.("event", action);
+    }
+  } catch {
+    // Silent failure if Clarity is blocked or absent
   }
 }

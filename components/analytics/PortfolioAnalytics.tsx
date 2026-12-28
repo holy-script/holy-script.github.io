@@ -15,6 +15,7 @@ import {
   sendPortfolioEvent,
   setPostHogClient,
   trackIntent,
+  type ClarityFn,
 } from "@/lib/analytics";
 
 const SCROLL_MILESTONES = [25, 50, 75, 100] as const;
@@ -146,6 +147,41 @@ export function PortfolioAnalytics() {
             // Silent failure if PostHog is blocked by an extension or network
           });
       }
+
+      // Layer 3: Optional cookieless Microsoft Clarity heatmaps (Consent API v2 denied before script load)
+      const clarityId = (process.env.NEXT_PUBLIC_CLARITY_ID || "").trim();
+      if (
+        /^[a-zA-Z0-9_-]{4,32}$/.test(clarityId) &&
+        !document.querySelector('script[data-clarity-loader="true"]')
+      ) {
+        try {
+          if (typeof window.clarity !== "function") {
+            const stub: ClarityFn = (...args: unknown[]) => {
+              (stub.q = stub.q || []).push(args);
+            };
+            stub.q = [];
+            window.clarity = stub;
+          }
+
+          window.clarity("consentv2", {
+            ad_Storage: "denied",
+            analytics_Storage: "denied",
+          });
+          window.clarity("set", "theme", getActiveTheme());
+          window.clarity("set", "reader_lens", getActiveReaderLens());
+          if (refTag) {
+            window.clarity("set", "ref", refTag);
+          }
+
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = `https://www.clarity.ms/tag/${clarityId}`;
+          script.setAttribute("data-clarity-loader", "true");
+          document.head.appendChild(script);
+        } catch {
+          // Silent failure if Clarity is blocked or cannot be injected
+        }
+      }
     });
 
     // Visibility & pagehide dwell flushing
@@ -258,6 +294,18 @@ export function PortfolioAnalytics() {
         theme: getActiveTheme(),
         reader_lens: getActiveReaderLens(),
       });
+    } catch {
+      // Silent failure
+    }
+
+    try {
+      if (typeof window.clarity === "function") {
+        window.clarity("set", "theme", getActiveTheme());
+        window.clarity("set", "reader_lens", getActiveReaderLens());
+        if (refTag) {
+          window.clarity("set", "ref", refTag);
+        }
+      }
     } catch {
       // Silent failure
     }

@@ -184,7 +184,11 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     const page = await dCtx.newPage();
     page.on("request", (req) => {
       const reqUrl = req.url();
-      if (reqUrl.includes("/api/public/event") || reqUrl.includes("posthog.com")) {
+      if (
+        reqUrl.includes("/api/public/event") ||
+        reqUrl.includes("posthog.com") ||
+        reqUrl.includes("clarity.ms")
+      ) {
         analyticsEventRequests += 1;
         errors.push(`[Desktop] unexpected analytics request under ?no-track=1 / webdriver: ${reqUrl}`);
       }
@@ -654,7 +658,11 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     const mp = await mCtx.newPage();
     mp.on("request", (req) => {
       const reqUrl = req.url();
-      if (reqUrl.includes("/api/public/event") || reqUrl.includes("posthog.com")) {
+      if (
+        reqUrl.includes("/api/public/event") ||
+        reqUrl.includes("posthog.com") ||
+        reqUrl.includes("clarity.ms")
+      ) {
         analyticsEventRequests += 1;
         errors.push(`[Mobile] unexpected analytics request under ?no-track=1 / webdriver: ${reqUrl}`);
       }
@@ -813,7 +821,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     for (const err of errors) console.error("  -", err);
     throw new Error(`${errors.length} live verification check(s) failed.`);
   }
-  console.log(`[verify-live] Analytics opt-out & zero-cookie guard PASSED (/api/public/event + posthog.com requests=${analyticsEventRequests}, document.cookie="").`);
+  console.log(`[verify-live] Analytics opt-out & zero-cookie guard PASSED (/api/public/event + posthog.com + clarity.ms requests=${analyticsEventRequests}, document.cookie="").`);
   console.log("[verify-live] ALL desktop & mobile live checks PASSED.");
 }
 
