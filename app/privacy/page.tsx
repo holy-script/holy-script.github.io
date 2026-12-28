@@ -20,7 +20,7 @@ const PRINCIPLES = [
   {
     icon: Lock,
     title: "Zero Raw IP Storage & Masked Inputs",
-    body: "First-party events go to my private Fabric relay without storing raw IP addresses. When optional PostHog Cloud heatmaps are enabled, they run in memory-only cookieless mode with all contact form inputs masked (data-ph-no-capture), so private messages are never captured.",
+    body: "First-party events go to my private Fabric relay without storing raw IP addresses. When optional PostHog Cloud telemetry is enabled, it runs in memory-only cookieless mode with no cookies and no person profiles, powering heatmaps, anonymous desktop replays, Core Web Vitals, and error telemetry. All contact form inputs are masked via data-ph-no-capture, so private messages are never captured.",
     tone: "text-[var(--flame)]",
   },
   {

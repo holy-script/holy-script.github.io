@@ -117,15 +117,20 @@ export function PortfolioAnalytics() {
             const posthog = mod.default;
             posthog.init(phKey, {
               api_host: phHost,
+              ui_host: "https://eu.posthog.com",
               persistence: "memory",
-              cookieless_mode: "always",
+              person_profiles: "never",
               capture_pageview: false,
               capture_pageleave: true,
+              capture_dead_clicks: true,
+              capture_performance: { web_vitals: true },
+              capture_exceptions: true,
               autocapture: true,
               enable_heatmaps: true,
               disable_session_recording: !enableReplay,
               session_recording: {
                 maskAllInputs: true,
+                blockSelector: "[data-ph-no-capture]",
               },
             });
             setPostHogClient(posthog);

@@ -183,9 +183,10 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     const dCtx = await browser.newContext({ viewport: { width: 1512, height: 900 } });
     const page = await dCtx.newPage();
     page.on("request", (req) => {
-      if (req.url().includes("/api/public/event")) {
+      const reqUrl = req.url();
+      if (reqUrl.includes("/api/public/event") || reqUrl.includes("posthog.com")) {
         analyticsEventRequests += 1;
-        errors.push(`[Desktop] unexpected /api/public/event request under ?no-track=1 / webdriver: ${req.url()}`);
+        errors.push(`[Desktop] unexpected analytics request under ?no-track=1 / webdriver: ${reqUrl}`);
       }
     });
     page.on("console", (m) => {
@@ -485,6 +486,10 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         }
       }
     }
+    const desktopCookies = await page.evaluate(() => document.cookie || "");
+    if (desktopCookies.trim().length > 0) {
+      errors.push(`[Desktop] expected empty document.cookie, got "${desktopCookies}"`);
+    }
     await dCtx.close();
 
     // --- TALL DESKTOP CENTERING CHECK (1512x960) ---
@@ -648,9 +653,10 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     });
     const mp = await mCtx.newPage();
     mp.on("request", (req) => {
-      if (req.url().includes("/api/public/event")) {
+      const reqUrl = req.url();
+      if (reqUrl.includes("/api/public/event") || reqUrl.includes("posthog.com")) {
         analyticsEventRequests += 1;
-        errors.push(`[Mobile] unexpected /api/public/event request under ?no-track=1 / webdriver: ${req.url()}`);
+        errors.push(`[Mobile] unexpected analytics request under ?no-track=1 / webdriver: ${reqUrl}`);
       }
     });
     mp.on("console", (m) => {
@@ -793,6 +799,10 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
         }
       }
     }
+    const mobileCookies = await mp.evaluate(() => document.cookie || "");
+    if (mobileCookies.trim().length > 0) {
+      errors.push(`[Mobile] expected empty document.cookie, got "${mobileCookies}"`);
+    }
     await mCtx.close();
   } finally {
     await browser.close();
@@ -803,7 +813,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     for (const err of errors) console.error("  -", err);
     throw new Error(`${errors.length} live verification check(s) failed.`);
   }
-  console.log(`[verify-live] Analytics opt-out guard PASSED (/api/public/event requests=${analyticsEventRequests}).`);
+  console.log(`[verify-live] Analytics opt-out & zero-cookie guard PASSED (/api/public/event + posthog.com requests=${analyticsEventRequests}, document.cookie="").`);
   console.log("[verify-live] ALL desktop & mobile live checks PASSED.");
 }
 
