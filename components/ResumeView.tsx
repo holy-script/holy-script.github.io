@@ -145,7 +145,7 @@ export function ResumeView() {
       <article className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md overflow-hidden">
         <header className="relative p-6 sm:p-8 border-b border-[var(--glass-border)]">
           <div className="no-print">
-            <BloomAccent slot="work" assetIdOverride="palash-10" className="w-14 sm:w-24 -top-2 right-1 sm:top-0 sm:right-2" />
+            <BloomAccent slot="work" assetIdOverride="palash-10" className="w-20 sm:w-24 md:w-28 -top-2 right-1 sm:top-0 sm:right-2" />
           </div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--glass-border)] pr-14 sm:pr-24">
             <div>

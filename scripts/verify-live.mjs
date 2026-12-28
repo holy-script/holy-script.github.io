@@ -49,6 +49,15 @@ const ARTIFACTS = [
   "assets/coastal/nautilus-porcelain.webp",
   "assets/coastal/palash-coastal-bouquet.webp",
   "assets/coastal/caustic-ribbon.webp",
+  "assets/coastal/eucalyptus-oats.webp",
+  "assets/coastal/palm-frond.webp",
+  "assets/coastal/driftwood-arc.webp",
+  "assets/coastal/scallop-pearl.webp",
+  "assets/coastal/tide-mist-wash.webp",
+  "assets/coastal/palash-sea-sprig.webp",
+  "assets/coastal/palash-twilight-bloom.webp",
+  "assets/coastal/salt-linen-wash.webp",
+  "assets/coastal/twilight-indigo-wash.webp",
 ];
 
 function parseArgs(argv) {

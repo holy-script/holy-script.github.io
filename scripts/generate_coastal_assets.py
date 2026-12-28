@@ -147,6 +147,52 @@ ASSETS: List[Dict[str, str]] = [
             "no horizon line, no beach, no text, no sharp frame borders."
         ),
     },
+    {
+        "name": "palash-sea-sprig",
+        "aspect": "1:1",
+        "mode": "cutout",
+        "prompt": (
+            "Editorial botanical studio photograph of vibrant burnt-orange Palash (Butea monosperma) "
+            "flame blossoms resting beside a small frosted aqua sea-glass pebble and cool blue-green "
+            "coastal eucalyptus leaves, compact balanced cluster filling the center on pure solid "
+            "#FFFFFF with generous white margin, soft coastal daylight, crisp edges, no text."
+        ),
+    },
+    {
+        "name": "palash-twilight-bloom",
+        "aspect": "1:1",
+        "mode": "cutout",
+        "prompt": (
+            "Editorial botanical studio photograph of a lush horizontal-leaning cluster of sunlit "
+            "vermilion-orange Palash flowers with misty sage coastal foliage stems, rich petal "
+            "detail, isolated centered on pure solid #FFFFFF with generous white margin, soft "
+            "daylight, crisp contour, no vase, no text."
+        ),
+    },
+    {
+        "name": "salt-linen-wash",
+        "aspect": "1:1",
+        "mode": "wash",
+        "prompt": (
+            "Minimalist editorial abstract watercolor and cold-pressed linen paper texture wash in "
+            "muted warm sand-stone, pale sage mist, and soft driftwood grey-teal blooming softly "
+            "with feathered wet-on-wet organic edges, completely surrounded by pure #FFFFFF margins "
+            "on all sides. Subtle organic paper texture for a calm light-mode website backdrop, "
+            "zero objects, zero text, zero borders."
+        ),
+    },
+    {
+        "name": "twilight-indigo-wash",
+        "aspect": "1:1",
+        "mode": "wash",
+        "prompt": (
+            "Minimalist painterly abstract atmospheric watercolor mist wash of deep ocean twilight "
+            "indigo, muted sea-glass cyan, and a faint whisper of warm sunset coral-amber blooming "
+            "softly with feathered organic edges, surrounded by pure #FFFFFF margins on all sides. "
+            "Calm editorial texture for a dark blue-hour website backdrop, zero objects, zero text, "
+            "zero borders."
+        ),
+    },
 ]
 
 

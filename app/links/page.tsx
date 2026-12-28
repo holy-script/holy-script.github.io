@@ -102,7 +102,7 @@ export default function LinksPage() {
     <div className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-10 md:py-16 space-y-6">
       {/* Header Identity Card */}
       <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 flex flex-col items-center text-center gap-4">
-        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-14 sm:w-20 md:w-24 -top-3 -right-1 sm:-top-5 sm:-right-4" />
+        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-20 sm:w-24 md:w-28 -top-3 -right-1 sm:-top-5 sm:-right-4" />
         <div className="w-24 h-24 rounded-xl border border-[var(--border-strong)] bg-[var(--inset)] overflow-hidden flex items-end justify-center">
           <img
             src={assetPath("/assets/portrait.webp")}

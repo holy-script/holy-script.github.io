@@ -64,7 +64,7 @@ export default async function CaseStudyPage({
 
       {/* Masthead */}
       <header className="relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 space-y-5">
-        <BloomAccent slot="work" assetIdOverride="palash-05" className="w-20 sm:w-24 md:w-28 -top-3 right-1 sm:-top-4 sm:right-2" />
+        <BloomAccent slot="work" assetIdOverride="palash-twilight-bloom" className="w-24 sm:w-28 md:w-36 -top-3 right-1 sm:-top-4 sm:right-2" />
         <div className="space-y-4 pr-24 sm:pr-32">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--glass-border)]">
             <span className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--flame)]">

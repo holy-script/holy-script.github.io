@@ -44,34 +44,34 @@
   --glass-border: rgba(148, 197, 248, 0.18);
 }
 
-/* 1. SEA MIST: Cool Coastal Light (Airy Salt-Air Linen, Final Light Default) */
+/* 1. SEA MIST: Calm Low-Glare Coastal Linen & Stone (Light Default) */
 :root[data-vibe="sea-mist"],
 :root[data-theme="light"]:not([data-vibe]) {
   color-scheme: light;
-  --bg: #ebf3f5;
-  --surface: #f5fafb;
-  --inset: #dfecee;
-  --elevated: #d1e3e6;
-  --grid: #b8cfd4;
-  --border: rgba(15, 36, 48, 0.14);
-  --border-strong: rgba(10, 102, 96, 0.34);
-  --ink: #0f2430;
-  --muted: #3d5767;
-  --flame: #ad310a;
-  --flame-hover: #932807;
+  --bg: #dde5e3;
+  --surface: #e7eeec;
+  --inset: #d0dcda;
+  --elevated: #c3d1cf;
+  --grid: #a0b4b3;
+  --border: rgba(13, 31, 42, 0.14);
+  --border-strong: rgba(7, 89, 83, 0.38);
+  --ink: #0d1f2a;
+  --muted: #2d4654;
+  --flame: #a32c08;
+  --flame-hover: #892406;
   --on-flame: #ffffff;
-  --amber: #8f4408;
-  --teal: #0a6660;
-  --ocean: #0369a1;
-  --header-bg: rgba(235, 243, 245, 0.84);
-  --aura-glow: rgba(3, 105, 161, 0.15);
-  --aura-secondary: rgba(173, 49, 10, 0.10);
-  --palash-glow-core: rgba(212, 72, 24, 0.26);
-  --palash-glow-halo: rgba(255, 148, 72, 0.16);
-  --spotlight: rgba(10, 102, 96, 0.09);
-  --petal-shadow: drop-shadow(0 12px 22px rgba(15, 36, 48, 0.20));
-  --glass-bg: rgba(245, 250, 251, 0.80);
-  --glass-border: rgba(15, 36, 48, 0.14);
+  --amber: #7d3a06;
+  --teal: #075953;
+  --ocean: #045987;
+  --header-bg: rgba(216, 226, 224, 0.88);
+  --aura-glow: rgba(4, 89, 135, 0.14);
+  --aura-secondary: rgba(163, 44, 8, 0.09);
+  --palash-glow-core: rgba(212, 72, 24, 0.22);
+  --palash-glow-halo: rgba(255, 148, 72, 0.12);
+  --spotlight: rgba(7, 89, 83, 0.09);
+  --petal-shadow: drop-shadow(0 12px 22px rgba(13, 31, 42, 0.26));
+  --glass-bg: rgba(231, 238, 236, 0.80);
+  --glass-border: rgba(13, 31, 42, 0.15);
 }
 
 /* 2. TWILIGHT COVE: Blue-Hour Indigo Dark + Soft Coral Sunset (Final Dark Default) */
@@ -169,25 +169,44 @@ html.lenis body {
   font-size: 0.75rem;
 }
 
-/* Ambient Horizon Washes per Vibe */
+/* Ambient Horizon Washes + Tactile Weave Textures per Vibe */
 :root[data-vibe="sea-mist"] body,
 :root[data-theme="light"]:not([data-vibe]) body {
   background-image:
-    radial-gradient(ellipse 90% 44% at 50% 0%, rgba(56, 189, 248, 0.10), transparent 64%),
-    radial-gradient(ellipse 70% 35% at 15% 18%, rgba(10, 102, 96, 0.06), transparent 60%),
-    radial-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 0.65px, transparent 0.65px);
-  background-size: 100% 100%, 100% 100%, 16px 16px;
-  background-repeat: no-repeat, no-repeat, repeat;
+    radial-gradient(ellipse 90% 44% at 50% 0%, rgba(7, 89, 83, 0.08), transparent 64%),
+    radial-gradient(ellipse 72% 40% at 15% 18%, rgba(163, 44, 8, 0.055), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(13, 31, 42, 0.022) 0px,
+      rgba(13, 31, 42, 0.022) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(13, 31, 42, 0.018) 0px,
+      rgba(13, 31, 42, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
 :root[data-vibe="twilight-cove"] body,
 :root[data-theme="dark"]:not([data-vibe]) body {
   background-image:
     radial-gradient(ellipse 90% 42% at 50% 0%, rgba(125, 211, 252, 0.10), transparent 64%),
-    radial-gradient(ellipse 60% 36% at 82% 8%, rgba(255, 107, 61, 0.075), transparent 62%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2, 6, 18, 0.34) 100%);
+    radial-gradient(ellipse 60% 36% at 82% 8%, rgba(255, 107, 61, 0.085), transparent 62%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 52%, rgba(2, 6, 18, 0.36) 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(148, 197, 248, 0.022) 0px,
+      rgba(148, 197, 248, 0.022) 1px,
+      transparent 1px,
+      transparent 14px
+    );
   background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 :root[data-theme="light"] .paper-matte {
@@ -211,12 +230,12 @@ body::before {
 }
 
 :root[data-theme="dark"] body::before {
-  opacity: 0.05;
+  opacity: 0.065;
   mix-blend-mode: soft-light;
 }
 
 :root[data-theme="light"] body::before {
-  opacity: 0.04;
+  opacity: 0.065;
   mix-blend-mode: multiply;
 }
 

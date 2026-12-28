@@ -10,7 +10,12 @@ export function SiteFooter() {
   return (
     <footer className="no-print relative overflow-hidden w-full border-t border-[var(--grid)] bg-[var(--inset)] mt-12">
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 relative">
-        <BloomAccent slot="footer" />
+        <BloomAccent
+          slot="footer"
+          cyclePool="coastal"
+          cycleOffset={2}
+          className="w-20 sm:w-24 md:w-28 top-3 right-2 md:right-4"
+        />
 
         <div className="py-8 pr-20 sm:pr-24 md:pr-32 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-b border-[var(--grid)]">
           <div className="md:col-span-5 flex flex-col gap-2">

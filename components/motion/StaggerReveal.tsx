@@ -26,9 +26,9 @@ export function StaggerReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14, scale: 0.985 }}
+      initial={{ opacity: 1, y: 14, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.42,
         delay: Math.min(index * 0.045, 0.36),

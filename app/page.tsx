@@ -27,7 +27,7 @@ export default function HomePage() {
       <div className="w-full border-b border-[var(--grid)] bg-[var(--inset)]">
         <Container className="py-2 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[var(--muted)]">
           <div className="flex items-center gap-2">
-            <MathCurveGlyph size={14} />
+            <MathCurveGlyph size={18} />
             <span>{IDENTITY.availability}</span>
           </div>
           <div className="flex items-center gap-4">
@@ -177,7 +177,7 @@ export default function HomePage() {
       </section>
 
       {/* Subtle Ocean Caustic Section Divider */}
-      <TideDivider />
+      <TideDivider variant="driftwood" />
 
       {/* Verified Outcome Metrics Strip */}
       <section className="w-full border-t border-[var(--grid)] bg-[var(--bg)]">

@@ -12,6 +12,7 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { FloatingContactWidget } from "@/components/contact/FloatingContactWidget";
 import { PortfolioAnalytics } from "@/components/analytics/PortfolioAnalytics";
+import { AmbientTextureLayer } from "@/components/bloom/AmbientTextureLayer";
 import "./globals.css";
 
 function readBuildSha(): string {
@@ -177,7 +178,8 @@ export default function RootLayout({
         <SiteProviders>
           <SmoothScrollProvider>
             <SignaturePreloader />
-            <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+            <AmbientTextureLayer />
+            <div className="relative z-10 min-h-screen w-full overflow-x-clip flex flex-col bg-transparent text-[var(--ink)]">
               <a href="#main-content" className="skip-link">
                 Skip to main content
               </a>

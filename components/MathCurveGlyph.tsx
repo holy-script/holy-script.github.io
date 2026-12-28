@@ -55,28 +55,28 @@ export function MathCurveGlyph({ size = 18, className = "" }: MathCurveGlyphProp
         cx="16"
         cy="16"
         r="14"
-        stroke="var(--grid-strong)"
-        strokeWidth="0.8"
+        stroke="var(--border-strong)"
+        strokeWidth="1.1"
         strokeDasharray="2 2"
       />
       <g className="math-curve-rotator">
         <path
           d={primaryPath}
           stroke="var(--teal)"
-          strokeWidth="1.25"
+          strokeWidth="1.65"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity="0.85"
+          opacity="0.92"
         />
         <path
           d={accentPath}
           stroke="var(--flame)"
-          strokeWidth="1.35"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </g>
-      <circle cx="16" cy="16" r="1.6" fill="var(--flame)" />
+      <circle cx="16" cy="16" r="1.8" fill="var(--flame)" />
     </svg>
   );
 }
