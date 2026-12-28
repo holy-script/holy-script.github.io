@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useSite, type ReaderLens } from "@/components/providers/SiteProviders";
+import { trackIntent } from "@/lib/analytics";
 
 const OPTIONS: Array<{ id: ReaderLens; label: string }> = [
   { id: "overview", label: "Overview" },
@@ -26,7 +27,12 @@ export function ReaderLensToggle({ className = "" }: { className?: string }) {
             key={opt.id}
             type="button"
             aria-pressed={active}
-            onClick={() => setReaderLens(opt.id)}
+            onClick={() => {
+              if (opt.id !== readerLens) {
+                trackIntent("reader_lens_switch", { lens: opt.id });
+              }
+              setReaderLens(opt.id);
+            }}
             className={`relative font-mono-tech text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 min-h-[32px] rounded-[var(--pill-radius)] transition-colors ${
               active
                 ? "bg-[var(--flame)] text-[var(--on-flame)]"

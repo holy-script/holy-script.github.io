@@ -9,6 +9,7 @@ import {
   Square,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { trackIntent } from "@/lib/analytics";
 
 export interface LabSpec {
   label: string;
@@ -116,7 +117,10 @@ export function LabEmbedCard({
               {canEmbed ? (
                 <button
                   type="button"
-                  onClick={() => setLaunched(true)}
+                  onClick={() => {
+                    trackIntent("lab_demo_interact", { demo: code, action: "launch" });
+                    setLaunched(true);
+                  }}
                   className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2.5 min-h-[40px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" strokeWidth={1.75} aria-hidden="true" />
@@ -125,7 +129,10 @@ export function LabEmbedCard({
               ) : hasAnimatedPreview ? (
                 <button
                   type="button"
-                  onClick={() => setPlayingGif((p) => !p)}
+                  onClick={() => {
+                    trackIntent("lab_demo_interact", { demo: code, action: playingGif ? "pause_gif" : "play_gif" });
+                    setPlayingGif((p) => !p);
+                  }}
                   className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2.5 min-h-[40px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
                 >
                   {playingGif ? (

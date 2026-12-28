@@ -17,6 +17,7 @@ import { assetPath } from "@/lib/assets";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSite } from "@/components/providers/SiteProviders";
+import { trackIntent } from "@/lib/analytics";
 
 export function ClosingCta() {
   const { setContactOpen } = useSite();
@@ -25,6 +26,7 @@ export function ClosingCta() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(IDENTITY.email);
+      trackIntent("email_copy", { surface: "closing_cta" });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -67,7 +69,10 @@ export function ClosingCta() {
           <MagneticButton strength={8}>
             <button
               type="button"
-              onClick={() => setContactOpen(true)}
+              onClick={() => {
+                trackIntent("contact_live_open", { surface: "closing_cta" });
+                setContactOpen(true);
+              }}
               className="group tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-5 py-3 min-h-[44px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-2"
             >
               <MessageSquare className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -79,6 +84,8 @@ export function ClosingCta() {
             <a
               href={assetPath("/Palash_Johri_Resume.pdf")}
               download="Palash_Johri_Resume.pdf"
+              data-analytics-handled="true"
+              onClick={() => trackIntent("resume_download", { source: "closing_cta" })}
               className="tactile-btn font-mono-tech text-xs font-semibold uppercase tracking-wider px-4 py-3 min-h-[44px] bg-[var(--inset)] hover:bg-[var(--elevated)] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] inline-flex items-center gap-2"
             >
               <Download className="w-4 h-4 text-[var(--amber)]" strokeWidth={1.75} aria-hidden="true" />

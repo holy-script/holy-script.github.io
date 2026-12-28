@@ -506,7 +506,11 @@ function buildPrintHtml(data) {
       <span class="dot">•</span>${" "}
       <a href="mailto:${escHtml(basics.email)}">${escHtml(basics.email)}</a>${" "}
       <span class="dot">•</span>${" "}
-      <a href="${escHtml(basics.website)}">holyscript.tech</a>
+      <a href="${escHtml(
+        basics.website.includes("?")
+          ? `${basics.website}&ref=resume-pdf`
+          : `${basics.website}?ref=resume-pdf`
+      )}">holy-script.github.io</a>
       ${github ? `${" "}<span class="dot">•</span>${" "}<a href="${escHtml(github.url)}">github.com/${escHtml(github.username)}</a>` : ""}
       ${linkedin ? `${" "}<span class="dot">•</span>${" "}<a href="${escHtml(linkedin.url)}">linkedin.com/in/${escHtml(linkedin.username)}</a>` : ""}
     </div>

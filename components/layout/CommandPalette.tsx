@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { CASE_STUDIES, IDENTITY } from "@/data/portfolio";
 import { assetPath } from "@/lib/assets";
+import { trackIntent } from "@/lib/analytics";
 import { useSite } from "@/components/providers/SiteProviders";
 
 interface CommandItem {
@@ -118,6 +119,7 @@ export function CommandPalette() {
         run: async () => {
           try {
             await navigator.clipboard.writeText(IDENTITY.email);
+            trackIntent("email_copy", { surface: "command_palette" });
             setCopiedEmail(true);
             triggerPulse("teal");
             setTimeout(() => setCopiedEmail(false), 1800);
@@ -135,6 +137,7 @@ export function CommandPalette() {
         keywords: "download pdf resume ats",
         run: () => {
           triggerPulse("teal");
+          trackIntent("resume_download", { source: "command_palette" });
           const link = document.createElement("a");
           link.href = assetPath("/Palash_Johri_Resume.pdf");
           link.download = "Palash_Johri_Resume.pdf";

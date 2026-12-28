@@ -9,9 +9,11 @@ import { LINKS_URL } from "@/lib/site";
 import { HolyScriptBarcode } from "@/components/HolyScriptBarcode";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-
-const FABRIC_API_BASE =
-  process.env.NEXT_PUBLIC_FABRIC_API_URL || "https://fabric-hq.vercel.app";
+import {
+  FABRIC_API_BASE,
+  getSessionContext,
+  trackIntent,
+} from "@/lib/analytics";
 
 type PingStatus = "idle" | "sending" | "sent" | "fallback";
 
@@ -28,6 +30,7 @@ export function ContactPanel() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(IDENTITY.email);
+      trackIntent("email_copy", { surface: "contact_panel" });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -56,9 +59,11 @@ export function ContactPanel() {
           topic,
           message: message.trim(),
           website: honeypot,
+          sessionContext: getSessionContext(),
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      trackIntent("contact_live_submit", { surface: "contact_panel", topic });
       setPingStatus("sent");
       setFeedback("Message delivered live. I'll get back to you shortly.");
       setName("");
@@ -197,24 +202,27 @@ export function ContactPanel() {
               required
               placeholder="Your name"
               aria-label="Your name"
+              data-ph-no-capture="true"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
+              className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
             />
             <input
               type="text"
               required
               placeholder="Email or LinkedIn"
               aria-label="Email or LinkedIn handle"
+              data-ph-no-capture="true"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
+              className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
             />
             <select
               aria-label="Topic"
+              data-ph-no-capture="true"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)]"
+              className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)]"
             >
               <option value="Hiring">Hiring</option>
               <option value="Consulting">Consulting</option>
@@ -228,9 +236,10 @@ export function ContactPanel() {
             rows={4}
             placeholder="Quick note about the role, project, or timeline..."
             aria-label="Message"
+            data-ph-no-capture="true"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full min-w-0 box-border min-h-[116px] px-3.5 py-2.5 rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"
+            className="ph-no-capture w-full min-w-0 box-border min-h-[116px] px-3.5 py-2.5 rounded-lg border border-[var(--grid)] bg-[var(--surface)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">

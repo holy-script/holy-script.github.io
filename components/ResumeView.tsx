@@ -12,6 +12,7 @@ import { RESUME_DATA } from "@/data/resume";
 import { assetPath } from "@/lib/assets";
 import { BloomAccent } from "@/components/bloom/BloomAccent";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { trackIntent } from "@/lib/analytics";
 
 function formatResumeMarkdown(): string {
   const { basics, experience, projects, skills, education, honors } = RESUME_DATA;
@@ -85,6 +86,8 @@ export function ResumeView() {
             <a
               href={assetPath("/Palash_Johri_Resume.pdf")}
               download="Palash_Johri_Resume.pdf"
+              data-analytics-handled="true"
+              onClick={() => trackIntent("resume_download", { source: "resume_view" })}
               className="tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 min-h-[38px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -177,7 +180,7 @@ export function ResumeView() {
                 rel="noopener noreferrer"
                 className="font-mono-tech text-[11px] px-2.5 py-1 border border-[var(--grid)] bg-[var(--inset)] hover:border-[var(--flame)] text-[var(--ink)] inline-flex items-center gap-1"
               >
-                <span>holyscript.tech</span>
+                <span>holy-script.github.io</span>
                 <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
               </a>
               {basics.profiles.map((profile) => (

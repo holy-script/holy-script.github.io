@@ -19,6 +19,7 @@ const ROUTES = [
   "/resume/",
   "/contact/",
   "/links/",
+  "/privacy/",
 ];
 
 const MODES = ["twilight-cove", "sea-mist"];
@@ -124,7 +125,7 @@ async function runAudit() {
 
         for (const route of ROUTES) {
           totalChecks += 1;
-          const target = `${joinUrl(baseUrl, route)}?vibe=${mode}&no-intro=1`;
+          const target = `${joinUrl(baseUrl, route)}?vibe=${mode}&no-intro=1&no-track=1`;
           await page.goto(target, { waitUntil: "networkidle" });
           await page.waitForTimeout(250);
 

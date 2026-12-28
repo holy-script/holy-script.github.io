@@ -9,6 +9,7 @@ import { SpotlightCard } from "@/components/interactive/SpotlightCard";
 import { WorkCardVisual } from "@/components/work/WorkCardVisual";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { useSite } from "@/components/providers/SiteProviders";
+import { trackIntent } from "@/lib/analytics";
 
 const FILTERS: Array<"All" | ProjectCategory> = [
   "All",
@@ -104,6 +105,8 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
 
                   <Link
                     href={`/work/${sys.slug}`}
+                    data-analytics-handled="true"
+                    onClick={() => trackIntent("case_study_open", { slug: sys.slug, source: "work_gallery" })}
                     className="group/cta tactile-btn font-mono-tech text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 min-h-[36px] bg-[var(--flame)] hover:bg-[var(--flame-hover)] text-[var(--on-flame)] border border-[var(--flame)] hover:shadow-[0_0_24px_-6px_var(--aura-glow)] inline-flex items-center gap-1.5"
                   >
                     <span>Case Study</span>

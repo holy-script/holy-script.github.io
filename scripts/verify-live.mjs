@@ -14,6 +14,7 @@ const ROUTES = [
   "/about/",
   "/resume/",
   "/contact/",
+  "/privacy/",
 ];
 const ARTIFACTS = [
   "Palash_Johri_Resume.pdf",
@@ -175,11 +176,18 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
   const expectedLinksUrl = joinUrl(baseUrl, "links/");
   const browser = await chromium.launch({ headless: true });
   const errors = [];
+  let analyticsEventRequests = 0;
 
   try {
     // --- WIDE DESKTOP (1512x900) ---
     const dCtx = await browser.newContext({ viewport: { width: 1512, height: 900 } });
     const page = await dCtx.newPage();
+    page.on("request", (req) => {
+      if (req.url().includes("/api/public/event")) {
+        analyticsEventRequests += 1;
+        errors.push(`[Desktop] unexpected /api/public/event request under ?no-track=1 / webdriver: ${req.url()}`);
+      }
+    });
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(`[Desktop console] ${m.text()}`);
     });
@@ -192,7 +200,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     });
 
     for (const route of ROUTES) {
-      const target = `${joinUrl(baseUrl, route)}?v=${Date.now()}`;
+      const target = `${joinUrl(baseUrl, route)}?no-track=1&v=${Date.now()}`;
       const res = await page.goto(target, { waitUntil: "networkidle" });
       if (!res || res.status() !== 200) {
         errors.push(`[Desktop] ${route} returned ${res ? res.status() : "no response"}`);
@@ -483,7 +491,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     const tallCtx = await browser.newContext({ viewport: { width: 1512, height: 960 } });
     const tallPage = await tallCtx.newPage();
     tallPage.on("pageerror", (e) => errors.push(`[TallDesktop pageerror] ${e.message}`));
-    await tallPage.goto(`${joinUrl(baseUrl, "/")}?no-intro=1&v=${Date.now()}`, { waitUntil: "networkidle" });
+    await tallPage.goto(`${joinUrl(baseUrl, "/")}?no-intro=1&no-track=1&v=${Date.now()}`, { waitUntil: "networkidle" });
     await tallPage.waitForTimeout(300);
 
     const tallCenter = await tallPage.evaluate(async () => {
@@ -532,7 +540,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     // Verify production ?vibe=... URL parameters set document.documentElement.dataset.vibe cleanly
     const VIBE_IDS = ["twilight-cove", "sea-mist"];
     for (const vid of VIBE_IDS) {
-      await tallPage.goto(`${joinUrl(baseUrl, "/")}?vibe=${vid}&no-intro=1&v=${Date.now()}`, { waitUntil: "networkidle" });
+      await tallPage.goto(`${joinUrl(baseUrl, "/")}?vibe=${vid}&no-intro=1&no-track=1&v=${Date.now()}`, { waitUntil: "networkidle" });
       await tallPage.waitForTimeout(150);
       const actualVibe = await tallPage.evaluate(() => document.documentElement.dataset.vibe);
       if (actualVibe !== vid) {
@@ -547,7 +555,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     const macCtx = await browser.newContext({ viewport: { width: 1440, height: 820 } });
     const macPage = await macCtx.newPage();
     macPage.on("pageerror", (e) => errors.push(`[MacBook pageerror] ${e.message}`));
-    await macPage.goto(`${joinUrl(baseUrl, "/")}?no-intro=1&v=${Date.now()}`, { waitUntil: "networkidle" });
+    await macPage.goto(`${joinUrl(baseUrl, "/")}?no-intro=1&no-track=1&v=${Date.now()}`, { waitUntil: "networkidle" });
     await macPage.waitForTimeout(300);
 
     const pinFit = await macPage.evaluate(async () => {
@@ -639,6 +647,12 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
       isMobile: true,
     });
     const mp = await mCtx.newPage();
+    mp.on("request", (req) => {
+      if (req.url().includes("/api/public/event")) {
+        analyticsEventRequests += 1;
+        errors.push(`[Mobile] unexpected /api/public/event request under ?no-track=1 / webdriver: ${req.url()}`);
+      }
+    });
     mp.on("console", (m) => {
       if (m.type() === "error") errors.push(`[Mobile console] ${m.text()}`);
     });
@@ -650,7 +664,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     });
 
     for (const route of ROUTES) {
-      const target = `${joinUrl(baseUrl, route)}?v=${Date.now()}`;
+      const target = `${joinUrl(baseUrl, route)}?no-track=1&v=${Date.now()}`;
       const res = await mp.goto(target, { waitUntil: "networkidle" });
       if (!res || res.status() !== 200) {
         errors.push(`[Mobile] ${route} returned ${res ? res.status() : "no response"}`);
@@ -789,6 +803,7 @@ async function runPlaywrightChecks(baseUrl, expectedSha) {
     for (const err of errors) console.error("  -", err);
     throw new Error(`${errors.length} live verification check(s) failed.`);
   }
+  console.log(`[verify-live] Analytics opt-out guard PASSED (/api/public/event requests=${analyticsEventRequests}).`);
   console.log("[verify-live] ALL desktop & mobile live checks PASSED.");
 }
 

@@ -6,9 +6,11 @@ import { Mail, MessageSquare, Send, X } from "lucide-react";
 import { IDENTITY } from "@/data/portfolio";
 import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 import { useSite } from "@/components/providers/SiteProviders";
-
-const FABRIC_API_BASE =
-  process.env.NEXT_PUBLIC_FABRIC_API_URL || "https://fabric-hq.vercel.app";
+import {
+  FABRIC_API_BASE,
+  getSessionContext,
+  trackIntent,
+} from "@/lib/analytics";
 
 type PingStatus = "idle" | "sending" | "sent" | "fallback";
 
@@ -56,9 +58,11 @@ export function FloatingContactWidget() {
           topic,
           message: message.trim(),
           website: honeypot,
+          sessionContext: getSessionContext(),
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      trackIntent("contact_live_submit", { surface: "floating_widget", topic });
       setPingStatus("sent");
       setFeedback("Message delivered live. I'll get back to you shortly.");
       setName("");
@@ -130,24 +134,27 @@ export function FloatingContactWidget() {
                   required
                   placeholder="Your name"
                   aria-label="Your name"
+                  data-ph-no-capture="true"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
+                  className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
                 />
                 <input
                   type="text"
                   required
                   placeholder="Email or LinkedIn"
                   aria-label="Email or LinkedIn"
+                  data-ph-no-capture="true"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
+                  className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]"
                 />
                 <select
                   aria-label="Topic"
+                  data-ph-no-capture="true"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)]"
+                  className="ph-no-capture w-full min-w-0 box-border px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)]"
                 >
                   <option value="Hiring">Hiring</option>
                   <option value="Consulting">Consulting</option>
@@ -159,9 +166,10 @@ export function FloatingContactWidget() {
                   rows={4}
                   placeholder="Quick note about the role, project, or timeline..."
                   aria-label="Quick note"
+                  data-ph-no-capture="true"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full min-w-0 box-border min-h-[112px] px-3.5 py-2.5 rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"
+                  className="ph-no-capture w-full min-w-0 box-border min-h-[112px] px-3.5 py-2.5 rounded-lg border border-[var(--grid)] bg-[var(--inset)] text-base sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)] resize-y"
                 />
               </div>
 
@@ -210,7 +218,11 @@ export function FloatingContactWidget() {
       <button
         type="button"
         data-floating-contact-trigger="true"
-        onClick={() => setContactOpen(!contactOpen)}
+        onClick={() => {
+          const next = !contactOpen;
+          if (next) trackIntent("contact_live_open", { surface: "floating_widget" });
+          setContactOpen(next);
+        }}
         aria-expanded={contactOpen}
         aria-label={contactOpen ? "Close Contact Live" : "Open Contact Live"}
         className="tactile-btn font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2.5 min-h-[44px] rounded-[var(--pill-radius)] bg-[var(--surface)]/95 backdrop-blur-md text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--flame)] flex items-center gap-2.5 shadow-lg"

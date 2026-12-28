@@ -11,6 +11,7 @@ import { SignaturePreloader } from "@/components/layout/SignaturePreloader";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { FloatingContactWidget } from "@/components/contact/FloatingContactWidget";
+import { PortfolioAnalytics } from "@/components/analytics/PortfolioAnalytics";
 import "./globals.css";
 
 function readBuildSha(): string {
@@ -187,6 +188,7 @@ export default function RootLayout({
               <SiteFooter />
               <CommandPalette />
               <FloatingContactWidget />
+              <PortfolioAnalytics />
             </div>
           </SmoothScrollProvider>
         </SiteProviders>

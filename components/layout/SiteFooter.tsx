@@ -48,6 +48,9 @@ export function SiteFooter() {
             <Link href="/contact" className="text-[var(--muted)] hover:text-[var(--flame)]">
               Contact
             </Link>
+            <Link href="/privacy" className="text-[var(--muted)] hover:text-[var(--teal)]">
+              Privacy
+            </Link>
           </div>
 
           <div className="md:col-span-3 flex flex-wrap md:justify-end gap-2 font-mono-tech text-xs uppercase tracking-wider">
