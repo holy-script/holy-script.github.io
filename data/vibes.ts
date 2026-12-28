@@ -84,7 +84,7 @@ export const COASTAL_ASSETS: DecorativeAsset[] = [
     width: 960,
     height: 300,
     label: "Driftwood Arc",
-    category: "coastal",
+    category: "divider",
     note: "Sun-bleached silver-grey coastal driftwood branch in a horizontal arc.",
   },
   {
@@ -135,28 +135,23 @@ export const COASTAL_ASSETS: DecorativeAsset[] = [
 ];
 
 export const PALASH_CYCLE_POOL: string[] = [
-  "palash-coastal-bouquet",
-  "palash-sea-sprig",
-  "palash-twilight-bloom",
   "palash-02",
   "palash-03",
   "palash-04",
   "palash-05",
   "palash-06",
   "palash-07",
-  "palash-08",
   "palash-09",
   "palash-10",
 ];
 
 export const COASTAL_CYCLE_POOL: string[] = [
-  "sea-glass-stack",
   "nautilus-porcelain",
-  "eucalyptus-oats",
-  "palm-frond",
-  "driftwood-arc",
   "scallop-pearl",
+  "sea-glass-stack",
 ];
+
+export const FOOTER_COASTAL_POOL: string[] = COASTAL_CYCLE_POOL;
 
 export const PALASH_ASSETS: DecorativeAsset[] = FLOWERS.map((f) => ({
   id: `palash-${String(f.id).padStart(2, "0")}`,
@@ -203,7 +198,7 @@ export const VIBES: Record<VibeId, VibePreset> = {
     tagline: "Blue-hour indigo dark with soft coral sunset warmth.",
     scheme: "dark",
     defaultSlots: {
-      hero: "palash-coastal-bouquet",
+      hero: "palash-02",
       work: "palash-04",
       about: "palash-07",
       footer: "nautilus-porcelain",
@@ -212,7 +207,7 @@ export const VIBES: Record<VibeId, VibePreset> = {
       bg: "#0c1322",
       surface: "#141e33",
       ink: "#eef3fb",
-      flame: "#ff7a4f",
+      flame: "#ff8659",
       teal: "#5eead4",
       ocean: "#7dd3fc",
       amber: "#ffc078",
@@ -225,10 +220,10 @@ export const VIBES: Record<VibeId, VibePreset> = {
     tagline: "Airy salt-air linen light with soft sunlit sea-glass cards.",
     scheme: "light",
     defaultSlots: {
-      hero: "palash-coastal-bouquet",
+      hero: "palash-02",
       work: "palash-04",
       about: "palash-07",
-      footer: "sea-glass-stack",
+      footer: "nautilus-porcelain",
     },
     swatches: {
       bg: "#dde5e3",

@@ -86,7 +86,7 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--grid)] bg-[var(--inset)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1"
+                          className="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--grid)] bg-[var(--inset)] hover:bg-[var(--elevated)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>{link.label}</span>
                           <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
@@ -95,7 +95,7 @@ function ProjectGrid({ items }: { items: CaseStudy[] }) {
                         <Link
                           key={link.href}
                           href={link.href}
-                          className="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--grid)] bg-[var(--inset)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1"
+                          className="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 min-h-[34px] border border-[var(--grid)] bg-[var(--inset)] hover:bg-[var(--elevated)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>{link.label}</span>
                         </Link>
@@ -153,7 +153,7 @@ export function WorkGallery() {
               className={`relative font-mono-tech text-xs uppercase tracking-wider px-3.5 py-2 min-h-[38px] rounded-[var(--btn-radius)] overflow-hidden border transition-colors ${
                 active
                   ? "border-[var(--flame)] bg-[var(--flame)] text-[var(--on-flame)] font-bold"
-                  : "border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--border-strong)]"
+                  : "border-[var(--glass-border)] bg-[var(--glass-bg)] text-[var(--muted)] hover:bg-[var(--elevated)] hover:text-[var(--ink)] hover:border-[var(--border-strong)]"
               }`}
             >
               {active && (

@@ -13,7 +13,7 @@ export function SiteFooter() {
         <BloomAccent
           slot="footer"
           cyclePool="coastal"
-          cycleOffset={2}
+          cycleOffset={0}
           className="w-20 sm:w-24 md:w-28 top-3 right-2 md:right-4"
         />
 
@@ -63,7 +63,7 @@ export function SiteFooter() {
               href={assetPath("/llms.txt")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 border border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--flame)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1"
+              className="px-2.5 py-1 border border-[var(--grid)] bg-[var(--surface)] hover:bg-[var(--elevated)] hover:border-[var(--flame)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1 transition-colors"
             >
               <span>/llms.txt</span>
               <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
@@ -72,7 +72,7 @@ export function SiteFooter() {
               href={assetPath("/resume.json")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 border border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1"
+              className="px-2.5 py-1 border border-[var(--grid)] bg-[var(--surface)] hover:bg-[var(--elevated)] hover:border-[var(--teal)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1 transition-colors"
             >
               <span>/resume.json</span>
               <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />

@@ -348,6 +348,109 @@ async function runAudit() {
               failures.push(`[WORK-CARD ${vp.name} ${mode}] ${p}`);
             }
           }
+
+          // 5. Dark Mode hover-state contrast audit on desktop / and /work/
+          if (vp.name === "desktop" && mode === "twilight-cove" && (route === "/" || route === "/work/")) {
+            const selectors =
+              route === "/"
+                ? [
+                    "header nav a:not([aria-current='page'])",
+                    "header button[aria-label*='command palette']",
+                    "header button[aria-label*='Switch to Sea Mist']",
+                    "main a[href='/work']",
+                    "main a[href$='Palash_Johri_Resume.pdf']",
+                    "[data-thinking-notes='true'] button",
+                    "footer a[href='/work']",
+                    "footer a[href$='llms.txt']",
+                  ]
+                : [
+                    "header nav a:not([aria-current='page'])",
+                    "div[role='group'][aria-label*='Filter projects'] button[aria-pressed='false']",
+                    "div[role='group'][aria-label*='Filter projects'] button[aria-pressed='true']",
+                    ".spotlight-card a[href^='/work/']",
+                    "footer a[href$='resume.json']",
+                  ];
+
+            for (const sel of selectors) {
+              const loc = page.locator(sel).first();
+              if ((await loc.count()) === 0) continue;
+              const visible = await loc.isVisible().catch(() => false);
+              if (!visible) continue;
+              await loc.scrollIntoViewIfNeeded().catch(() => undefined);
+              await loc.hover({ timeout: 2500 }).catch(() => undefined);
+              await page.waitForTimeout(160);
+
+              const hoverIssue = await loc.evaluate((el) => {
+                function parseRgba(str) {
+                  const m = str && str.match(/rgba?\(([^)]+)\)/);
+                  if (!m) return null;
+                  const parts = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+                  if (parts.length < 3) return null;
+                  return { r: parts[0], g: parts[1], b: parts[2], a: parts.length >= 4 ? parts[3] : 1 };
+                }
+                function blend(fg, bg) {
+                  const a = fg.a + bg.a * (1 - fg.a);
+                  if (a === 0) return { r: 0, g: 0, b: 0, a: 0 };
+                  return {
+                    r: (fg.r * fg.a + bg.r * bg.a * (1 - fg.a)) / a,
+                    g: (fg.g * fg.a + bg.g * bg.a * (1 - fg.a)) / a,
+                    b: (fg.b * fg.a + bg.b * bg.a * (1 - fg.a)) / a,
+                    a,
+                  };
+                }
+                function relLum(c) {
+                  const toLin = (v) => {
+                    const s = v / 255;
+                    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+                  };
+                  return 0.2126 * toLin(c.r) + 0.7152 * toLin(c.g) + 0.0722 * toLin(c.b);
+                }
+                function ratio(c1, c2) {
+                  const l1 = relLum(c1);
+                  const l2 = relLum(c2);
+                  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                }
+                const layers = [];
+                let cur = el;
+                while (cur && cur.nodeType === 1) {
+                  const c = parseRgba(getComputedStyle(cur).backgroundColor);
+                  if (c && c.a > 0) {
+                    layers.push(c);
+                    if (c.a >= 0.999) break;
+                  }
+                  cur = cur.parentElement;
+                }
+                let bg = parseRgba(getComputedStyle(document.body).backgroundColor) || { r: 12, g: 19, b: 34, a: 1 };
+                for (let i = layers.length - 1; i >= 0; i--) bg = blend(layers[i], bg);
+
+                const cs = getComputedStyle(el);
+                const fgRaw = parseRgba(cs.color);
+                if (!fgRaw || fgRaw.a < 0.05) return null;
+                const fg = fgRaw.a < 1 ? blend(fgRaw, bg) : fgRaw;
+                const fontSize = parseFloat(cs.fontSize) || 14;
+                const weight = parseInt(cs.fontWeight, 10) || 400;
+                const isLarge = fontSize >= 24 || (fontSize >= 18.66 && weight >= 700);
+                const minRatio = isLarge ? 3.0 : 4.5;
+                const r = ratio(fg, bg);
+                if (r < minRatio - 0.02) {
+                  return {
+                    text: (el.innerText || "").trim().slice(0, 36),
+                    ratio: Number(r.toFixed(2)),
+                    minRatio,
+                    fg: cs.color,
+                    bg: `rgb(${Math.round(bg.r)}, ${Math.round(bg.g)}, ${Math.round(bg.b)})`,
+                  };
+                }
+                return null;
+              });
+
+              if (hoverIssue) {
+                failures.push(
+                  `[HOVER-CONTRAST ${route} ${sel}] "${hoverIssue.text}" ratio=${hoverIssue.ratio}:1 < ${hoverIssue.minRatio}:1 (fg=${hoverIssue.fg}, bg=${hoverIssue.bg})`
+                );
+              }
+            }
+          }
         }
         await ctx.close();
       }

@@ -33,7 +33,7 @@ export function TideDivider({
             src={assetPath("/assets/coastal/driftwood-arc.webp")}
             alt=""
             width={960}
-            height={540}
+            height={300}
             loading="lazy"
             decoding="async"
             className={`petal-cutout relative z-10 w-44 sm:w-56 md:w-64 h-auto object-contain ${

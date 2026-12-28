@@ -18,7 +18,6 @@ import { AvailabilityBadge } from "@/components/contact/AvailabilityBadge";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSite } from "@/components/providers/SiteProviders";
 import { trackIntent } from "@/lib/analytics";
-import { BloomAccent } from "@/components/bloom/BloomAccent";
 
 export function ClosingCta() {
   const { setContactOpen } = useSite();
@@ -41,14 +40,7 @@ export function ClosingCta() {
       className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"
     >
       {/* Left Main Tile (7 cols) */}
-      <div className="lg:col-span-7 relative surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
-        <BloomAccent
-          slot="footer"
-          assetIdOverride="eucalyptus-oats"
-          cyclePool="coastal"
-          cycleOffset={1}
-          className="hidden sm:block w-20 md:w-24 -top-4 right-2 opacity-90"
-        />
+      <div className="lg:col-span-7 surface-card border border-[var(--glass-border)] rounded-[var(--card-radius)] bg-[var(--glass-bg)] backdrop-blur-md p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 min-w-0">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[var(--btn-radius)] border border-[var(--border-strong)] bg-[var(--inset)] overflow-hidden shrink-0 flex items-end justify-center">
             <img

@@ -124,7 +124,7 @@ export function ThinkingNotes() {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => handleToggle(note.code)}
-                className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 hover:bg-[var(--inset)]/60 transition-colors"
+                className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 hover:bg-[var(--elevated)]/65 transition-colors"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">

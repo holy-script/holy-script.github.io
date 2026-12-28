@@ -393,7 +393,7 @@ export function CoreWorkSpotlight({ systems }: CoreWorkSpotlightProps) {
                     className={`cursor-pointer border p-4 xl:p-4.5 min-w-0 flex-1 flex flex-col justify-between gap-2 transition-colors duration-200 ${
                       active
                         ? "border-[var(--flame)] bg-[var(--elevated)]"
-                        : "border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--border-strong)]"
+                        : "border-[var(--grid)] bg-[var(--surface)] hover:bg-[var(--inset)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <button

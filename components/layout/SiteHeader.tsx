@@ -104,7 +104,7 @@ export function SiteHeader() {
                 className={`relative font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 min-h-[32px] flex items-center transition-colors ${
                   active
                     ? "text-[var(--ink)] font-semibold"
-                    : "text-[var(--muted)] hover:text-[var(--ink)]"
+                    : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--elevated)]/70"
                 }`}
               >
                 {active && (
@@ -127,7 +127,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setPaletteOpen(true)}
             aria-label="Open command palette ⌘K"
-            className="tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] border border-[var(--grid)] bg-[var(--surface)] hover:border-[var(--flame)] text-[var(--muted)] hover:text-[var(--ink)] flex items-center gap-1.5"
+            className="tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] border border-[var(--grid)] bg-[var(--surface)] hover:bg-[var(--elevated)] hover:border-[var(--flame)] text-[var(--muted)] hover:text-[var(--ink)] flex items-center gap-1.5"
           >
             <Command className="w-3.5 h-3.5 text-[var(--flame)]" strokeWidth={1.75} aria-hidden="true" />
             <span className="hidden sm:inline" aria-hidden="true">⌘K</span>
@@ -138,7 +138,7 @@ export function SiteHeader() {
             onClick={handleToggleTheme}
             title={nextTitle}
             aria-label={nextTitle}
-            className="relative overflow-hidden tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] rounded-[var(--btn-radius)] border border-[var(--glass-border)] bg-[var(--surface)] hover:border-[var(--border-strong)] text-[var(--ink)] flex items-center gap-1.5"
+            className="relative overflow-hidden tactile-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 min-h-[36px] rounded-[var(--btn-radius)] border border-[var(--glass-border)] bg-[var(--surface)] hover:bg-[var(--elevated)] hover:border-[var(--border-strong)] text-[var(--ink)] flex items-center gap-1.5"
           >
             {themeBurstKey > 0 && !shouldReduce && (
               <motion.span
