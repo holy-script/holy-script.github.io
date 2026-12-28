@@ -249,7 +249,7 @@ export const RESUME_DATA: ResumeData = {
       "code": "SYS-02",
       "tagline": "13-tool MCP server and workflow hub unifying Firestore, Notion, Calendar & Telegram",
       "url": "https://github.com/holy-script/fabric",
-      "liveUrl": "https://fabric-one-sage.vercel.app",
+      "liveUrl": "https://fabric-hq.vercel.app",
       "highlights": [
         "Built a 13-tool Model Context Protocol (MCP) server and AI workflow hub unifying Firestore working memory, Notion, Calendar, Telegram, and a 3,843+ node knowledge base with 419+ passing automated tests."
       ],

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const FABRIC_API_BASE =
-  process.env.NEXT_PUBLIC_FABRIC_API_URL || "https://fabric-one-sage.vercel.app";
+  process.env.NEXT_PUBLIC_FABRIC_API_URL || "https://fabric-hq.vercel.app";
 
 interface AvailabilityState {
   status: string;

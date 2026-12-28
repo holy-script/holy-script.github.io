@@ -50,8 +50,8 @@ export function LabShowcase() {
             }
             previewSrc="/assets/lab/fabric-cockpit.webp"
             previewAlt="Live screenshot of The Fabric HUD dashboard"
-            embedUrl="https://fabric-one-sage.vercel.app"
-            liveUrl="https://fabric-one-sage.vercel.app"
+            embedUrl="https://fabric-hq.vercel.app"
+            liveUrl="https://fabric-hq.vercel.app"
             repoUrl="https://github.com/holy-script/fabric"
             repoLabel="holy-script/fabric"
             specs={[

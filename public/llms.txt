@@ -45,7 +45,7 @@ Location: Lucknow, Uttar Pradesh, India · Remote
 - Combined ~300ms DOM target matching (Jev) with AWS Bedrock Claude Sonnet 4 recovery, pinned Playwright Chromium, Fernet secret masking, Axe a11y audits, and deterministic CI tape replay.
 - Stack: Python, FastAPI, LangGraph, Playwright, AWS Bedrock, Next.js
 
-### The Fabric (MCP Server & AI Workflow Hub) (https://github.com/holy-script/fabric | https://fabric-one-sage.vercel.app)
+### The Fabric (MCP Server & AI Workflow Hub) (https://github.com/holy-script/fabric | https://fabric-hq.vercel.app)
 - 13-tool MCP server and workflow hub unifying Firestore, Notion, Calendar & Telegram
 - Built a 13-tool Model Context Protocol (MCP) server and AI workflow hub unifying Firestore working memory, Notion, Calendar, Telegram, and a 3,843+ node knowledge base with 419+ passing automated tests.
 - Stack: TypeScript, Bun, Next.js, MCP, Firestore, Gemini 2.5

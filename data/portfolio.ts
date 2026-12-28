@@ -644,7 +644,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ["TypeScript", "Bun", "Next.js", "MCP", "Firestore", "Gemini 2.5"],
     links: [
       { label: "GitHub /fabric", href: "https://github.com/holy-script/fabric" },
-      { label: "Live Dashboard", href: "https://fabric-one-sage.vercel.app" },
+      { label: "Live Dashboard", href: "https://fabric-hq.vercel.app" },
     ],
     kpis: [
       {
